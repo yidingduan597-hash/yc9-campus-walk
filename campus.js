@@ -690,7 +690,25 @@ group('科技馆 · 玻璃穹顶')
 group('卓越馆 · 体育馆与看台')
 flat(595,333,206,206,pave,.12)
 box(591,347,153,156,0,2.4,'#c99862')
-for(const x of [515,667.5])box(x,347,1,156,2.4,28.3,'#e2bd9e')
+// Model the cladding as part of the wall, not a second face at the same depth.
+// The stand faces x=668. Keep the interior, collision limits and treads unchanged.
+function gymSideWall(outside,inside){
+ const k='#e2bd9e',east=outside>inside
+ const face=(z0,z1,lo,hi)=>wall(outside,z0,outside,z1,lo,hi,k,east?.69:.96)
+ wall(inside,269,inside,425,2.4,30.7,k,east?.96:.69)
+ wall(inside,269,outside,269,2.4,30.7,k,.74)
+ wall(inside,425,outside,425,2.4,30.7,k,.91)
+ for(const y of [2.4,30.7]){
+   quad([inside,y,269],[inside,y,425],[outside,y,425],[outside,y,269],k,y<3?.6:1)
+ }
+ face(269,271,2.4,30.7)
+ face(423,425,2.4,30.7)
+ face(271,423,2.4,3)
+ face(271,423,28,30.7)
+ panel(outside,271,outside,423,3,28,'gym')
+}
+gymSideWall(668,667)
+gymSideWall(514.5,515.5)
 box(591,269,153,1,2.4,28.3,cream)
 box(552.25,425,75.5,1,2.4,28.3,'#e2bd9e')
 box(636.75,425,61.5,1,2.4,28.3,'#e2bd9e')
@@ -761,10 +779,10 @@ flight13(598,433,22,1,6,2.4)
  if(a>=513&&a<668)quad([a,H(a)-4.5,z],[b,H(b)-4.5,z],[b,28,z],[a,28,z],'#d7b399')
  }
  }
- for(let X of [515,668])panel(X,271,X,423,3,28,'gym')
  for(let j=2;j<6;j++)box(591,425.08,152,.1,4.8*j+2,.072,'#af927e')
  for(let x=519;x<668;x+=8.6)if(x<590||x>606)box(x,425.11,.061,.13,0,29,'#c8ae96')
- for(let Z of [425.53,268.5]){
+ // The north facade also needs clearance from the end wall at z=268.5.
+ for(let Z of [425.53,268.42]){
  for(let j=0;j<3;j++)panel(574+j*16,Z,590+j*16,Z,Z>400&&j===1?10:.5,26.7,'gym')
  for(let i=0;i<=12;i++)if(Z<400||i<=4||i>=8)box(574+4*i,Z,.26,.71,0,27,steel)
  for(let i=Z>400?2:0;i<4;i++)box(598,Z,48.15,.57,7.3*i+.51,.36,steel)
@@ -787,7 +805,14 @@ flight13(598,433,22,1,6,2.4)
   gymRuns.push({edge,dir,y0,dz,count,r,d})
   for(let i=0;i<count;i++){
    const X=edge+dir*d*(i+.5),Y=y0+(i+1)*r
-   box(X,347,d,dz,y0-.15,Y-y0+.15,i%3===2?'#246280':'#4988a1')
+   // Build only the exposed riser and tread. The east wall closes the top row.
+   const front=edge+dir*d*i,back=front+dir*d,lo=347-dz/2,hi=347+dz/2
+   const ink=i%3===2?'#246280':'#4988a1',base=y0-.15
+   flat(X,347,d,dz,ink,Y)
+   wall(front,lo,front,hi,i?Y-r:base,Y,ink,dir<0?.69:.96)
+   wall(front,lo,back,lo,base,Y,ink,.74)
+   wall(front,hi,back,hi,base,Y,ink,.91)
+   if(i===count-1)wall(back,lo,back,hi,base,dir<0?2.4:Y,ink,dir<0?.96:.69)
    for(let z of [294,321,347,373,400])flat(X,z,d,4.9,'#d7ad6e',Y+.009)
    flat(X-dir*.312,347,.071,dz,'#cbd7d3',Y+.018)
   }
@@ -2729,7 +2754,7 @@ function where(){
  }
  if(name==='校园步道'&&Math.hypot(cx-places[spot][1],cz-places[spot][2])<35)name=places[spot][0]+'附近'
  if(cx>355&&cx<419&&cz>527&&cz<544.55)name='食堂 · '+(cx>406.4&&cz<541?'楼梯间':'一二三'[meals.indexOf(nearest(level,meals))]+'楼就餐区')
- if(cx>=515&&cx<=695&&cz>=269&&cz<=433)name='体育馆 · '+(cx>=668?'室外看台':cz>425?'入口台阶':cx>=638&&Math.abs(cz-347)<66?'馆内看台':'篮球场')
+ if(cx>=515&&cx<=695&&cz>=269&&cz<=433)name='体育馆 · '+(cx>=668?'室外看台':cz>425?'入口台阶':cx>=638&&Math.abs(cz-347)<66?'馆内看台':cx>=633&&Math.abs(cz-347)<66?'馆内看台入口':'篮球场')
  $('#sit').hidden=!seated&&!nearSeat()
  if(!$('#sit').hidden)$('#sit').textContent=seated?'起身　E':'坐下　E'
 

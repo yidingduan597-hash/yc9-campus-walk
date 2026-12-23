@@ -185,3 +185,25 @@ for(const i of [5,25,29,30,31,27]){
  }
 }
 console.log('leg poses pass')
+
+// Each point on the stand backdrop must have a single material at the wall depth.
+{
+ const plane=668,faces=[]
+ for(let i=0;i<V.length;i+=12){
+   if(V[i]!==plane||V[i+4]!==plane||V[i+8]!==plane)continue
+   const y=V[i+1],z=V[i+2],a=V[i+5]-y,b=V[i+6]-z,c=V[i+9]-y,d=V[i+10]-z,det=a*d-b*c
+   if(Math.abs(det)<1e-6)continue
+   faces.push((Y,Z)=>{
+     const u=((Y-y)*d-(Z-z)*c)/det,v=(a*(Z-z)-b*(Y-y))/det
+     return u>0&&v>0&&u+v<1
+   })
+ }
+ let probes=0,duplicates=0,gaps=0
+ for(let y=3.121;y<28;y+=.334)for(let z=271.137;z<423;z+=1.13){
+   const hit=faces.filter(inside=>inside(y,z)).length
+   probes++;if(!hit)gaps++;if(hit>1)duplicates++
+ }
+ console.log('Stand backdrop probes',probes,'overlaps',duplicates,'gaps',gaps)
+ assert.strictEqual(duplicates+gaps,0,'Missing or overlapping gym wall faces')
+}
+
