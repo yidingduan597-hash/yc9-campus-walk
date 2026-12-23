@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><title>银川九中 · 校园漫游 · 光影版</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e5e6df;font-family:"Microsoft YaHei","PingFang SC",sans-serif;color:#142f30}#scene{position:fixed;inset:0;overflow:hidden;touch-action:none;cursor:grab}#scene:active{cursor:grabbing}canvas,#labels{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+header{position:fixed;left:28px;top:26px;pointer-events:none}small{font:600 10px Arial;letter-spacing:2px;color:#3b6058}h1{font-size:26px;letter-spacing:3px;margin:4px 0 7px}h1 i{font-style:normal;font-size:12px;vertical-align:middle;border:1px solid #748881;border-radius:5px;padding:3px 6px;letter-spacing:1px;margin-left:9px}#sub{font-size:12px;letter-spacing:1px}button{font:inherit;border:none;color:inherit;cursor:pointer;background:none;padding:10px 14px;border-radius:10px;white-space:nowrap;transition:background .2s}button:hover{background:#e5eeea}button.on{background:#16493f;color:white}.panel{border-radius:15px;box-shadow:0 4px 25px #182d2d14;background:#ffffffed;border:1px solid #ffffffaa;font-size:13px;padding:5px;display:flex;align-items:center}nav{position:fixed;left:50%;transform:translateX(-50%);bottom:28px;max-width:94vw;overflow:auto;scrollbar-width:none}aside{position:fixed;top:24px;right:26px}#zoom{position:fixed;right:26px;top:46%;transform:translateY(-50%);flex-direction:column;font-size:20px}#zoom button{width:40px;height:40px;padding:0}#north{display:inline-block;transform-origin:center;font:bold 13px Arial}#north:before{content:'▲';display:block;font-size:10px;color:#bc523c}.hint{position:fixed;bottom:87px;left:50%;transform:translateX(-50%);font-size:12px;white-space:nowrap;color:#33403e;background:#f6f7f0bf;border-radius:20px;padding:6px 14px;pointer-events:none}#labels b{position:absolute;transform:translate(-50%,-100%);white-space:nowrap;color:white;font-size:12px;font-weight:500;letter-spacing:1px;padding:5px 9px;border-radius:6px;background:#123835dc;box-shadow:0 2px 5px #0002}#labels b:after{content:'';width:1px;height:12px;background:#153634;position:absolute;top:100%;left:50%}dialog{color:#183730;border:0;border-radius:20px;max-width:min(450px,92vw);padding:28px;line-height:1.85;font-size:14px}dialog::backdrop{background:#16352f66}dialog h2{margin:0}#busy{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);font-size:14px;letter-spacing:1px}#hide{font-size:12px}@media(max-width:800px){header{left:14px;top:15px}h1{font-size:19px;letter-spacing:1px}small{font-size:8px}aside{right:10px;top:15px}aside button{padding:8px}#zoom{right:10px;top:auto;bottom:84px;transform:none}nav{bottom:15px}.hint{display:none}#savePic{display:none}#sub{font-size:10px}#labels b{font-size:10px}nav button{padding:9px 11px}}
+header{background:#fffffff0;padding:12px 17px;border-radius:16px;box-shadow:0 3px 24px #142f3012}.hint{background:#ffffffe6}#walk{background:#196559;color:#fff}#walk.on{background:#af5435}#scene{user-select:none}@media(max-width:650px){header{padding:8px 10px}small,#sub,h1 i{display:none}h1{font-size:15px;margin:0}aside{font-size:12px!important}aside button{padding:6px 7px}}nav{width:max-content;scrollbar-width:thin;max-width:min(96vw,1260px);scrollbar-color:#96aca7 transparent}header{backdrop-filter:blur(12px)}#walk{font-weight:600}.panel{box-shadow:0 3px 18px #1c363b20}nav button{font-size:12px} @media(min-width:860px){nav{flex-wrap:wrap;justify-content:center;max-width:min(94vw,1250px)}.hint{bottom:119px}}nav button{padding:10px 12px}#sub{color:#326458}#scene canvas{image-rendering:auto}#drive{position:fixed;left:28px;top:141px;width:232px;padding:14px 16px 12px;border-radius:16px;background:#fffffff0;backdrop-filter:blur(16px);box-shadow:0 5px 24px #11232124;font-size:13px;color:#103c37;font-weight:600}#drive[hidden]{display:none}.driveTitle,.gear,#leap{display:flex;justify-content:space-between;align-items:center}#paceRead{font-size:16px;font-variant-numeric:tabular-nums;color:#13745b}#pace{width:100%;height:21px;accent-color:#136957;display:block;margin:7px 0;cursor:pointer;touch-action:none}.gear{gap:3px}.gear button{flex:1;padding:6px 2px;font-weight:500;font-size:12px;background:#e8f0eb;border-radius:7px}.gear button.on,.gear button:hover{background:#196559;color:#fff}#leap{padding:9px 11px;margin-top:10px;width:100%;background:#173f39;color:#fff;border-radius:8px}#leap:hover{background:#1f685d}#leap:active{transform:translateY(1px)}#leap kbd{font:11px inherit;border:1px solid #ffffff60;border-radius:5px;padding:1px 7px;font-weight:400}#drive :focus-visible{outline:2px solid #bd733e;outline-offset:2px}
+@media(max-width:850px),(max-height:620px){#drive{left:14px;top:96px;width:186px;padding:9px 11px}.gear button{font-size:11px}#leap{margin-top:6px;padding:6px}#pace{margin:3px 0}.hint{display:none}}
+@media(max-width:650px),(max-height:460px){#drive{top:63px;width:147px}.gear{display:none}#drive .driveTitle{font-size:12px}#paceRead{font-size:14px}#leap kbd{display:none}#leap{justify-content:center}nav{flex-wrap:nowrap;justify-content:flex-start;overflow:auto}}
+@media(max-height:460px){header{left:12px;top:10px;padding:7px 12px}header small,header #sub{display:none}h1{font-size:16px;margin:0}}
+nav.panel{flex-wrap:nowrap;justify-content:flex-start;max-width:94vw}nav button{font-size:13px}#sit{width:100%;padding:8px;background:#e2efe9;margin-top:6px}#pad{display:none}
+@media(pointer:coarse){#pad{position:fixed;left:18px;bottom:88px;display:grid;grid-template-columns:repeat(3,42px);gap:3px}#pad button{background:#ffffffe6;touch-action:none;user-select:none;padding:11px 0}#pad button:first-child{grid-column:2}#pad button:nth-child(2){grid-column:1}}@media(max-width:680px){header{top:12px;left:12px}header small,h1 i{display:none}header h1{font-size:16px;letter-spacing:0;margin:0}#sub{font-size:11px;letter-spacing:0;margin-top:6px}aside.panel{top:8px;right:6px;font-size:11px;padding:2px}aside.panel button{padding:7px 5px}nav.panel{bottom:12px}#zoom{right:7px}#zoom button{width:30px;height:33px}#pad{bottom:68px;left:12px}}@media(pointer:coarse) and (max-height:385px){#pad{bottom:66px;grid-template-columns:repeat(3,35px)}#pad button{padding:7px 0}#drive{top:50px}#sit{padding:5px}}#drive[hidden]+#pad{display:none}
+#options{width:min(390px,93vw);max-height:90dvh;padding:24px;border:0;border-radius:22px;background:#fcfdfb;color:#183c36;box-shadow:0 16px 55px #061e2840;font-size:14px;line-height:1.5;overflow:auto}
+#options::backdrop{background:#1027255e}
+#options h2{font-size:21px;margin:0 0 18px;letter-spacing:1px}
+#options button{font-size:14px;margin:0;padding:9px 15px}
+#options .quality,#options footer,#options label{display:flex;align-items:center;justify-content:space-between;gap:5px}
+#options .quality{padding:4px;background:#e9efeb;border-radius:13px}
+#options .quality button{flex:1;background:transparent;color:#2a554d}
+#options .quality button.on,#options #done{background:#175f52;color:white}
+#options output{font:600 15px Arial;color:#1c715d}#resolution{font-size:12px;color:#5f766f;margin:10px 0 18px;text-align:center}
+#options input{accent-color:#176452;cursor:pointer}#options input[type=range]{width:100%;margin:9px 0 17px}#options input[type=checkbox]{width:17px;height:17px;margin:5px 0}
+#options .toggle{padding:4px 0}
+#options footer{margin-top:15px;border-top:1px solid #dce5e0;padding-top:16px}
+#options #resetView{color:#456660;background:transparent;padding-left:0}#options #done{min-width:96px}
+#aim{position:fixed;pointer-events:none;top:50%;left:50%;transform:translate(-50%,-50%);height:7px;width:7px;border-radius:50%;border:2px solid white;box-shadow:0 0 2px 1px #122b3290}
+@media(max-width:760px){aside.panel{font-size:12px!important;right:7px;top:9px}aside.panel button{padding:8px 6px}header h1{font-size:15px}header small,header h1 i,header #sub{display:none}header{top:10px;left:8px;padding:8px}header h1{margin:0}}
+@media(max-width:440px){aside.panel{max-width:66vw;flex-wrap:wrap;justify-content:flex-end}aside.panel button{padding:8px 5px}#savePic{display:none}}
+@media(max-width:360px){header{display:none}aside.panel{max-width:96vw}}
+</style><style>@media(max-width:540px){#tag{display:none}aside.panel{max-width:65vw}#options{padding:16px}}#aim{width:6px;height:6px;background:#fff9;border:1px solid #ffffffde}</style></head><body>
+<div id="scene"><canvas></canvas><div id="labels"></div></div>
+<header><small>YINCHUAN  /  NO. 9 HIGH SCHOOL</small><h1>银川九中<i>本部</i></h1><div id="sub"></div></header>
+<aside class="panel"><button id="walk">步行漫游</button><button id="tag">标注</button><button id="savePic">保存视图</button><button id="settings" aria-haspopup="dialog">画质与减晕</button><button id="info">说明</button></aside>
+<div id="zoom" class="panel"><button title="正北俯视" id="orient"><span id="north">N</span></button><button id="plus" title="放大">＋</button><button id="minus" title="缩小">−</button><button id="home" title="返回全景">⌂</button></div>
+<section id="drive" aria-label="步行控制">
+<div class="driveTitle"><label for="pace">移动速度</label><output id="paceRead" for="pace">2×</output></div>
+<input id="pace" type="range" min="0.5" max="6" step="0.25" value="2" aria-label="移动速度倍数">
+<div class="gear"><button data-speed="1">散步</button><button data-speed="2">快走</button><button data-speed="4">跑步</button><button data-speed="6">极速</button></div>
+<button id="leap" type="button"><span>↑　跳跃</span><kbd>空格</kbd></button><button id="sit" hidden>坐下　E</button></section><div id="pad"><button>▲</button><button>◀</button><button>▼</button><button>▶</button></div>
+
+<div id="busy">正在构建校园模型…</div>
+<div class="hint">左键旋转　 ·　 右键平移　 ·　 滚轮缩放　 ·　 双击聚焦</div><nav class="panel"></nav>
+<dialog><h2>银川九中 · 校园漫游</h2><p>非官方校园复原。部分空间根据照片推测建模。若感到不适，请先停止体验。</p><p>四栋教学楼均可走到五楼。进楼后，沿左侧楼梯走到半层平台，向右转身，走另一跑回到走廊。二楼可走连廊。</p><p>食堂有三层。从正门进去右转，沿窗走到底，从左侧梯段上楼，半层折返。体育馆南门可以进球场，东侧有室内外看台。按 V 低头看脚步，再按一次平视，走上台阶时按住 Shift 可加速，空格可跳上台阶。</p><p>WASD 移动，鼠标拖动或方向键转头，Shift 加速，空格跳跃。用滑块或 [ ] 调速，B 切换步伐起伏。在白棚长椅旁按 E 坐下或起身。</p><p>按 G 打开 Blender 取景集。右上角「画质与减晕」可调视野与转头灵敏度。平稳模式下可用左右方向键分段转身。默认关闭步伐起伏，转头时若有卡顿，可以选择流畅。</p><p>底栏可横向滚动切换地点。F 切换鸟瞰，Esc 返回全景。鸟瞰时左键旋转、右键平移、滚轮缩放。</p><button class="on" id="close">继续浏览</button></dialog>
+<div id="aim" hidden></div>
+<dialog id="options" aria-labelledby="displayTitle">
+<h2 id="displayTitle">画质与减晕</h2>
+<div class="quality"><button id="smooth">流畅</button><button id="hd">高清</button><button id="fine">超清</button></div>
+<div id="resolution"></div>
+<label for="fov">漫游视野<output id="angleRead"></output></label>
+<input type="range" min="65" max="100" id="fov">
+<label for="turn">转头灵敏度<output id="turnRead"></output></label>
+<input type="range" min="35" max="140" step="5" id="turn">
+<label for="lag">转身缓冲<output id="lagRead"></output></label>
+<input type="range" min="0" max="90" step="5" id="lag">
+<label class="toggle">方向键每按一次转 15°<input type="checkbox" id="snap"></label>
+<button type="button" id="calm" style="background:#d3ede5;width:100%;margin:8px 0">平稳模式 · 慢走与分段转向</button>
+<label class="toggle">步伐起伏<input type="checkbox" id="bob"></label>
+<label class="toggle">中心定位点<input type="checkbox" id="reticle"></label><button type="button" style="width:100%;margin:8px 0" id="showStudio">Blender 取景集 · G</button><button type="button" style="width:100%;margin:8px 0" id="export8">保存 8K 画面</button>
+<footer><button id="resetView">恢复默认</button><button id="done">完成</button></footer>
+</dialog>
+<img hidden id="materials" src="./media1.png">
+<style>
+#studio{width:min(94vw,1440px);max-width:94vw;max-height:95dvh;background:#122823;color:white;padding:14px;border:0;border-radius:15px}
+#studio::backdrop{background:#04120fcd}#studio div{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+#studio img{width:100%;display:block;object-fit:contain;max-height:68dvh;margin:12px 0}
+#studio button{padding:8px 13px;color:#14342c;background:#f6f4eb;border-radius:8px;font-size:14px}
+</style><dialog id="studio" aria-labelledby="name11"><div><strong id="name11"></strong><button id="close11">关闭</button></div>
+<img id="shot11"><div><button id="prev11">上一张</button><button id="go11">进入漫游</button><button id="next11">下一张</button></div></dialog>
+<script src="./campus.js"></script></body></html>
