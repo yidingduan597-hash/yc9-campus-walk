@@ -1,5 +1,7 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><title>银川九中 · 校园漫游 · 光影版</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><title>银川九中 · 校园漫游</title>
+<meta name="description" content="从科技馆广场出发，走过林荫大道，登上教学楼，看看记忆里的银川九中。非官方三维校园漫游。">
+<meta name="theme-color" content="#142f30">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#e5e6df;font-family:"Microsoft YaHei","PingFang SC",sans-serif;color:#142f30}#scene{position:fixed;inset:0;overflow:hidden;touch-action:none;cursor:grab}#scene:active{cursor:grabbing}canvas,#labels{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 header{position:fixed;left:28px;top:26px;pointer-events:none}small{font:600 10px Arial;letter-spacing:2px;color:#3b6058}h1{font-size:26px;letter-spacing:3px;margin:4px 0 7px}h1 i{font-style:normal;font-size:12px;vertical-align:middle;border:1px solid #748881;border-radius:5px;padding:3px 6px;letter-spacing:1px;margin-left:9px}#sub{font-size:12px;letter-spacing:1px}button{font:inherit;border:none;color:inherit;cursor:pointer;background:none;padding:10px 14px;border-radius:10px;white-space:nowrap;transition:background .2s}button:hover{background:#e5eeea}button.on{background:#16493f;color:white}.panel{border-radius:15px;box-shadow:0 4px 25px #182d2d14;background:#ffffffed;border:1px solid #ffffffaa;font-size:13px;padding:5px;display:flex;align-items:center}nav{position:fixed;left:50%;transform:translateX(-50%);bottom:28px;max-width:94vw;overflow:auto;scrollbar-width:none}aside{position:fixed;top:24px;right:26px}#zoom{position:fixed;right:26px;top:46%;transform:translateY(-50%);flex-direction:column;font-size:20px}#zoom button{width:40px;height:40px;padding:0}#north{display:inline-block;transform-origin:center;font:bold 13px Arial}#north:before{content:'▲';display:block;font-size:10px;color:#bc523c}.hint{position:fixed;bottom:87px;left:50%;transform:translateX(-50%);font-size:12px;white-space:nowrap;color:#33403e;background:#f6f7f0bf;border-radius:20px;padding:6px 14px;pointer-events:none}#labels b{position:absolute;transform:translate(-50%,-100%);white-space:nowrap;color:white;font-size:12px;font-weight:500;letter-spacing:1px;padding:5px 9px;border-radius:6px;background:#123835dc;box-shadow:0 2px 5px #0002}#labels b:after{content:'';width:1px;height:12px;background:#153634;position:absolute;top:100%;left:50%}dialog{color:#183730;border:0;border-radius:20px;max-width:min(450px,92vw);padding:28px;line-height:1.85;font-size:14px}dialog::backdrop{background:#16352f66}dialog h2{margin:0}#busy{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);font-size:14px;letter-spacing:1px}#hide{font-size:12px}@media(max-width:800px){header{left:14px;top:15px}h1{font-size:19px;letter-spacing:1px}small{font-size:8px}aside{right:10px;top:15px}aside button{padding:8px}#zoom{right:10px;top:auto;bottom:84px;transform:none}nav{bottom:15px}.hint{display:none}#savePic{display:none}#sub{font-size:10px}#labels b{font-size:10px}nav button{padding:9px 11px}}
@@ -57,7 +59,7 @@ nav.panel{flex-wrap:nowrap;justify-content:flex-start;max-width:94vw}nav button{
 <label class="toggle">中心定位点<input type="checkbox" id="reticle"></label><button type="button" style="width:100%;margin:8px 0" id="showStudio">Blender 取景集 · G</button><button type="button" style="width:100%;margin:8px 0" id="export8">保存 8K 画面</button>
 <footer><button id="resetView">恢复默认</button><button id="done">完成</button></footer>
 </dialog>
-<img hidden id="materials" src="./media1.png">
+<img hidden id="materials">
 <style>
 #studio{width:min(94vw,1440px);max-width:94vw;max-height:95dvh;background:#122823;color:white;padding:14px;border:0;border-radius:15px}
 #studio::backdrop{background:#04120fcd}#studio div{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
@@ -65,4 +67,66 @@ nav.panel{flex-wrap:nowrap;justify-content:flex-start;max-width:94vw}nav button{
 #studio button{padding:8px 13px;color:#14342c;background:#f6f4eb;border-radius:8px;font-size:14px}
 </style><dialog id="studio" aria-labelledby="name11"><div><strong id="name11"></strong><button id="close11">关闭</button></div>
 <img id="shot11"><div><button id="prev11">上一张</button><button id="go11">进入漫游</button><button id="next11">下一张</button></div></dialog>
-<script src="./campus.js"></script></body></html>
+<script>
+(async function startCampus(){
+  const hosted = location.hostname.endsWith('.github.io');
+  const url = new URL(location.href);
+  if(url.searchParams.has('yc9rev')){
+    url.searchParams.delete('yc9rev');
+    history.replaceState(null,'',url);
+  }
+  async function revision(){
+    const abort = new AbortController();
+    const timer = setTimeout(()=>abort.abort(),3500);
+    try {
+      const r = await fetch('./revision.txt?t='+Date.now(),{cache:'no-store',signal:abort.signal});
+      if(!r.ok) return '';
+      const id = (await r.text()).trim();
+      return /^[a-f0-9]{40}$/i.test(id) ? id : '';
+    } catch { return ''; } finally {clearTimeout(timer);}
+  }
+  let current = hosted ? await revision() : '';
+  const suffix = hosted ? '?v='+(current || Date.now()) : '';
+  window.yc9VersionQuery = suffix;
+  document.querySelector('#materials').src='./media1.png'+suffix;
+  const script = document.createElement('script');
+  script.src='./campus.js'+suffix;
+  script.onerror=()=>{
+    const msg=document.querySelector('#busy');
+    msg.textContent='加载失败，请点击重试';
+    msg.style.pointerEvents='auto';
+    msg.onclick=()=>location.reload();
+  };
+  document.body.appendChild(script);
+  if(!hosted) return;
+  let checking=false, pending='', quietSince=Date.now(), retry;
+  for(const e of ['keydown','pointerdown','pointermove','wheel','input']){
+    addEventListener(e,()=>{quietSince=Date.now();},{passive:true});
+  }
+  function apply(){
+    clearTimeout(retry);
+    if(!pending || document.hidden) return;
+    if(Date.now()-quietSince<2500 || !window.yc9SavePoint?.()){
+      retry=setTimeout(apply,1000);
+      return;
+    }
+    url.searchParams.set('yc9rev',pending);
+    location.replace(url.href);
+  }
+  async function check(){
+    if(checking || document.hidden) return;
+    if(pending){apply();return;}
+    checking=true;
+    const next=await revision();
+    checking=false;
+    if(!next) return;
+    if(!current){current=next;return;}
+    if(next===current) return;
+    pending=next;
+    apply();
+  }
+  setInterval(check,60000);
+  document.addEventListener('visibilitychange',check);
+  addEventListener('online',check);
+})();
+</script></body></html>

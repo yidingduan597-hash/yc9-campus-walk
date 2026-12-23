@@ -2349,7 +2349,7 @@ a=a*grade;b=b*grade;c=c*grade;
 gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,foliage11);
 gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
 gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);gl.generateMipmap(gl.TEXTURE_2D);
-gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.activeTexture(gl.TEXTURE0);schedule()};im.src='./media2.png';}
+gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.activeTexture(gl.TEXTURE0);schedule()};im.src='./media2.png'+(window.yc9VersionQuery||'');}
  gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,2048,2048,0,gl.LUMINANCE,gl.UNSIGNED_BYTE,contact)
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.uniform1i(loc('ambientMap'),3);
  gl.activeTexture(gl.TEXTURE2)
@@ -2376,7 +2376,7 @@ gl.activeTexture(gl.TEXTURE0)
    for(let p of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,p,gl.CLAMP_TO_EDGE)
    gl.activeTexture(gl.TEXTURE0);schedule()
   }
-  art.src="./media3.png"
+  art.src="./media3.png"+(window.yc9VersionQuery||'')
  }
 
  let dir=loc('dir'),cam=loc('cam'),proj=loc('proj')
@@ -3019,7 +3019,7 @@ $('#export8').onclick=()=>{
 walk(9)
 
 
-const views11=[["科技馆广场", 9, "./media4.jpg"], ["林荫大道", 7, "./media5.jpg"], ["食堂", 19, "./media6.jpg"], ["修德楼三楼钢琴", 18, "./media7.jpg"], ["全校鸟瞰", -1, "./media8.jpg"]];
+const views11=[["科技馆广场", 9, "./media4.jpg"+(window.yc9VersionQuery||'')], ["林荫大道", 7, "./media5.jpg"+(window.yc9VersionQuery||'')], ["食堂", 19, "./media6.jpg"+(window.yc9VersionQuery||'')], ["修德楼三楼钢琴", 18, "./media7.jpg"+(window.yc9VersionQuery||'')], ["全校鸟瞰", -1, "./media8.jpg"+(window.yc9VersionQuery||'')]];
 const gallery11=$('#studio');let current11=0;
 function browse11(j){
 current11=(j+5)%5;const [n,i,url]=views11[current11];
@@ -3031,3 +3031,28 @@ function show11(){stopLook();pts.clear();keys.clear();held=false;speed=0;if(opti
 $('#showStudio').onclick=show11;$('#close11').onclick=()=>gallery11.close()
 $('#prev11').onclick=()=>browse11(current11-1);$('#next11').onclick=()=>browse11(current11+1)
 $('#go11').onclick=()=>{gallery11.close();let i=views11[current11][1];if(i<0)choose(0);else walk(i)}
+
+// Resume only after an idle update, and only on ground still present in the new map.
+;(()=>{
+ const key='yc9.update.position.1'
+ window.yc9SavePoint=()=>{
+   if(pts.size||keys.size||held||air||seated||options.open||gallery11.open)return false
+   try {
+     sessionStorage.setItem(key,JSON.stringify({walking,spot,active,cx,cz,level,angle,pitch,time:Date.now()}))
+   }catch{}
+   return true
+ }
+ try {
+   const p=JSON.parse(sessionStorage.getItem(key))
+   sessionStorage.removeItem(key)
+   if(!p||Date.now()-p.time>180000)return
+   if(!p.walking){if(presets[p.active])choose(p.active);return}
+   if(!places[p.spot]||![p.cx,p.cz,p.level,p.angle,p.pitch].every(Number.isFinite))return
+   walk(p.spot)
+   cx=p.cx;cz=p.cz;level=p.level
+   const y=groundAt(cx,cz)
+   if(!(y>=0&&Math.abs(y-level)<.015)){walk(p.spot);return}
+   smoothY=level=y;angle=p.angle;pitch=p.pitch
+   refreshEye();where();schedule()
+ }catch{}
+})()
