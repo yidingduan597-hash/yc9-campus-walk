@@ -1,3 +1,6 @@
+---
+layout: null
+---
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><title>银川九中 · 校园漫游</title>
 <meta name="description" content="从科技馆广场出发，走过林荫大道，登上教学楼，看看记忆里的银川九中。非官方三维校园漫游。">
@@ -75,7 +78,7 @@ nav.tucked{opacity:0;pointer-events:none}nav.tucked:focus-within{opacity:1;point
 <div class="playerActions"><button id="switchView" title="C">切到第三人称</button><button id="dress" title="U" aria-haspopup="dialog">换装</button></div>
 <button id="front" hidden title="R">看正面</button><button id="leap"  type="button"><span>↑　跳跃</span><kbd>空格</kbd></button><button id="sit" hidden>坐下　E</button></section><div id="pad"><button>▲</button><button>◀</button><button>▼</button><button>▶</button></div>
 
-<div id="busy">正在构建校园模型…</div>
+<div id="busy" role="status">正在打开校园…</div>
 <div class="hint">左键旋转　 ·　 右键平移　 ·　 滚轮缩放　 ·　 双击聚焦</div><nav class="panel"></nav>
 <dialog><h2>银川九中 · 校园漫游</h2><p>非官方校园复原。部分空间根据照片推测建模。若感到不适，请先停止体验。</p><p>四栋教学楼均可走到五楼。进楼后，沿左侧楼梯走到半层平台，向右转身，走另一跑回到走廊。二楼可走连廊。</p><p>食堂有三层。从正门进去右转，沿窗走到底，从左侧梯段上楼，半层折返。体育馆南门可以进球场，东侧有室内外看台。按 V 低头看脚步，再按一次平视，走上台阶时按住 Shift 可加速，空格可跳上台阶。</p><p>WASD 移动，鼠标拖动或方向键转头，按住移动键和 Shift 助跑，再按空格能跳得更高。手机上可一指按住方向，另一指点跳跃，加快移动速度可助跑。用滑块或 [ ] 调速，B 切换步伐起伏。按 C 切换第一、第三人称，第三人称按 R 看正面，U 选择角色和校服。走近课椅、餐凳、琴凳或长椅，按 E 坐下或起身。贴近桌椅后按住前进并跳跃，可以跳上桌面或座面。手机可同时按方向和跳跃。</p><p>按 G 打开 Blender 取景集。右上角「画质与减晕」可调视野与转头灵敏度。平稳模式下可用左右方向键分段转身。默认关闭步伐起伏，转头时若有卡顿，可以选择流畅。</p><p>底栏可横向滚动切换地点。F 切换鸟瞰，Esc 返回全景。鸟瞰时左键旋转、右键平移、滚轮缩放。</p><button class="on" id="close">继续浏览</button></dialog>
 <div id="aim" hidden></div>
@@ -101,7 +104,7 @@ nav.tucked{opacity:0;pointer-events:none}nav.tucked:focus-within{opacity:1;point
 <div class="pair"><button id="boy">男生</button><button id="girl">女生</button></div>
 <div class="uniforms"><button id="tracksuit">日常运动服</button><button id="polo">夏季短袖</button><button id="formal">西装制服</button></div>
 <button id="outfitDone">回到校园</button></div></dialog>
-<img hidden id="materials">
+
 <style>
 #studio{width:min(94vw,1440px);max-width:94vw;max-height:95dvh;background:#122823;color:white;padding:14px;border:0;border-radius:15px}
 #studio::backdrop{background:#04120fcd}#studio div{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
@@ -109,8 +112,15 @@ nav.tucked{opacity:0;pointer-events:none}nav.tucked:focus-within{opacity:1;point
 #studio button{padding:8px 13px;color:#14342c;background:#f6f4eb;border-radius:8px;font-size:14px}
 </style><dialog id="studio" aria-labelledby="name11"><div><strong id="name11"></strong><button id="close11">关闭</button></div>
 <img id="shot11"><div><button id="prev11">上一张</button><button id="go11">进入漫游</button><button id="next11">下一张</button></div></dialog>
+<!-- Pages embeds the two original sources per build. Local copies load them from disk. -->
+<script type="text/plain" id="campus-source">
+"use strict";
+{% include_relative avatar.js %}
+;
+{% include_relative campus.js %}
+</script>
 <script>
-(async function startCampus(){
+(function startCampus(){
   const hosted = location.hostname.endsWith('.github.io');
   const url = new URL(location.href);
   if(url.searchParams.has('yc9rev')||url.searchParams.has('studentUI')){
@@ -128,24 +138,64 @@ nav.tucked{opacity:0;pointer-events:none}nav.tucked:focus-within{opacity:1;point
       return /^[a-f0-9]{40}$/i.test(id) ? id : '';
     } catch { return ''; } finally {clearTimeout(timer);}
   }
-  let current = hosted ? await revision() : '';
-  const suffix = hosted ? '?v='+(current || Date.now()) : '';
-  window.yc9VersionQuery = suffix;
-  document.querySelector('#materials').src='./media1.png'+suffix;
-  const script = document.createElement('script');
-  const avatar=document.createElement('script');
-  avatar.src='./avatar.js'+suffix;
-  script.src='./campus.js'+suffix;
-  script.onerror=()=>{
-    const msg=document.querySelector('#busy');
-    msg.textContent='加载失败，请点击重试';
-    msg.style.pointerEvents='auto';
-    msg.onclick=()=>location.reload();
+  const built = '{{ site.github.build_revision }}';
+  const bundle = document.querySelector('#campus-source');
+  const msg = document.querySelector('#busy');
+  const embedded = bundle && bundle.textContent.includes('function studentMesh(')
+    && bundle.textContent.includes('function drawScene(');
+  let current = /^[a-f0-9]{40}$/i.test(built) ? built : '';
+  window.yc9VersionQuery = current ? '?v='+current : '';
+  let finished=false;
+  const deadline=setTimeout(failed,20000);
+  function cleanup(){
+    clearTimeout(deadline);
+    window.removeEventListener('error',failed);
+  }
+  function failed(){
+    if(finished)return;
+    cleanup();
+    msg.style.display='block';
+    msg.textContent='校园加载超时或出错，';
+    const retry=document.createElement('button');
+    retry.textContent='重新打开';
+    retry.onclick=()=>{
+      url.searchParams.set('yc9rev',Date.now());
+      location.replace(url.href);
+    };
+    msg.appendChild(retry);
+  }
+  window.addEventListener('error',failed);
+  window.yc9FirstFrame=()=>{
+    finished=true;
+    cleanup();
+    msg.style.display='none';
+    if(hosted){
+      setInterval(check,60000);
+      document.addEventListener('visibilitychange',check);
+      addEventListener('online',check);
+      setTimeout(check,4500);
+    }
   };
-  avatar.onerror=script.onerror;
-  avatar.onload=()=>document.body.appendChild(script);
-  document.body.appendChild(avatar);
-  if(!hosted) return;
+  function start(){
+    msg.textContent='正在准备校园场景…';
+    const script=document.createElement('script');
+    if(embedded){
+      script.textContent=bundle.textContent;
+      bundle.remove();
+      document.body.appendChild(script);
+      script.remove();
+    }else{
+      const avatar=document.createElement('script');
+      avatar.async=script.async=false;
+      avatar.onerror=script.onerror=failed;
+      avatar.src='./avatar.js'+window.yc9VersionQuery;
+      script.src='./campus.js'+window.yc9VersionQuery;
+      document.body.appendChild(avatar);
+      document.body.appendChild(script);
+    }
+  }
+  // Paint a status before starting the CPU work. No version or image requests on this path.
+  requestAnimationFrame(()=>requestAnimationFrame(start));
   let checking=false, pending='', quietSince=Date.now(), retry;
   for(const e of ['keydown','pointerdown','pointermove','wheel','input']){
     addEventListener(e,()=>{quietSince=Date.now();},{passive:true});
@@ -172,8 +222,5 @@ nav.tucked{opacity:0;pointer-events:none}nav.tucked:focus-within{opacity:1;point
     pending=next;
     apply();
   }
-  setInterval(check,60000);
-  document.addEventListener('visibilitychange',check);
-  addEventListener('online',check);
 })();
 </script></body></html>
