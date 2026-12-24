@@ -207,3 +207,67 @@ console.log('leg poses pass')
  assert.strictEqual(duplicates+gaps,0,'Missing or overlapping gym wall faces')
 }
 
+// Student model, interaction and collision regression tests.
+{
+ const all=Array.from(new Set(Array.from(tops.values()).flat()))
+ function setup(p,front){
+  walk(4);cx=p.x;cz=p.z+front*(p.d+.58);angle=front>0?0:Math.PI;level=smoothY=p.base;setPace(1)
+  assert(terrain(cx,cz)>0,'start '+p.kind)
+ }
+ for(const kit of swatches)for(const girl of [true,false]){
+  Object.assign(student,{girl,kit})
+  walk(11)
+  for(const full of [true,false])for(const look of [0,1.475]){
+   pitch=look
+   const mesh=pose13(full)
+   assert(mesh.length>30000&&mesh.length<limbs.length&&mesh.every(Number.isFinite))
+   if(full){
+    let maxY=-Infinity,minY=Infinity
+    for(let j=1;j<mesh.length;j+=4){maxY=Math.max(maxY,mesh[j]);minY=Math.min(minY,mesh[j])}
+    assert(maxY-minY>3.91&&maxY-minY<4.13)
+   }
+  }
+ }
+ for(const kind of ['desk','chair','meal','stool']){
+  const bases=kind==='desk'||kind==='chair'?floors:meals
+  for(const base of bases){
+   const p=all.find(o=>o.kind===kind&&o.base===base)
+   assert(p,kind+base)
+   setup(p,-1)
+   keys.add('KeyW');advance(.3)
+   assert(level===base&&cz<p.z-p.d,'side '+kind)
+   jump()
+   for(let i=0;i<90;i++){
+    advance(1/90)
+    if(cz>p.z-.09)keys.clear()
+   }
+
+   assert(!air&&Math.abs(level-p.top)<.01,'landing '+kind)
+   if(p.face!==null){
+    sit();assert(seated&&occupied.kind===kind)
+    assert(pose13(true).every(Number.isFinite));sit();assert(!seated)
+   }
+   keys.add('KeyS');advance(.95);keys.clear();advance(.5)
+   assert(!air&&level===base,'drop '+kind)
+  }
+ }
+ for(const kind of ['canopy','lane','piano','chair','stool']){
+  const p=all.find(o=>o.kind===kind)
+  walk(4);cx=p.x;cz=p.z;level=smoothY=p.top
+  sit();assert(seated&&occupied.kind===kind,kind)
+  keys.add('KeyW');advance(.05);assert(!seated)
+ }
+ walk(9);pitch=.16;student.third=true
+ const initial=[cx,cz,eye,pitch]
+ withCamera(()=>{assert(renderedBody&&Math.hypot(cx-initial[0],cz-initial[1])>4)})
+ assert.deepEqual(initial,[cx,cz,eye,pitch])
+ assert(cameraHit(663,8,347,1,0,0,12)<5.1)
+ assert(terrain(330,547)<0&&terrain(668,347)<0)
+ assert(softLeaves.length>100)
+ let probes=0
+ for(const [a,b] of softLeaves)for(let i=a;i<b;i+=4){
+  if(V[i+1]<3.81&&terrain(V[i],V[i+2])>0)probes++
+ }
+ assert(probes>500)
+ console.log('Student meshes, furniture, seating, walls and camera OK. Low willow points open:',probes)
+}
