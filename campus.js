@@ -1932,6 +1932,19 @@ function withCamera(draw){
 }
 let shadowAt=[0,0,0,0]
 
+// The generated materials are usable without any network connection.
+// Start optional detail textures only after the first interactive frame.
+let firstDraw=true
+const details=[]
+function detailImage(image,path){
+ const load=()=>{
+  image.decoding='async'
+  image.fetchPriority='low'
+  image.src=path+(window.yc9VersionQuery||'')
+ }
+ if(firstDraw)details.push(load)
+ else load()
+}
 function gpuStart(gl){
 
  const program=gl.createProgram()
@@ -2469,7 +2482,7 @@ a=a*grade;b=b*grade;c=c*grade;
 gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,foliage11);
 gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
 gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);gl.generateMipmap(gl.TEXTURE_2D);
-gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.activeTexture(gl.TEXTURE0);schedule()};im.src='./media2.png'+(window.yc9VersionQuery||'');}
+gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.activeTexture(gl.TEXTURE0);schedule()};detailImage(im,'./media2.png');}
  gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,2048,2048,0,gl.LUMINANCE,gl.UNSIGNED_BYTE,contact)
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.uniform1i(loc('ambientMap'),3);
  gl.activeTexture(gl.TEXTURE2)
@@ -2479,7 +2492,7 @@ gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.pixelStorei(gl.UNPACK
  if(typeof Image!=='undefined'){
  const im=new Image()
  im.onload=()=>{gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,atlas);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);const aniso=gl.getExtension('EXT_texture_filter_anisotropic');if(aniso)gl.texParameterf(gl.TEXTURE_2D,aniso.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(8,gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));gl.activeTexture(gl.TEXTURE0);schedule()}
- im.src=document.querySelector('#materials').src
+ detailImage(im,'./media1.png')
  }
 gl.activeTexture(gl.TEXTURE0)
  const menuTex=gl.createTexture()
@@ -2496,7 +2509,7 @@ gl.activeTexture(gl.TEXTURE0)
    for(let p of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,p,gl.CLAMP_TO_EDGE)
    gl.activeTexture(gl.TEXTURE0);schedule()
   }
-  art.src="./media3.png"+(window.yc9VersionQuery||'')
+  detailImage(art,'./media3.png')
  }
 
  let dir=loc('dir'),cam=loc('cam'),proj=loc('proj')
@@ -2601,7 +2614,7 @@ try{
 }catch(e){console.warn(e)}
 function fallback(){
  if(typeof Image!=='undefined'){
- let im=new Image();im.onload=()=>{let c=document.createElement('canvas');c.width=c.height=2048;let g=c.getContext('2d');g.drawImage(im,0,0);inks=new Uint32Array(g.getImageData(0,0,2048,2048).data.buffer);schedule()};im.src=document.querySelector('#materials').src}
+ let im=new Image();im.onload=()=>{let c=document.createElement('canvas');c.width=c.height=2048;let g=c.getContext('2d');g.drawImage(im,0,0);inks=new Uint32Array(g.getImageData(0,0,2048,2048).data.buffer);schedule()};detailImage(im,'./media1.png')}
 
  gpu=null;let c=document.createElement('canvas');canvas.replaceWith(c);canvas=c
  ctx=canvas.getContext('2d',{alpha:false})
@@ -2640,7 +2653,12 @@ function drawScene(save=false){
  else{
  let im=ctx.createImageData(w,h);render(w,h,new Uint32Array(im.data.buffer));ctx.putImageData(im,0,0)
  }
- $('#busy').style.display='none'
+ if(firstDraw){
+  firstDraw=false
+  $('#busy').style.display='none'
+  window.yc9FirstFrame?.()
+  if(details.length)requestAnimationFrame(()=>{for(const load of details.splice(0))load()})
+ }
 $('#north').style.transform='rotate('+angle+'rad)'
 labels.replaceChildren()
 if(show&&(!walking||!indoors(cx,cz))){
