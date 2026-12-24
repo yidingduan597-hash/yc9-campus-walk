@@ -271,3 +271,32 @@ console.log('leg poses pass')
  assert(probes>500)
  console.log('Student meshes, furniture, seating, walls and camera OK. Low willow points open:',probes)
 }
+
+// Each contact owns its own direction. Lifting the jump finger must not stop a run.
+{
+ function trial(code,rate,keyboard=false,warm=true){
+  walk(9);cx=816;cz=344;angle=0;level=smoothY=.24;setPace(rate)
+  const pad=el(),touch={pointerId:21,preventDefault(){}}
+  const press=code=>window.onkeydown({code,preventDefault(){}})
+  bindPad(pad,code)
+  if(keyboard){press(code);press('ShiftLeft')}
+  else pad.onpointerdown(touch)
+  if(warm)advance(.42)
+  const origin=cz
+  if(keyboard){press('Space');window.onkeyup({code:'Space'})}
+  else leap.onpointerdown({...touch,pointerId:22})
+  assert(air)
+  let peak=0
+  for(let i=0;i<120;i++){advance(1/120);peak=Math.max(peak,feet)}
+  assert(!air && (origin-cz)*(code==='KeyW'?1:-1)>1.85)
+  if(keyboard){window.onkeyup({code});window.onkeyup({code:'ShiftLeft'})}
+  else pad.onpointerup(touch)
+  assert(!keys.size&&!padTouches.size)
+  return peak
+ }
+ const still=trial('KeyW',1,false,false),walkPeak=trial('KeyS',1)
+ const run=trial('KeyW',6),back=trial('KeyS',6),sprint=trial('KeyW',1,true)
+ assert(Math.abs(still-1.926)<.005&&Math.abs(walkPeak-still)<.005)
+ for(const h of [run,back,sprint])assert(h>still*1.29&&h<2.51)
+ console.log('Simultaneous direction and jump OK. Normal / running apex:',still,run)
+}
