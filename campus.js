@@ -1,9 +1,17 @@
 "use strict";
+// A cached pre-wardrobe page may request the new game script first.
+if(typeof studentMesh!=='function'&&typeof location!=='undefined'&&location.hostname.endsWith('.github.io')){
+ const updated=new URL(location.href)
+ if(!updated.searchParams.has('studentUI')){
+  updated.searchParams.set('studentUI','1')
+  location.replace(updated.href)
+ }
+}
 
 
 
 const sin=Math.sin,cos=Math.cos,P=Math.PI*2,cream='#f9eed6',brick='#bb6750',blue='#476b7e',white='#fffdf0',path='#e7d9bc',grass='#94b973',dark='#527368';
-const floors=[.24,9.2,17.2,25.2,33.2],benchRows=[479,515,551,587,623,659,695],seats=[]
+const floors=[.24,9.2,17.2,25.2,33.2],benchRows=[479,515,551,587,623,659,695]
 const nearest=(v,arr)=>arr.reduce((p,h)=>Math.abs(v-h)<Math.abs(v-p)?h:p)
 
 let V=new Float32Array(14400000),groups=[],seed=113,used=0;V.push=function(...p){this.set(p,used);used+=p.length}
@@ -245,6 +253,38 @@ function lamp(x,y,z,w,d){
  box(x,z,w+.15,d+.12,y-.16,.16,'#c4c8c1')
  quad([x-w/2,y-.18,z-d/2],[x+w/2,y-.18,z-d/2],[x+w/2,y-.18,z+d/2],[x-w/2,y-.18,z+d/2],white)
 }
+// Mesh ranges with separate collision logic. Offsets are in V floats.
+const skipGrid=new Map(),softLeaves=[],tops=new Map(),interactSeats=[]
+function platform(x,z,w,d,base,top,kind,face=null){
+ const obj={x,z,w:w/2,d:d/2,base,top,kind,face}
+ if(face!==null)interactSeats.push(obj)
+ for(let a=Math.floor((x-w/2-1)/8);a<=Math.floor((x+w/2+1)/8);a++)
+ for(let b=Math.floor((z-d/2-1)/8);b<=Math.floor((z+d/2+1)/8);b++){
+  const k=a+256*b
+  if(!tops.has(k))tops.set(k,[])
+  tops.get(k).push(obj)
+ }
+}
+function nearby(x,z){return tops.get(Math.floor(x/8)+256*Math.floor(z/8))||[]}
+function furnitureHeight(x,z,base){
+ let y=base
+ for(const p of nearby(x,z)){
+  if(Math.abs(p.base-base)>.01)continue
+  const dx=Math.abs(p.x-x)-p.w,dz=Math.abs(p.z-z)-p.d
+  if(dx>.36||dz>.36)continue
+  // Keep a body radius at the side. Only the actual top can support feet.
+  if(dx<=.02&&dz<=.02)y=Math.max(y,p.top)
+ }
+ return y
+}
+function blockedSide(x,z,altitude,base){
+ for(const p of nearby(x,z)){
+  if(Math.abs(p.base-base)>.01||p.top<=altitude+.02)continue
+  let dx=Math.max(0,Math.abs(p.x-x)-p.w),dz=Math.max(0,Math.abs(p.z-z)-p.d)
+  if(dx*dx+dz*dz<.30*.30)return true
+ }
+ return false
+}
 function lesson(x,z,y,F){
  // front of the classroom faces east
  let m=z-5
@@ -273,18 +313,21 @@ function lesson(x,z,y,F){
 
  furnish.push([F,x+1.78,m,2,4.9])
  for(let i=0;i<5;i++)for(let j=0;j<3;j++){
- let X=x+7.79+i*3.53,Z=m+(j-1)*5.76
+ let X=x+7.79+i*3.53,Z=m+(j-1)*5.76,begin=used
+ platform(X,Z,1.19,3.91,y,y+1.72,'desk')
  box(X,Z,1.19,3.91,y+1.58,.14,'#e9bf86')
  box(X,Z,1.04,3.78,y+1.16,.4,'#c09264')
  for(let s of [-1,1]){
  box(X+.01,Z+s*1.69,.66,.13,y,1.22,alloy)
  let X2=X+1.21+rnd()*.31,Z2=Z+s*.98
+ platform(X2-.06,Z2,.94,1.49,y,y+1.02,'chair',P/4)
+ platform(X2+.49,Z2,.14,1.51,y,y+1.92,'rest')
  box(X2,Z2,1.02,1.49,y+.87,.15,'#c98e58')
  box(X2+.49,Z2,.14,1.51,y+1.23,.69,'#daa66c')
  for(let d of [-1,1])box(X2+.22,Z2+.57*d,.38,.096,y,1.42,alloy)
  if(rnd()<.38){box(X,Z2,.68,.94,y+1.73,.1,white);box(X,Z2,.72,.98,y+1.83,.03,rnd()<.44?'#6eabbc':'#a2be91')}
  }
- furnish.push([F,X+.66,Z,2.54,3.84])
+ skipGrid.set(begin,used)
  }
  for(let l=0;l<3;l++)for(let j=-1;j<=1;j++)lamp(x+5+l*8.5,y+7.6,m+j*6.2,3.6,.75)
  box(x+7,m,1.24,1.53,y+6.41,.57,steel);box(x+7,m,.14,.17,y+6.95,1.06,alloy)
@@ -481,9 +524,12 @@ for(let F=0;F<5;F++){
  if([0,2,3,5,6].includes(j%7)&&j<51)part(u+.0305,.405,.035,.294,1.677,.069,'#121315')
  }
  for(let j=-1;j<=1;j++)part(j*.204,.37,.094,.42,.18,.048,g)
+ const stoolStart=used
  part(0,1.72,1.42,.85,.91,.16,'#352c2b')
  for(let s of [-1,1])for(let d of [-1,1])part(.58*s,1.72+d*.3,.103,.11,0,.92)
- furnish.push([2,X,Z,3.58,1.5],[2,X,Z+1.72,1.42,.84])
+ skipGrid.set(stoolStart,used)
+ furnish.push([2,X,Z,3.58,1.5])
+ platform(X,Z+1.72,1.42,.85,y,y+1.07,'piano',0)
  }
  }
  if(i<3){group('教学楼间连廊 '+(i+1));link(bridges[i],z+15,classrooms[i+1][2]-15)
@@ -587,6 +633,7 @@ for(let x of [368,381,393,404]){
  for(let j=0;j<3;j++)line(x,539,x+1.53*cos(j*P/3),539+1.53*sin(j*P/3),.23,steel,8.24)
 }
 for(let x of [360.5,367.5,374.5,381.5,392.5,399.5])for(let z of [533.4,539.91]){
+ platform(x,z,4.79,1.54,meals[F],meals[F]+1.735,'meal')
  box(x,z,4.79,1.54,2.96,.145,"#c44d26")
  box(x,z,4.25,.92,2.79,.16,black)
  for(let s of [-1,1]){
@@ -594,6 +641,7 @@ for(let x of [360.5,367.5,374.5,381.5,392.5,399.5])for(let z of [533.4,539.91]){
  box(x+s*1.62,z,.16,3.12,1.73,.15,black)
  for(let d of [-1,1]){
  let X=x+s*1.61,Z=z+d*1.46
+ platform(X,Z,.90,.90,meals[F],meals[F]+1.04,'stool',d===1?0:Math.PI)
  disk(X,Z,.12,1.72,black,.55,.12,8);disk(X,Z,.48,2.27,red,.14,.49,32)
  }
  }
@@ -876,8 +924,8 @@ for(let x of [919,962]){court(x,616,37,68,true,'#487ac6');court(x,694,22,39,fals
 for(let x of [626,884])for(let z of (x===626?benchRows:benchRows.slice(3))){
  for(let s of [-1,1]){
  box(x,z+s*8.5,1.34,14,.86,.25,'#484539')
- seats.push([x,z+s*8.5])
- furnish.push([0,x,z+s*8.5,1.34,14])
+
+ platform(x,z+s*8.5,1.34,14,.24,1.215,'canopy','both')
  for(let j=-2;j<=2;j++)box(x+.251*j,z+s*8.5,.225,13.99,1.11,.105,'#a9754c')
 
  for(let q of [-1,1])box(x,z+s*8.5+q*5,.42,.48,.21,.72,alloy)
@@ -1097,14 +1145,16 @@ for(let s of [-1,1]){
  box(X,(l+r)/2,.44,r-l,.07,.17,'#ddd9ce')
  for(let z=l;z<r;z+=4)box(X,z,.451,.037,.071,.175,'#848784')
  for(let z=l+14;z<r-4;z+=32){
- let q=X+s*1.98
+ let q=X+s*1.98,begin=used
  for(let j=0;j<5;j++)box(q+s*(j-2)*.187,z,.16,4.56,1.14,.12,'#b48555')
  for(let j=0;j<4;j++)box(q+s*(.49+j*.054),z,.124,4.56,1.39+j*.24,.195,'#a67448')
  for(let b of [-1,1]){
  box(q,z+1.74*b,.75,.14,.1,1.04,'#343d42')
  beam(q+s*.41,1.12,z+1.74*b,q+s*.71,2.31,z+1.74*b,.064,'#353e41')
  }
- furnish.push([0,q,z,1.18,4.46])
+ skipGrid.set(begin,used)
+ platform(q,z,.91,4.56,.24,1.26,'lane',s*P/4)
+ platform(q+s*.57,z,.28,4.56,.24,2.305,'rest')
  }
  }
 }
@@ -1246,6 +1296,7 @@ function willow(x,z,h,r){
  disk(x,z,.49,3.33,bark,h*.56,.21,9)
  for(let i=0;i<10;i++){
  let t=P*(i+rnd()*.62)/10,X=x+.48*r*cos(t),Z=z+.48*r*sin(t),H=h*(.76+rnd()*.22)
+ const softStart=used
  beam(x,h*.38,z,X,H,Z,.181,bark)
  sprays.push([X,H,Z,r*.74])
  crown(X,Z,H-1.14,r*.37,r*.58,'#456234',6)
@@ -1261,6 +1312,7 @@ function willow(x,z,h,r){
  B=A
  }
  }
+ skipGrid.set(softStart,used);softLeaves.push([softStart,used])
  }}
 for(let v of [[330,547,23,10],[350,562,21,11],[422,559,25,10],[434,571,20,9],[490,537,26,10],[492,558,24,9],[328,626,24,10],[320,610,19,8],[310,593,22,9],[426,649,19,8],[641,457,23,11],[654,469,20,9],[521,447,15,5],[552,448,13,4],[490,1214,22,8],[563,1223,21,9],[1075,747,25,9],[1061,792,24,8]])willow(...v)
 for(let i=0;i<22;i++){
@@ -1324,7 +1376,7 @@ group('大理石路 · 乒乓球桌')
 flat(401,1225,96,16,'#dbd8d0',.21)
 for(let j=0;j<32;j++)line(353+j*3,1217,353+j*3,1233,.027,'#958e85',.222)
 for(let x of [380,394,408,422]){
- let z=1223
+ let z=1223,begin=used
  box(x,z,6.19,3.44,1.85,.12,'#265988')
  field(x,z,6.11,3.36,1.981,.047);line(x-3.1,z,x+3.1,z,.026,white,1.983)
  box(x,z,.033,3.72,1.98,.33,'#34414b')
@@ -1333,7 +1385,9 @@ for(let x of [380,394,408,422]){
  box(x+s*1.9,z,.17,3,.31,.17,blue)
  for(let d of [-1,1])beam(x+s*2.2,.32,z+d*1.13,x+s*1.44,1.86,z+d*1.13,.107,'#264564')
  }
- furnish.push([0,x,z,6.2,3.44])
+ skipGrid.set(begin,used)
+ platform(x,z,6.19,3.44,.24,1.983,'ping')
+ platform(x,z,.045,3.74,.24,2.345,'net')
 }
 group('林荫大道 · 青铜胸像')
 for(let s of [-1,1])for(let z of [898,958,1083]){
@@ -1731,12 +1785,14 @@ function visible(blocks,w,h){
 
 function footRaster(w,h,px){
  const A=cos(angle),B=sin(angle),C=sin(pitch),D=cos(pitch),F=focal(w,h),near=.33
- const buf=cache??=new Float32Array(2*V.length),pts=new Float64Array(12),tmp=new Float64Array(12)
+ const buf=cache??=new Float32Array(2*(V.length+limbs.length)),pts=new Float64Array(12),tmp=new Float64Array(12)
  let n=0
- for(let [first,stop] of visible(chunks,w,h))for(let i=first;i<stop;i+=12){
+ const parts=[[V,visible(chunks,w,h)]]
+ if(renderedBody)parts.push([renderedBody,[[0,renderedBody.length]]])
+ for(const [mesh,blocks] of parts)for(let [first,stop] of blocks)for(let i=first;i<stop;i+=12){
   let mask=31
   for(let j=0;j<3;j++){
-   let t=i+j*4,x=V[t]-cx,y=V[t+1]-eye,z=V[t+2]-cz,v=x*B+z*A
+   let t=i+j*4,x=mesh[t]-cx,y=mesh[t+1]-eye,z=mesh[t+2]-cz,v=x*B+z*A
    let u=pts[3*j]=x*A-z*B,b=pts[3*j+1]=y*D-v*C,d=pts[3*j+2]=-v*D-y*C
    mask&=(d<near?1:0)|(u*F<-.5*w*d?2:0)|(u*F>.5*w*d?4:0)|(b*F<-.5*h*d?8:0)|(b*F>.5*h*d?16:0)
   }
@@ -1752,7 +1808,7 @@ function footRaster(w,h,px){
   }
   for(let k=3;k+3<count;k+=3)for(let j=0;j<3;j++){
    let a=j?k+(j-1)*3:0
-   buf[n++]=tmp[a];buf[n++]=tmp[a+1];buf[n++]=tmp[a+2];buf[n++]=V[i+3]
+   buf[n++]=tmp[a];buf[n++]=tmp[a+1];buf[n++]=tmp[a+2];buf[n++]=mesh[i+3]
   }
  }
  let prev=[V,angle,pitch,cx,cz,span,arm]
@@ -1789,61 +1845,88 @@ function materialField(){
 }
 // First-person shoes and articulated trouser legs. World depth keeps the
 // near tread and railing in front of whichever limb is farther away.
-const limbs=new Float32Array(24576)
-let gaitForward=1,gaitSide=0
-function pose13(){
- let count=0
- const a=cos(angle),b=sin(angle)
- function vertex(u,v,y){return [cx+a*u-b*v,y,cz-b*u-a*v]}
- function shell(x,rings,segments=14){
-  let prior
-  for(const [y,f,w,d,k] of rings){
-   const rim=[]
-   for(let j=0;j<segments;j++){
-    const t=P*j/segments
-    rim.push(vertex(x+w*cos(t),f+d*sin(t),y))
-   }
-   if(prior)for(let j=0;j<segments;j++){
-    const l=(j+1)%segments,q=.86+.11*sin(P*j/segments)+.06*cos(P*j/segments)
-    const c=((k>>16)*q|0)|((k>>8&255)*q<<8)|((k&255)*q<<16)
-    for(const p of [prior[j],rim[j],rim[l],prior[j],rim[l],prior[l]]){
-     limbs[count++]=p[0];limbs[count++]=p[1];limbs[count++]=p[2];limbs[count++]=c
-    }
-   }
-   prior=rim
-  }
+const limbs=new Float32Array(250000)
+let turnLag=0,gaitForward=1,gaitSide=0,renderedBody=null
+const student={girl:false,kit:'tracksuit',third:false}
+const characterKey='yc9.student.v1'
+try{
+ const p=JSON.parse(localStorage.getItem(characterKey))
+ if(p&&['tracksuit','formal','polo'].includes(p.kit)){
+  student.kit=p.kit;student.girl=!!p.girl;student.third=!!p.third
  }
- const base=level+feet,denim=0x167b72
- for(let s of [-1,1]){
-  const cycle=stride+(s<0?Math.PI:0),swing=Math.max(0,sin(cycle))*lift
-  const step=-cos(cycle)*lift
-  const x=s*.239+step*gaitSide*.104,f=air?.21+s*.18:.14+step*gaitForward*.419
-  let y=base
-  if(!air){
-   const p=vertex(x,f,0),t=groundAt(p[0],p[2])
-   if(t>0&&Math.abs(t-level)<.465)y=t
-   y+=.025+swing*(.18+Math.max(0,y-level)*.48)+(Math.abs(y-level)>.1?.047:0)
-  }else y+=.03+Math.min(.38,feet*.37)*(s>0?1:.58)
-  const bend=Math.max(0,y-base),knee=f*.48-.104+swing*.19+bend*.48
-  const h=base+1.105+.52*bend
-  shell(x,[[y,f+.104,.118,.307],[y+.049,f+.104,.127,.311,0x414949],
-   [y+.104,f+.105,.129,.31,0xf5f5ee],[y+.157,f+.098,.123,.298,0xffffff],
-   [y+.18,f+.064,.121,.254,0xd5dbdc],[y+.255,f-.014,.116,.17,0xe9ebed],
-   [y+.28,f-.02,.11,.138,0x535b60],[y+.28,f-.02,.001,.001,0x454c4f]])
-  for(let i=0;i<3;i++){
-   const l=y+.206+i*.017,v=f+.232-i*.036
-   shell(x,[[l,v,.085,.015],[l+.016,v,.085,.015,0xffffff],[l+.018,v,.001,.001,0xffffff]],8)
-  }
-  shell(x,[[y+.204,f,.106,.115],[y+.36,f,.11,.118,0xe6ebe9],
-   [y+.37,f,.147,.146,0x164d4b],[y+.45,f,.152,.161,denim],
-   [y+.5,f,.175,.177,0x25887b],[y+.55,f,.163,.165,0x136961],
-   [h-.09,knee-.018,.18,.184,denim],[h,knee,.185,.19,0x268377],
-   [h+.076,knee-.012,.182,.178,0x208c7e],[base+1.81,-.314,.197,.204,denim],
-   [base+1.99,-.37,.168,.171,0x17635d]])
- }
- return limbs.subarray(0,count)
+}catch{}
+function pose13(full=student.third){
+ return studentMesh(limbs,{...student,full,x:cx,z:cz,base:level+feet,yaw:seated?seatAngle:angle,
+ phase:stride,turnLag,breath:Math.sin(performance.now()*.00162),look:pitch,walk:lift,run:clamp((speed-3)/6,0,1)*lift,side:gaitSide,forward:gaitForward,
+ seat:seated?occupied.top-level:0,jumping:air?clamp(.25+feet*.61,0,1):0,ground:groundAt})
 }
-
+// Sweep the camera boom against solid geometry. Only collect nearby triangles
+// on entering a new area, not every time the player turns.
+let cameraZone=null,boom=0,boomTime=0,frontView=false
+function cameraHit(x,y,z,a,b,c,len){
+ const range=len+4
+ if(!cameraZone||Math.hypot(cameraZone.x-x,cameraZone.y-y,cameraZone.z-z)+len>cameraZone.range){
+  const items=[]
+  let leaf=0
+  for(const [start,end,X,Y,Z,r] of chunks){
+   if((X-x)**2+(Y-y)**2+(Z-z)**2>(range+r)**2)continue
+   for(let i=start;i<end;i+=12){
+    while(leaf<softLeaves.length&&softLeaves[leaf][1]<=i)leaf++
+    if(leaf<softLeaves.length&&softLeaves[leaf][0]<=i)continue
+    let outside=false
+    for(let j=0;j<3;j++){
+     const u=(j===0?x:j===1?y:z),v=V[i+j],w=V[i+j+4],t=V[i+j+8]
+     if(Math.max(v,w,t)<u-range||Math.min(v,w,t)>u+range){outside=true;break}
+    }
+    if(!outside)items.push(i)
+   }
+  }
+  cameraZone={x,y,z,range,items}
+ }
+ for(const i of cameraZone.items){
+  const X=V[i],Y=V[i+1],Z=V[i+2],dx=x-X,dy=y-Y,dz=z-Z
+  const ex=V[i+4]-X,ey=V[i+5]-Y,ez=V[i+6]-Z,fx=V[i+8]-X,fy=V[i+9]-Y,fz=V[i+10]-Z
+  const px=b*fz-c*fy,py=c*fx-a*fz,pz=a*fy-b*fx,D=ex*px+ey*py+ez*pz
+  if(Math.abs(D)<1e-8)continue
+  const u=(dx*px+dy*py+dz*pz)/D
+  if(u<0||u>1)continue
+  const qx=dy*ez-dz*ey,qy=dz*ex-dx*ez,qz=dx*ey-dy*ex,v=(a*qx+b*qy+c*qz)/D
+  if(v<0||u+v>1)continue
+  const t=(fx*qx+fy*qy+fz*qz)/D
+  if(t>.001&&t<len)len=t
+ }
+ return len
+}
+function followCamera(){
+ if(!student.third)return null
+ const heading=frontView?angle+Math.PI:angle
+ const tilt=clamp((frontView?.084:.22)+pitch*.71,-.16,1.13),a=sin(heading)*cos(tilt),b=sin(tilt),c=cos(heading)*cos(tilt)
+ let Y=smoothY+(seated?2.22:2.29)
+ const distance=Math.max(6.2,9.9*focal(innerWidth,innerHeight)/innerHeight)
+ let want=cameraHit(cx,Y,cz,a,b,c,distance+.62)-.62
+ if(want<distance*.84){
+  Y+=clamp(1-want/(distance*.84),0,1)*(seated?.51:1.49)
+  want=Math.min(want,cameraHit(cx,Y,cz,a,b,c,want+.62)-.62)
+ }
+ const t=performance.now(),elapsed=Math.max(0,t-boomTime);boomTime=t
+ if(!boom||want<boom||elapsed>400)boom=want
+ else boom+=(want-boom)*(1-Math.exp(-elapsed*.009))
+ if(boom<2.35)return null
+ return [cx+a*boom,cz+c*boom,Y+b*boom,tilt,heading]
+}
+function withCamera(draw){
+ if(!walking)return draw()
+ const cam=followCamera(),old=[cx,cz,eye,pitch,angle]
+ shadowAt=[cx,level,cz,cam?1:0]
+ renderedBody=cam||pitch>.12||lift>.01||seated||air?pose13(!!cam):null
+ try{
+  if(cam)[cx,cz,eye,pitch,angle]=cam
+  return draw()
+ }finally{
+  ;[cx,cz,eye,pitch,angle]=old;renderedBody=null
+ }
+}
+let shadowAt=[0,0,0,0]
 
 function gpuStart(gl){
 
@@ -1890,7 +1973,7 @@ float lid=-f-1.; photo=f< -8.?vec3((vec2(mod(-f-16.,2048.),floor((-f-16.)/2048.)
  ${gl.getExtension('OES_standard_derivatives')?'#extension GL_OES_standard_derivatives : enable\n#define HD_FOOTPRINT 1':''}
 
  precision highp float;
- uniform sampler2D lightMap;uniform sampler2D leaves;uniform sampler2D atlas;uniform sampler2D ambientMap;uniform sampler2D material; uniform vec4 viewMode;uniform sampler2D depthPass,reflected; uniform vec4 dir,cam,proj,renderInfo;uniform vec4 tileOrigin;uniform sampler2D menuTex;
+ uniform vec4 contactPoint;uniform bool drawingStudent;uniform sampler2D lightMap;uniform sampler2D leaves;uniform sampler2D atlas;uniform sampler2D ambientMap;uniform sampler2D material; uniform vec4 viewMode;uniform sampler2D depthPass,reflected; uniform vec4 dir,cam,proj,renderInfo;uniform vec4 tileOrigin;uniform sampler2D menuTex;
  const vec3 east=vec3(${(477*LA-89*LB)/1820+.5},${(477*LB+89*LA)*LC/1820+.5},${(477*LB+89*LA)*LD});
  varying vec3 rgb;
  varying vec3 shade; varying vec3 world; varying vec3 leafUV; varying vec3 photo;
@@ -2019,7 +2102,7 @@ void main(){
  if(leafUV.z>.5){
   coverage=smoothstep(.17,.74,sampleLeaf.a);
   if(coverage<(viewMode.x>.5?.018:.45))discard;
- } float s=visibility();vec3 sourceColor=leafUV.z>.5?sampleLeaf.rgb/max(sampleLeaf.a,.01):rgb; vec3 texel=texture2D(atlas,photo.xy).rgb;float shadow=s;if(photo.z>.5){sourceColor=texel;shadow*=.32;}float X=world.x-620.;float Z=world.z-680.;float y=world.y;float dist=haze>0.?haze/.00064:250.;float a=sourceColor.r*255.;float b=sourceColor.g*255.;float c=sourceColor.b*255.;
+ } float s=visibility();if(drawingStudent){gl_FragColor=vec4(rgb*(1.-.32*s)+.018*s,1.);return;}vec3 sourceColor=leafUV.z>.5?sampleLeaf.rgb/max(sampleLeaf.a,.01):rgb; vec3 texel=texture2D(atlas,photo.xy).rgb;float shadow=s;if(photo.z>.5){sourceColor=texel;shadow*=.32;}float X=world.x-620.;float Z=world.z-680.;float y=world.y;float dist=haze>0.?haze/.00064:250.;float a=sourceColor.r*255.;float b=sourceColor.g*255.;float c=sourceColor.b*255.;
  #ifdef HD_FOOTPRINT
   vec3 footprint=fwidth(world);
   vec3 ns=cross(dFdx(world),dFdy(world));
@@ -2331,6 +2414,8 @@ a=a*grade;b=b*grade;c=c*grade;
 
 
  color=mix(color,vec3(.808,.867,.915),min(.74,haze*.79));
+ vec3 dv=world-contactPoint.xyz;
+ color*=1.-contactPoint.w*.32*(1.-smoothstep(.06,.82,dot(dv.xz,dv.xz)+abs(dv.y)));
  gl_FragColor=vec4(color,coverage);
 
  }`)
@@ -2353,6 +2438,7 @@ a=a*grade;b=b*grade;c=c*grade;
  for(let p of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,p,gl.CLAMP_TO_EDGE)
  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,L,L,0,gl.RGBA,gl.UNSIGNED_BYTE,data)
  let loc=n=>gl.getUniformLocation(program,n)
+ const studentSlot=loc('drawingStudent'),contactSlot=loc('contactPoint')
  const viewMode=loc('viewMode'),aa=!!gl.getContextAttributes()?.antialias&&gl.getParameter(gl.SAMPLES)>1
  gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture())
  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,512,512,0,gl.RGBA,gl.UNSIGNED_BYTE,materialField())
@@ -2469,15 +2555,16 @@ gl.activeTexture(gl.TEXTURE0)
    gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(-tileX,-tileY,w,h)
    gl.uniform1i(depthSlot,5);gl.uniform1i(mirrorSlot,doMirror?6:0)
   }else if(!useAO){gl.uniform1i(depthSlot,0);gl.uniform1i(mirrorSlot,0)}
+  gl.uniform4f(contactSlot,shadowAt[0],shadowAt[1],shadowAt[2],walking?shadowAt[3]:0)
   gl.uniform4f(viewMode,aa?1:0,useAO?(doMirror?2:1):0,tw,th)
 
 
   gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.vertexAttribPointer(a,4,gl.FLOAT,false,0,0)
  for(let [start,end] of ranges)gl.drawArrays(gl.TRIANGLES,start/4,(end-start)/4)
- if(walking&&!seated&&pitch>.26){
-  const body=pose13()
+ if(walking&&renderedBody){
+  const body=renderedBody;gl.uniform1i(studentSlot,1)
   gl.bindBuffer(gl.ARRAY_BUFFER,legBuffer);gl.bufferData(gl.ARRAY_BUFFER,body,gl.DYNAMIC_DRAW)
-  gl.vertexAttribPointer(a,4,gl.FLOAT,false,0,0);gl.drawArrays(gl.TRIANGLES,0,body.length/4)
+  gl.vertexAttribPointer(a,4,gl.FLOAT,false,0,0);gl.drawArrays(gl.TRIANGLES,0,body.length/4);gl.uniform1i(studentSlot,0)
  }
  gl.bindBuffer(gl.ARRAY_BUFFER,cardBuf);gl.vertexAttribPointer(a,4,gl.FLOAT,false,0,0)
  if(aa)gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE)
@@ -2529,6 +2616,11 @@ Array.from(nav.children).forEach((b,j)=>b.classList.toggle('on',j===i))
 $('#sub').textContent=String(i+1).padStart(2,'0')+'  /  '+name
 schedule(false)}
 function paint(save=false){
+ const looking=walking&&pitch>1.02&&!student.third
+ nav.classList.toggle('tucked',looking)
+ $('.hint').style.visibility=looking||walking&&student.third?'hidden':''
+ return withCamera(()=>drawScene(save))}
+function drawScene(save=false){
  if(!save){let bottom=(Math.max(44,nav.clientHeight||44)+37)+'px';if($('.hint').style.bottom!==bottom)$('.hint').style.bottom=bottom}
  const sc=renderScale(save)
  let w=Math.round(innerWidth*sc),h=Math.round(innerHeight*sc)
@@ -2546,6 +2638,12 @@ for(let [name,x,y,z] of tags){let [u,v,d]=walking?footProject(x,Math.min(y,15),z
 if(u<30||v<50||u>innerWidth-30||v>innerHeight-75||(arm&&d>=arm)||used.some(([x,y])=>Math.abs(x-u)<75&&Math.abs(y-v)<36))continue
 used.push([u,v]);let b=document.createElement('b');b.style.left=u+'px';b.style.top=v+'px';b.textContent=name;labels.append(b)}
 }}
+// Idle breathing changes the mesh only, never the camera. Limit idle
+// redraws to when a character is in frame and the tab is visible.
+if(typeof document.hidden==='boolean')setInterval(()=>{
+ if(walking&&gpu&&!document.hidden&&!looping&&!scheduled&&(pitch>.77||student.third)&&
+   !outfitDialog.open&&!options.open&&!gallery11.open&&!$('dialog').open&&!$('#export8').disabled)schedule()
+},125)
 function schedule(){
  if(!scheduled){scheduled=true;requestAnimationFrame(()=>{scheduled=false;if(!walking||!looping)paint()})}
 }
@@ -2577,7 +2675,7 @@ function updateLook(dt,key){
  if(!seconds){
   const x=dragX+hx*rate*dt,y=dragY+hy*rate*.68*dt
   const f=Math.min(1,Math.min(2.6,rate*2.1)*dt/Math.max(.000001,Math.hypot(x,y)))
-  angle+=x*f;pitch=clamp(pitch+y*f,-1.42,1.42);stopLook();return
+  angle+=x*f;pitch=clamp(pitch+y*f,-1.42,1.51);stopLook();return
  }
  const n=Math.max(1,Math.ceil(dt*180)),h=dt/n
  for(let i=0;i<n;i++){
@@ -2590,7 +2688,7 @@ function updateLook(dt,key){
   const x=dx+velX*h,y=dy+velY*h
   const cap=Math.min(2.6,rate*2.1)*h
   const f=Math.min(1,cap/Math.max(.000001,Math.hypot(x,y)))
-  angle+=x*f;pitch=clamp(pitch+y*f,-1.42,1.42)
+  angle+=x*f;pitch=clamp(pitch+y*f,-1.42,1.51)
  }
  if(Math.abs(dragX)<.00012)dragX=0
  if(Math.abs(dragY)<.00012)dragY=0
@@ -2629,6 +2727,8 @@ const grid=new Uint8Array(2600*2900)
 function obstacles(grid,plane){
  const pt=new Float64Array(4)
  for(let i=0;i<V.length;i+=12){
+  const end=skipGrid.get(i)
+  if(end){i=end-12;continue}
   if(Math.min(V[i+1],V[i+5],V[i+9])>plane||Math.max(V[i+1],V[i+5],V[i+9])<=plane)continue
   let n=0
   for(let j=i;j<i+12;j+=4){
@@ -2649,7 +2749,7 @@ const maps=floors.map((y,i)=>i?new Uint8Array(grid.length):grid)
 for(let [i,y] of floors.entries())for(let h of [1.41,2.64,3.57])obstacles(maps[i],y+h)
 for(let [F,x,z,w,d] of furnish)for(let j=Math.round(2*z-d)-1;j<=Math.round(2*z+d)+1;j++)
  maps[F].fill(1,j*2600+Math.round(2*x-w)-1,j*2600+Math.round(2*x+w)+2)
-let smoothY=.24,seated=false,stand=null
+let smoothY=.24,seated=false,stand=null,occupied=null,seatAngle=0
 const isStep=y=>Math.abs(nearest(y,floors)-y)>.01
 
 
@@ -2658,6 +2758,10 @@ const isStep=y=>Math.abs(nearest(y,floors)-y)>.01
 let level=.24,speed=0,lift=0,stride=0,bob=picture.bob
 function indoors(x,z){return classrooms.findIndex(([a,b,m])=>x>a&&x<b&&Math.abs(z-m)<15.3)>=0}
 function groundAt(x,z){
+ const base=terrain(x,z)
+ return base>0?furnitureHeight(x,z,base):base
+}
+function terrain(x,z){
  if(x<50||x>1220||z<50||z>1370)return -1
  let id=Math.round(x*2)+2600*Math.round(z*2)
 
@@ -2697,7 +2801,7 @@ function groundAt(x,z){
   if(z>543.49&&(y>2||Math.abs(x-387)>3.6))return -1
   if(z<529.93)return -1
   if(Math.abs(z-536)<1.11&&[368,381,393,404].some(X=>Math.abs(X-x)<1.11))return -1
-  if(Math.min(Math.abs(z-533.4),Math.abs(z-539.91))<2.48&&[360.5,367.5,374.5,381.5,392.5,399.5].some(X=>Math.abs(X-x)<3.04))return -1
+
   return y
  }
  if(cx>355.4&&cx<418.6&&cz>=527.3&&cz<544.55)return -1
@@ -2718,7 +2822,7 @@ function groundAt(x,z){
  return best
  }}
  let floor=nearest(level,floors),F=floors.indexOf(floor)
- if(Math.abs(floor-level)>.43&&level>1.8)return -1
+ if(Math.abs(floor-level)>.43&&level>floor+2.15)return -1
  if(F&&!classrooms.some(([a,b,m],i)=>(x>a&&x<b&&Math.abs(z-m)<=15.03)||(F===1&&i<3&&Math.abs(x-bridges[i])<5.5&&z>=m+14.9&&z<=classrooms[i+1][2]-14.9)))return -1
  if(maps[F][id])return -1
  for(const [a,b,m] of classrooms)if(x>=a+45.2&&x<=a+49.6&&Math.abs(z-m+5)<=6.8)return floor+.36
@@ -2755,9 +2859,13 @@ function where(){
  if(name==='校园步道'&&Math.hypot(cx-places[spot][1],cz-places[spot][2])<35)name=places[spot][0]+'附近'
  if(cx>355&&cx<419&&cz>527&&cz<544.55)name='食堂 · '+(cx>406.4&&cz<541?'楼梯间':'一二三'[meals.indexOf(nearest(level,meals))]+'楼就餐区')
  if(cx>=515&&cx<=695&&cz>=269&&cz<=433)name='体育馆 · '+(cx>=668?'室外看台':cz>425?'入口台阶':cx>=638&&Math.abs(cz-347)<66?'馆内看台':cx>=633&&Math.abs(cz-347)<66?'馆内看台入口':'篮球场')
- $('#sit').hidden=!seated&&!nearSeat()
- if(!$('#sit').hidden)$('#sit').textContent=seated?'起身　E':'坐下　E'
-
+ const near=!seated&&!air&&nearSeat()
+ const btn=$('#sit')
+ btn.hidden=false
+ btn.disabled=!seated&&!near
+ const label=seated?'起身':near?'坐下':'靠近座位坐下'
+ if(btn.textContent!==label)btn.textContent=label
+ btn.title='E · 白棚、林荫道、教室、食堂和琴凳'
  if($('#sub').textContent!==name)$('#sub').textContent=name
 }
 
@@ -2765,15 +2873,39 @@ function where(){
 const places=[['东门',1157,766,P/4,-.165],['南门',473,1313,0,-.15],['笃学楼',587,1023,0,-.075],['走廊',595,996,-1.46,.055],['教室',630.8,984,1.57,.05],['楼梯',716,1223,0,-.28],['二层连廊',647,932,P/2,.05,9.2],['林荫道',473,1095,0,-.03],['钟楼',441,656,-.09,-.254],['科技馆',470,729,1.53,-.129],['排球场',576,553,-.265,-.08],['操场',820,454,0,0],['艺术楼',491,1222,-.81,-.217],['体育馆',598,441,0,-.095],['报告厅',916,1016,.21,-.19],['敬业楼',552,904,0,-.115],['砺志楼',645,1134,0,-.12],['修德楼',716,1245,0,-.13]]
 places.push(['三楼钢琴',768,1226.45,0,.32,17.2],['食堂',387.8,542.4,.47,.012,1.37],['假山',400,651,.3,-.11],['白棚',634,489,1.57,.02],['乒乓球桌',411,1229,.56,.24],['名人铜像',482,1086,-1.2,.12],['花径',536,1091,Math.PI,.27])
 places.push(['食堂楼梯',409.8,542.7,0,-.1,1.37],['食堂二楼',387,542.6,.38,.03,10.57],['食堂三楼',387,542.6,.38,.03,19.77],['馆内球场',598,415,.47,.04,2.4],['馆内看台',634,347,-P/4,-.14,2.4],['室外看台',702,347,P/4,-.16],['报告厅台阶',904,987,0,.09])
-function nearSeat(){return seats.find(([x,z])=>Math.abs(cx-x)<3.86&&Math.abs(cz-z)<7.3)}
+function nearSeat(){
+ let best=null,distance=3.95
+ for(const p of interactSeats){
+  if(Math.abs(level-p.base)>.08&&Math.abs(level-p.top)>.08)continue
+  let z=clamp(cz,p.z-p.d+.43,p.z+p.d-.43)
+  const d=Math.hypot(cx-p.x,cz-z)
+  if(d>=distance||d>(p.kind==='canopy'?3.95:2.56))continue
+  if(p.kind==='lane'&&(cx-p.x)*Math.sign(p.face)>.42)continue
+  if(p.kind==='stool'&&(cz-p.z)*cos(p.face)<-.5)continue
+  let clear=true
+  for(let j=1;j<8;j++){
+   const x=cx+(p.x-cx)*j/8,t=cz+(z-cz)*j/8
+   if(terrain(x,t)<0||furnitureHeight(x,t,p.base)>p.top+.2){clear=false;break}
+  }
+  if(clear){best={...p,z};distance=d}
+ }
+ return best
+}
+function unseat(){
+ if(!seated)return
+ ;[cx,cz,angle,pitch,level]=stand
+ seated=false;occupied=null;smoothY=level
+}
 function sit(){
  if(!walking||air)return
- if(seated){[cx,cz,angle,pitch]=stand;seated=false}
+ if(seated)unseat()
  else{
- let seat=nearSeat();if(!seat)return
- stand=[cx,cz,angle,pitch];angle=cx>seat[0]?-P/4:P/4;cx=seat[0];cz=clamp(cz,seat[1]-6.6,seat[1]+6.6);pitch=0;seated=true
+  const p=nearSeat();if(!p)return
+  stand=[cx,cz,angle,pitch,level];occupied=p
+  angle=seatAngle=p.face==='both'?(cx>p.x?-P/4:P/4):p.face
+  cx=p.x;cz=p.z;level=smoothY=p.base;pitch=0;seated=true
  }
- keys.clear();speed=lift=0;refreshEye();where();schedule()
+ stopLook();keys.clear();speed=lift=squash=0;refreshEye();where();schedule()
 }
 $('#sit').onclick=sit
 Array.from($('#pad').children).forEach((el,i)=>{
@@ -2805,20 +2937,20 @@ paceBar.oninput=()=>setPace(paceBar.value,true)
 paceBar.onpointerup=()=>paceBar.blur()
 for(const b of $('.gear').children)b.onclick=()=>{setPace(b.dataset.speed,true);b.blur()}
 leap.onclick=()=>{jump();leap.blur()}
-function resetGait(){stopLook();pts.clear();
- keys.clear();speed=lift=stride=feet=rise=squash=0;held=air=false;smoothY=level;if(seated){[cx,cz,angle,pitch]=stand;seated=false}
+function resetGait(){turnLag=0;stopLook();pts.clear();
+ keys.clear();speed=lift=stride=feet=rise=squash=0;held=air=false;smoothY=level;unseat()
  eye=level+3.68
 }
 function kick(){
  if(!looping){looping=true;last=performance.now();requestAnimationFrame(tick)}
 }
 function jump(){
- if(!walking||seated||air||$('dialog').open||$('#options').open)return
- air=true;rise=7.38;squash=0;kick()
+ if(!walking||seated||air||$('dialog').open||$('#options').open||outfitDialog.open)return
+ air=true;rise=10.75;squash=0;kick()
 }
 function refreshEye(){
  let magnitude=air?0:lift
- eye=smoothY+(seated?2.55:3.68)+(bob?magnitude*((isStep(level)?.036:.022)*sin(stride*2)+.006*sin(stride))-squash*.36:0)
+ eye=smoothY+(seated?occupied.top-level+1.87:3.68)+(bob?magnitude*((isStep(level)?.036:.022)*sin(stride*2)+.006*sin(stride))-squash*.36:0)
 }
 
 
@@ -2835,7 +2967,7 @@ function menu(){
  $('#orient').title=walking?'面向正北':'正北俯视'
 }
 function walk(i=0){
- walking=true;spot=i;arm=0;zoom=1;menu()
+ walking=true;boom=0;spot=i;arm=0;zoom=1;menu()
  let [name,x,z,a,p]=places[i]
  cx=x;cz=z;angle=a;pitch=p;level=places[i][5]||.24;eye=level+3.68;stride=speed=lift=0;smoothY=level
  for(let b of nav.children)if(b.textContent===name)b.scrollIntoView?.({block:'nearest',inline:'center'})
@@ -2844,8 +2976,11 @@ function walk(i=0){
 }
 function advance(dt){
  const key=(...names)=>+names.some(n=>keys.has(n))
+ const prevAngle=angle
  updateLook(dt,key)
- const forward=key('KeyW')-key('KeyS'),side=key('KeyD')-key('KeyA'),quick=key('ShiftLeft','ShiftRight');if(seated){if(forward||side)sit();else return}
+ turnLag+=(clamp((angle-prevAngle)/dt,-1,1)-turnLag)*(1-Math.exp(-dt*12))
+ if(Math.abs(turnLag)<.007)turnLag=0
+ const forward=key('KeyW')-key('KeyS'),side=key('KeyD')-key('KeyA'),quick=key('ShiftLeft','ShiftRight');if(seated){if(forward||side){unseat();refreshEye()}else return}
  if(forward||side){gaitForward=forward/Math.hypot(forward,side);gaitSide=side/Math.hypot(forward,side)}
  const moving=!!(forward||side),nrm=Math.max(1,Math.hypot(forward,side))
  const ux=(side*cos(angle)-forward*sin(angle))/nrm,uz=(-forward*cos(angle)-side*sin(angle))/nrm
@@ -2859,13 +2994,14 @@ function advance(dt){
   // Use absolute height in flight. A higher floor must not boost a jump.
   let footY=level+feet
   if(air){
-   footY+=rise*h-11.067*h*h
-   rise-=22.134*h
+   footY+=rise*h-15*h*h
+   rise-=30*h
   }
   const steps=Math.max(1,Math.ceil(speed*h*8)),dx=ux*speed*h/steps,dz=uz*speed*h/steps
   function move(x,z){
-   const y=groundAt(x,z)
-   if(y<=0)return
+   const base=terrain(x,z)
+   if(base<=0||blockedSide(x,z,footY,base))return
+   const y=furnitureHeight(x,z,base)
    const delta=y-level
    if(delta>.431&&(!air||y>footY+.015))return
    if(air&&rise>0&&y>footY+.015){
@@ -2898,19 +3034,84 @@ function tick(t){
  last=t
  advance(elapsed)
  paint()
- if(!turning()&&!keys.size&&!lift&&!air&&!squash&&smoothY===eyeFloor()){speed=0;looping=false;return}
+ if(!turnLag&&!turning()&&!keys.size&&!lift&&!air&&!squash&&smoothY===eyeFloor()){speed=0;looping=false;return}
  requestAnimationFrame(tick)
 }
 
 
 
 $('#walk').onclick=()=>walking?choose(active):walk(spot)
+// Orthographic fitting room, with its own depth buffer even on software devices.
+const outfitDialog=$('#closet'),swatches=['tracksuit','polo','formal']
+let fittingAngle=Math.PI-.22,portrait=false
+function fitting(){
+ const canvas=$('#mirror'),g=canvas.getContext('2d'),W=canvas.width,H=canvas.height
+ if(!g?.putImageData)return
+ const mesh=studentMesh(limbs,{...student,full:true,base:0,x:0,z:0,yaw:fittingAngle,walk:0,phase:0,run:0,side:0,forward:1,jumping:0,seat:0})
+ const pic=g.createImageData(W,H),px=new Uint32Array(pic.data.buffer),depth=new Float32Array(W*H).fill(-10)
+ const scale=portrait?.526:.226
+ for(let i=0;i<mesh.length;i+=4){mesh[i]=W/2+mesh[i]*H*scale;mesh[i+1]=H*(.042+(4.05-mesh[i+1])*scale)}
+ for(let i=0;i<mesh.length;i+=12){
+  const x=mesh[i],y=mesh[i+1],X=mesh[i+4],Y=mesh[i+5],U=mesh[i+8],T=mesh[i+9]
+  const d=(X-x)*(T-y)-(U-x)*(Y-y)
+  if(Math.abs(d)<.001)continue
+  const l=Math.max(0,Math.ceil(Math.min(x,X,U))),r=Math.min(W-1,Math.max(x,X,U))
+  const bottom=Math.min(H-1,Math.max(y,Y,T))
+  for(let j=Math.max(0,Math.ceil(Math.min(y,Y,T)));j<=bottom;j++)for(let k=l;k<=r;k++){
+   const a=((k-x)*(T-y)-(j-y)*(U-x))/d,b=((j-y)*(X-x)-(k-x)*(Y-y))/d,c=1-a-b
+   if(a<0||b<0||c<0)continue
+   const index=j*W+k,z=mesh[i+2]*c+mesh[i+6]*a+mesh[i+10]*b
+   if(z<=depth[index])continue
+   depth[index]=z;px[index]=mesh[i+3]|0xff000000
+  }
+ }
+ g.putImageData(pic,0,0)
+}
+function refreshStudent(){
+ $('#front').hidden=!student.third
+ $('#front').textContent=frontView?'回到背后':'看正面'
+ $('#switchView').textContent=student.third?'切回第一人称':'切到第三人称'
+ for(const [id,on] of [['boy',!student.girl],['girl',student.girl],...swatches.map(k=>[k,k===student.kit])]){
+  $('#'+id).setAttribute?.('aria-pressed',String(on))
+ }
+ if(outfitDialog.open)fitting()
+}
+function changeStudent(p){
+ Object.assign(student,p)
+ try{localStorage.setItem(characterKey,JSON.stringify(student))}catch{}
+ refreshStudent();schedule()
+}
+function switchView(){stopLook();boom=0;frontView=false;pitch=0;changeStudent({third:!student.third})}
+function faceView(){stopLook();boom=0;pitch=0;frontView=!frontView;refreshStudent();schedule()}
+$('#front').onclick=faceView
+$('#detail').onclick=()=>{portrait=!portrait;$('#detail').textContent=portrait?'全身':'近看';fitting()}
+function showOutfit(){
+ stopLook();pts.clear();keys.clear();held=false;speed=0;lift=0
+ fittingAngle=Math.PI-.22;outfitDialog.showModal();refreshStudent()
+}
+$('#switchView').onclick=switchView
+$('#dress').onclick=showOutfit
+$('#outfitDone').onclick=()=>outfitDialog.close()
+$('#boy').onclick=()=>changeStudent({girl:false})
+$('#girl').onclick=()=>changeStudent({girl:true})
+for(const k of swatches)$('#'+k).onclick=()=>changeStudent({kit:k})
+$('#reverse').onclick=()=>{fittingAngle+=Math.PI;fitting()}
+let dragFit=null
+$('#mirror').onpointerdown=e=>{dragFit=[e.clientX,fittingAngle];e.target.setPointerCapture(e.pointerId)}
+$('#mirror').onpointermove=e=>{if(dragFit){fittingAngle=dragFit[1]+(e.clientX-dragFit[0])*.021;fitting()}}
+$('#mirror').onlostpointercapture=()=>dragFit=null
+refreshStudent()
+
 window.onkeydown=e=>{
+ if(outfitDialog.open)return
  if($('#studio').open){if(e.code==='ArrowRight')browse11(current11+1);if(e.code==='ArrowLeft')browse11(current11-1);return}
  if(e.code==='KeyG'&&!$('dialog').open&&!e.ctrlKey&&!e.metaKey&&!e.altKey){show11();return}
 
  if($('dialog').open||$('#options').open||e.altKey||e.metaKey||e.ctrlKey)return
- if(walking&&e.code==='KeyV'&&!e.repeat){stopLook();pitch=pitch>1.1?0:1.39;schedule();return}
+ if(walking&&student.third&&!e.repeat&&e.code==='KeyR'){faceView();return}
+ if(walking&&!e.repeat&&e.code==='KeyC'){switchView();return}
+ if(walking&&!e.repeat&&e.code==='KeyU'){showOutfit();return}
+ if(walking&&e.code==='KeyV'&&!e.repeat){stopLook();pitch=pitch>1.1?0:1.475;schedule();return}
  if(e.code==='KeyE'&&!e.repeat)sit()
  if(walking&&e.code==='Space'){
   e.preventDefault()
@@ -2923,7 +3124,7 @@ window.onkeydown=e=>{
  if(e.target===paceBar&&/^(Arrow|Home|End|Page)/.test(e.code))return
  if(walking&&picture.snap&&/^Arrow/.test(e.code)){
   e.preventDefault();stopLook()
-  if(!e.repeat){angle+=Math.PI/12*((e.code==='ArrowLeft')-(e.code==='ArrowRight'));pitch=clamp(pitch+Math.PI/24*((e.code==='ArrowDown')-(e.code==='ArrowUp')),-1.42,1.42);schedule()}
+  if(!e.repeat){angle+=Math.PI/12*((e.code==='ArrowLeft')-(e.code==='ArrowRight'));pitch=clamp(pitch+Math.PI/24*((e.code==='ArrowDown')-(e.code==='ArrowUp')),-1.42,1.51);schedule()}
   return
  }
  if(e.code==='KeyB'&&!e.repeat){picture.bob=!bob;applyPicture()}
@@ -2940,6 +3141,7 @@ window.onblur=()=>{stopLook();keys.clear();held=false;speed=0;pts.clear()}
 
 
 function eyeFloor(){
+ if(seated)return level
  if(air)return level+feet
  if(bob)return level
  // A modest shift of weight at walking pace. Blend to a continuous
@@ -3026,7 +3228,7 @@ $('#export8').onclick=()=>{
   canvas.width=w/3;canvas.height=h/3
   picture.quality='fine'
   for(let y=0;y<3;y++)for(let x=0;x<3;x++){
-   gpu(w,h,x*w/3,y*h/3)
+   withCamera(()=>gpu(w,h,x*w/3,y*h/3))
    dest.drawImage(canvas,x*w/3,(2-y)*h/3)
   }
   target.toBlob(file=>{
@@ -3061,7 +3263,7 @@ $('#go11').onclick=()=>{gallery11.close();let i=views11[current11][1];if(i<0)cho
 ;(()=>{
  const key='yc9.update.position.1'
  window.yc9SavePoint=()=>{
-   if(pts.size||keys.size||held||air||seated||options.open||gallery11.open)return false
+   if(pts.size||keys.size||held||air||seated||$('dialog').open||options.open||gallery11.open||outfitDialog.open)return false
    try {
      sessionStorage.setItem(key,JSON.stringify({walking,spot,active,cx,cz,level,angle,pitch,time:Date.now()}))
    }catch{}

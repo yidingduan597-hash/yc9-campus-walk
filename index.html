@@ -28,7 +28,42 @@ nav.panel{flex-wrap:nowrap;justify-content:flex-start;max-width:94vw}nav button{
 @media(max-width:760px){aside.panel{font-size:12px!important;right:7px;top:9px}aside.panel button{padding:8px 6px}header h1{font-size:15px}header small,header h1 i,header #sub{display:none}header{top:10px;left:8px;padding:8px}header h1{margin:0}}
 @media(max-width:440px){aside.panel{max-width:66vw;flex-wrap:wrap;justify-content:flex-end}aside.panel button{padding:8px 5px}#savePic{display:none}}
 @media(max-width:360px){header{display:none}aside.panel{max-width:96vw}}
-</style><style>@media(max-width:540px){#tag{display:none}aside.panel{max-width:65vw}#options{padding:16px}}#aim{width:6px;height:6px;background:#fff9;border:1px solid #ffffffde}</style></head><body>
+</style><style>@media(max-width:540px){#tag{display:none}aside.panel{max-width:65vw}#options{padding:16px}}#aim{width:6px;height:6px;background:#fff9;border:1px solid #ffffffde}
+.playerActions,.pair{display:flex;gap:5px;margin-top:6px}
+.playerActions button,.pair button,#sit{flex:1;white-space:nowrap;padding:9px 5px;background:#e2efe9;color:#174e45;font-size:12px;border-radius:9px}
+#switchView{flex:1.8}#sit:disabled{background:#f1f3ef;color:#647370;cursor:default}
+#closet{width:min(506px,95vw);max-width:95vw;max-height:94dvh;border:0;padding:0;border-radius:21px;background:#fcfdf9;color:#183b34;box-shadow:0 12px 60px #03272245}
+#closet[open]{display:grid;grid-template-columns:41% 59%}
+#closet::backdrop{background:#112e3280}
+#closet h2{font-size:23px;margin:7px 0 18px;letter-spacing:2px}
+#closet small{font:11px sans-serif;letter-spacing:1px}
+.fitting{background:radial-gradient(ellipse at 50% 83%,#aec6b9,transparent 46%),linear-gradient(#f4f4e9,#deece4);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px}
+#closet #mirror{position:static;display:block;pointer-events:auto;touch-action:none;cursor:grab;width:100%;height:min(355px,57dvh);object-fit:contain;filter:drop-shadow(1px 6px 6px #334d4730)}
+.chooseOutfit{padding:26px}
+#closet button{background:#eef2ed;color:#1a4e47;font-size:14px;padding:10px;border-radius:10px;border:1px solid transparent}
+#closet #reverse{font-size:12px;background:transparent}
+#closet button[aria-pressed=true]{border-color:#338572;background:#dbede5}
+.uniforms{margin:18px 0;display:grid;gap:7px}
+.uniforms button{text-align:left;display:flex;align-items:center;gap:12px}
+.uniforms button:before{content:"";width:24px;height:24px;border-radius:50%;box-shadow:0 0 0 1px #152f3514;background:linear-gradient(155deg,white 44%,#139e8f 45%)}
+#polo:before{background:linear-gradient(155deg,white 36%,#129487 37% 46%,white 47% 55%,#129487 56% 65%,white 66%)}
+#formal:before{background:linear-gradient(#163e39 60%,#ccae8e 61%)}
+#closet #outfitDone{background:#196559;color:white;width:100%}
+@media(max-width:480px),(max-height:480px){.chooseOutfit{padding:15px 11px}#closet h2{font-size:19px;margin:4px 0 9px}#closet button{font-size:13px;padding:7px}.uniforms{margin:10px 0;gap:5px}}
+@media(pointer:coarse),(max-width:680px){
+ #drive{backdrop-filter:none}
+ #drive #sit,#drive #leap{position:fixed;right:15px;width:105px;display:flex;align-items:center;justify-content:center;bottom:84px;padding:0;height:42px;touch-action:none;user-select:none}
+ #drive #leap{bottom:134px}#drive kbd{display:none}
+ body:has(#drive:not([hidden])) #zoom{display:none}
+ #pad{position:fixed;left:13px;bottom:84px;display:grid;grid-template-columns:repeat(3,43px);gap:4px}
+ #pad button{background:#fffffff2;touch-action:none;user-select:none;padding:11px 0}#pad button:first-child{grid-column:2}#pad button:nth-child(2){grid-column:1}
+}
+@media(max-height:460px){#drive{padding:6px 8px}.playerActions button{padding:5px 3px;font-size:11px}#pace{height:12px}#pad{bottom:64px}#drive #sit{bottom:64px}#drive #leap{bottom:112px}}
+
+#front{margin-top:5px;width:100%;background:#e2efe9;color:#19584c;padding:6px;border-radius:8px;font-size:12px}
+nav.tucked{opacity:0;pointer-events:none}nav.tucked:focus-within{opacity:1;pointer-events:auto}
+@media(max-height:420px){#front{position:fixed;top:54px;left:176px;width:88px}}
+</style></head><body>
 <div id="scene"><canvas></canvas><div id="labels"></div></div>
 <header><small>YINCHUAN  /  NO. 9 HIGH SCHOOL</small><h1>银川九中<i>本部</i></h1><div id="sub"></div></header>
 <aside class="panel"><button id="walk">步行漫游</button><button id="tag">标注</button><button id="savePic">保存视图</button><button id="settings" aria-haspopup="dialog">画质与减晕</button><button id="info">说明</button></aside>
@@ -37,11 +72,12 @@ nav.panel{flex-wrap:nowrap;justify-content:flex-start;max-width:94vw}nav button{
 <div class="driveTitle"><label for="pace">移动速度</label><output id="paceRead" for="pace">2×</output></div>
 <input id="pace" type="range" min="0.5" max="6" step="0.25" value="2" aria-label="移动速度倍数">
 <div class="gear"><button data-speed="1">散步</button><button data-speed="2">快走</button><button data-speed="4">跑步</button><button data-speed="6">极速</button></div>
-<button id="leap" type="button"><span>↑　跳跃</span><kbd>空格</kbd></button><button id="sit" hidden>坐下　E</button></section><div id="pad"><button>▲</button><button>◀</button><button>▼</button><button>▶</button></div>
+<div class="playerActions"><button id="switchView" title="C">切到第三人称</button><button id="dress" title="U" aria-haspopup="dialog">换装</button></div>
+<button id="front" hidden title="R">看正面</button><button id="leap"  type="button"><span>↑　跳跃</span><kbd>空格</kbd></button><button id="sit" hidden>坐下　E</button></section><div id="pad"><button>▲</button><button>◀</button><button>▼</button><button>▶</button></div>
 
 <div id="busy">正在构建校园模型…</div>
 <div class="hint">左键旋转　 ·　 右键平移　 ·　 滚轮缩放　 ·　 双击聚焦</div><nav class="panel"></nav>
-<dialog><h2>银川九中 · 校园漫游</h2><p>非官方校园复原。部分空间根据照片推测建模。若感到不适，请先停止体验。</p><p>四栋教学楼均可走到五楼。进楼后，沿左侧楼梯走到半层平台，向右转身，走另一跑回到走廊。二楼可走连廊。</p><p>食堂有三层。从正门进去右转，沿窗走到底，从左侧梯段上楼，半层折返。体育馆南门可以进球场，东侧有室内外看台。按 V 低头看脚步，再按一次平视，走上台阶时按住 Shift 可加速，空格可跳上台阶。</p><p>WASD 移动，鼠标拖动或方向键转头，Shift 加速，空格跳跃。用滑块或 [ ] 调速，B 切换步伐起伏。在白棚长椅旁按 E 坐下或起身。</p><p>按 G 打开 Blender 取景集。右上角「画质与减晕」可调视野与转头灵敏度。平稳模式下可用左右方向键分段转身。默认关闭步伐起伏，转头时若有卡顿，可以选择流畅。</p><p>底栏可横向滚动切换地点。F 切换鸟瞰，Esc 返回全景。鸟瞰时左键旋转、右键平移、滚轮缩放。</p><button class="on" id="close">继续浏览</button></dialog>
+<dialog><h2>银川九中 · 校园漫游</h2><p>非官方校园复原。部分空间根据照片推测建模。若感到不适，请先停止体验。</p><p>四栋教学楼均可走到五楼。进楼后，沿左侧楼梯走到半层平台，向右转身，走另一跑回到走廊。二楼可走连廊。</p><p>食堂有三层。从正门进去右转，沿窗走到底，从左侧梯段上楼，半层折返。体育馆南门可以进球场，东侧有室内外看台。按 V 低头看脚步，再按一次平视，走上台阶时按住 Shift 可加速，空格可跳上台阶。</p><p>WASD 移动，鼠标拖动或方向键转头，Shift 加速，空格跳跃。用滑块或 [ ] 调速，B 切换步伐起伏。按 C 切换第一、第三人称，第三人称按 R 看正面，U 选择角色和校服。走近课椅、餐凳、琴凳或长椅，按 E 坐下或起身。贴近桌椅后按住前进并跳跃，可以跳上桌面或座面。手机可同时按方向和跳跃。</p><p>按 G 打开 Blender 取景集。右上角「画质与减晕」可调视野与转头灵敏度。平稳模式下可用左右方向键分段转身。默认关闭步伐起伏，转头时若有卡顿，可以选择流畅。</p><p>底栏可横向滚动切换地点。F 切换鸟瞰，Esc 返回全景。鸟瞰时左键旋转、右键平移、滚轮缩放。</p><button class="on" id="close">继续浏览</button></dialog>
 <div id="aim" hidden></div>
 <dialog id="options" aria-labelledby="displayTitle">
 <h2 id="displayTitle">画质与减晕</h2>
@@ -59,6 +95,12 @@ nav.panel{flex-wrap:nowrap;justify-content:flex-start;max-width:94vw}nav button{
 <label class="toggle">中心定位点<input type="checkbox" id="reticle"></label><button type="button" style="width:100%;margin:8px 0" id="showStudio">Blender 取景集 · G</button><button type="button" style="width:100%;margin:8px 0" id="export8">保存 8K 画面</button>
 <footer><button id="resetView">恢复默认</button><button id="done">完成</button></footer>
 </dialog>
+<dialog id="closet" aria-labelledby="closetTitle">
+<div class="fitting"><canvas id="mirror" width="420" height="840" aria-label="校服预览，左右拖动可旋转"></canvas><div><button id="reverse">↻ 翻面</button><button id="detail">近看</button></div></div>
+<div class="chooseOutfit"><small>银川九中　/　校园漫游</small><h2 id="closetTitle">我的校服</h2>
+<div class="pair"><button id="boy">男生</button><button id="girl">女生</button></div>
+<div class="uniforms"><button id="tracksuit">日常运动服</button><button id="polo">夏季短袖</button><button id="formal">西装制服</button></div>
+<button id="outfitDone">回到校园</button></div></dialog>
 <img hidden id="materials">
 <style>
 #studio{width:min(94vw,1440px);max-width:94vw;max-height:95dvh;background:#122823;color:white;padding:14px;border:0;border-radius:15px}
@@ -71,7 +113,8 @@ nav.panel{flex-wrap:nowrap;justify-content:flex-start;max-width:94vw}nav button{
 (async function startCampus(){
   const hosted = location.hostname.endsWith('.github.io');
   const url = new URL(location.href);
-  if(url.searchParams.has('yc9rev')){
+  if(url.searchParams.has('yc9rev')||url.searchParams.has('studentUI')){
+    url.searchParams.delete('studentUI');
     url.searchParams.delete('yc9rev');
     history.replaceState(null,'',url);
   }
@@ -90,6 +133,8 @@ nav.panel{flex-wrap:nowrap;justify-content:flex-start;max-width:94vw}nav button{
   window.yc9VersionQuery = suffix;
   document.querySelector('#materials').src='./media1.png'+suffix;
   const script = document.createElement('script');
+  const avatar=document.createElement('script');
+  avatar.src='./avatar.js'+suffix;
   script.src='./campus.js'+suffix;
   script.onerror=()=>{
     const msg=document.querySelector('#busy');
@@ -97,7 +142,9 @@ nav.panel{flex-wrap:nowrap;justify-content:flex-start;max-width:94vw}nav button{
     msg.style.pointerEvents='auto';
     msg.onclick=()=>location.reload();
   };
-  document.body.appendChild(script);
+  avatar.onerror=script.onerror;
+  avatar.onload=()=>document.body.appendChild(script);
+  document.body.appendChild(avatar);
   if(!hosted) return;
   let checking=false, pending='', quietSince=Date.now(), retry;
   for(const e of ['keydown','pointerdown','pointermove','wheel','input']){
