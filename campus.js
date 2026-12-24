@@ -876,12 +876,16 @@ flight13(598,433,22,1,6,2.4)
 
 group('田径场与足球场')
 function oval(r,k,y){
-flat(819,344,2*r,185,k,y)
-for(let s of [-1,1])disk(819,344+s*92,r,y,k,0,r,96)}
+// Single layer, exactly abutting semicircles. No overlapping full discs.
+flat(819,344,2*r,184,k,y)
+for(const s of [-1,1]){
+ const z=344+s*92,at=i=>[819+r*cos(i*P/96),y,z+s*r*sin(i*P/96)]
+ for(let i=0;i<48;i++)tri([819,y,z],at(i+(s>0?1:0)),at(i+(s>0?0:1)),k)
+}}
 oval(127,'#c87359',.14);oval(95,'#579356',.19)
 for(let j=0;j<=8;j++){let r=95+3.91*j
 for(let s of [-1,1]){line(819+s*r,252,819+s*r,436,.51,'#f8dbbc',.23);ring(819,344+s*92,r,.51,.23,'#f8dbbc',52,s<0?P/2:0,s<0?P:P/2)}}
-for(let j=0;j<16;j++)flat(819,214+j*17.33,163,17.4,j%2?'#69a562':'#76b16a',.245)
+for(let j=0;j<16;j++)flat(819,214+j*17.33,163,17.33,j%2?'#69a562':'#76b16a',.245)
 function field(x,z,w,d,y=.33,t=.72){for(let s of [-1,1]){flat(x+s*w/2,z,t,d,white,y);flat(x,z+s*d/2,w,t,white,y)}}
 field(819,344,163,277);flat(819,344,163,.8,white,.34);ring(819,344,22,.9,.34,white)
 for(let s of [-1,1]){
@@ -1845,7 +1849,7 @@ function materialField(){
 }
 // First-person shoes and articulated trouser legs. World depth keeps the
 // near tread and railing in front of whichever limb is farther away.
-const limbs=new Float32Array(250000)
+const limbs=new Float32Array(330000)
 let turnLag=0,gaitForward=1,gaitSide=0,renderedBody=null
 const student={girl:false,kit:'tracksuit',third:false}
 const characterKey='yc9.student.v1'
@@ -1973,6 +1977,7 @@ float lid=-f-1.; photo=f< -8.?vec3((vec2(mod(-f-16.,2048.),floor((-f-16.)/2048.)
  ${gl.getExtension('OES_standard_derivatives')?'#extension GL_OES_standard_derivatives : enable\n#define HD_FOOTPRINT 1':''}
 
  precision highp float;
+ precision highp sampler2D;
  uniform vec4 contactPoint;uniform bool drawingStudent;uniform sampler2D lightMap;uniform sampler2D leaves;uniform sampler2D atlas;uniform sampler2D ambientMap;uniform sampler2D material; uniform vec4 viewMode;uniform sampler2D depthPass,reflected; uniform vec4 dir,cam,proj,renderInfo;uniform vec4 tileOrigin;uniform sampler2D menuTex;
  const vec3 east=vec3(${(477*LA-89*LB)/1820+.5},${(477*LB+89*LA)*LC/1820+.5},${(477*LB+89*LA)*LD});
  varying vec3 rgb;
@@ -2071,7 +2076,7 @@ void main(){
  if(photo.z<-.5){gl_FragColor=vec4(skylight(normalize(world)),1.);return;}
  if(viewMode.y< -1.5&&world.y<renderInfo.w+.028)discard;
  if(viewMode.y< -.5&&viewMode.y> -1.5){
-  float dep=min(254.99,1./gl_FragCoord.w);
+  float dep=min(254.99,haze/.00064);
   gl_FragColor=vec4(floor(dep)/255.,fract(dep),0.,1.);return;
  }
 
@@ -2107,6 +2112,10 @@ void main(){
   vec3 footprint=fwidth(world);
   vec3 ns=cross(dFdx(world),dFdy(world));
   vec3 normal=ns*inversesqrt(max(dot(ns,ns),1.e-24));
+  // The playing surface and its painted lines are all horizontal.
+  vec2 fieldOffset=max(abs(world.xz-vec2(819.,344.))-vec2(0.,92.),vec2(0.));
+  if((world.y<.39&&dot(fieldOffset,fieldOffset)<16129.)||
+     (world.y<.26&&abs(normal.y)>.96))normal=vec3(0.,1.,0.);
   float pavingDetail=1.-smoothstep(.027,.27,max(footprint.x,footprint.z));
   float wallDetail=1.-smoothstep(.014,.13,max(footprint.y,.36*(footprint.x+footprint.z)));
  #else
@@ -2402,7 +2411,7 @@ a=a*grade;b=b*grade;c=c*grade;
    if(y>6.&&rgb.r>.947&&rgb.g>.94&&rgb.b>.9&&normal.y<-.8)color+=.13;
    color*=.963+.051*normal.y+.04*normal.z+.016*fleck;
  }
- if(viewMode.y>.5&&leafUV.z<.5&&dist<135.){
+ if(viewMode.y>.5&&(interior||dining)&&leafUV.z<.5&&dist<135.){
    float oc=occlusion(normal,dist);
    color*=1.-oc*vec3(.98,.94,.85);
  }
@@ -2421,7 +2430,7 @@ a=a*grade;b=b*grade;c=c*grade;
  }`)
  gl.linkProgram(program)
  if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program))
- gl.useProgram(program);gl.enable(gl.DEPTH_TEST)
+ gl.useProgram(program);gl.enable(gl.DEPTH_TEST);gl.disable(gl.DITHER)
  let geo=V.slice()
  for(let i=3;i<geo.length;i+=4)if(geo[i]<0){let t=texFaces[-geo[i]],uv=t[1][((i-3)/4)%3];geo[i]=-16-Math.round(uv[0])-Math.round(uv[1])*2048}
  for(let [start,end] of canopyCore)for(let i=start+3;i<end;i+=4)geo[i]+=16777216
@@ -2539,7 +2548,9 @@ gl.activeTexture(gl.TEXTURE0)
  const ranges=visible(chunks,w,h)
   const floorY=(cx>355&&cx<419&&cz>527&&cz<544.55&&!(cx>406.5&&cz<541))?nearest(level,meals):indoors(cx,cz)&&!isStep(level)?nearest(level,floors):-200
   const doMirror=floorY>0&&Math.abs(eye-floorY)<6
-  const useAO=walking&&picture.quality!=='smooth'&&prepare(w,h,doMirror)
+  // Screen-space depth sampling on flat outdoor ground can leave dark tiles
+  // on mobile GPUs. Outside, use only the baked world maps and foot contact.
+  const useAO=walking&&doMirror&&picture.quality!=='smooth'&&prepare(w,h,true)
   gl.uniform4f(frame,w,h,f,floorY)
   if(useAO&&tileX+tileY===0){
    gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.vertexAttribPointer(a,4,gl.FLOAT,false,0,0)
@@ -2905,16 +2916,34 @@ function sit(){
   angle=seatAngle=p.face==='both'?(cx>p.x?-P/4:P/4):p.face
   cx=p.x;cz=p.z;level=smoothY=p.base;pitch=0;seated=true
  }
- stopLook();keys.clear();speed=lift=squash=0;refreshEye();where();schedule()
+ stopLook();clearInput();speed=lift=squash=0;refreshEye();where();schedule()
 }
 $('#sit').onclick=sit
-Array.from($('#pad').children).forEach((el,i)=>{
- let k=['KeyW','KeyA','KeyS','KeyD'][i]
- el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);keys.add(k);kick()}
- el.onlostpointercapture=()=>keys.delete(k)
-})
+// Keyboard, movement touches and the action button have separate lifetimes.
+const keys=new Set(), padTouches=new Map()
+let jumpQueue=0, approach=0
+function clearInput(){
+ keys.clear();padTouches.clear();jumpQueue=approach=0
+}
+function bindPad(el,k){
+ el.onpointerdown=e=>{
+  e.preventDefault()
+  padTouches.set(e.pointerId,k)
+  try{el.setPointerCapture(e.pointerId)}catch{}
+  kick()
+ }
+ el.onpointerup=el.onpointercancel=el.onlostpointercapture=e=>{
+  if(padTouches.get(e.pointerId)===k)padTouches.delete(e.pointerId)
+ }
+ el.oncontextmenu=e=>e.preventDefault()
+}
+Array.from($('#pad').children).forEach((el,i)=>bindPad(el,['KeyW','KeyA','KeyS','KeyD'][i]))
+if(typeof window.addEventListener==='function'){
+ const release=e=>padTouches.delete(e.pointerId)
+ for(const event of ['pointercancel','pointerup'])window.addEventListener(event,release,true)
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)window.onblur()})
+}
 
-const keys=new Set()
 let last=0,looping=false,spot=0
 const paceBar=$('#pace'),leap=$('#leap')
 let pace=2,feet=0,rise=0,air=false,squash=0,held=false
@@ -2936,17 +2965,23 @@ setPace(saved)
 paceBar.oninput=()=>setPace(paceBar.value,true)
 paceBar.onpointerup=()=>paceBar.blur()
 for(const b of $('.gear').children)b.onclick=()=>{setPace(b.dataset.speed,true);b.blur()}
-leap.onclick=()=>{jump();leap.blur()}
+// A second finger may never produce click in an embedded mobile browser.
+leap.onpointerdown=e=>{e.preventDefault();jump()}
+leap.oncontextmenu=e=>e.preventDefault()
+leap.onclick=e=>{if(!e.detail||!window.PointerEvent)jump();leap.blur()}
 function resetGait(){turnLag=0;stopLook();pts.clear();
- keys.clear();speed=lift=stride=feet=rise=squash=0;held=air=false;smoothY=level;unseat()
+ clearInput();speed=lift=stride=feet=rise=squash=0;held=air=false;smoothY=level;unseat()
  eye=level+3.68
 }
 function kick(){
  if(!looping){looping=true;last=performance.now();requestAnimationFrame(tick)}
 }
 function jump(){
- if(!walking||seated||air||$('dialog').open||$('#options').open||outfitDialog.open)return
- air=true;rise=10.75;squash=0;kick()
+ if(!walking||seated||$('dialog').open||$('#options').open||outfitDialog.open)return
+ if(air){if(rise<0)jumpQueue=.115;return}
+ // Base apex 1.93, running apex 2.50. Never compound height with the speed slider.
+ const boost=clamp((approach-3.25)/2.42,0,1)
+ air=true;rise=10.75+1.5*boost;jumpQueue=approach=squash=0;kick()
 }
 function refreshEye(){
  let magnitude=air?0:lift
@@ -2956,7 +2991,7 @@ function refreshEye(){
 
 function menu(){
  $('#drive').hidden=!walking; resetGait();$('#aim').hidden=!walking||!picture.reticle
- keys.clear()
+ clearInput()
  nav.replaceChildren();nav.onwheel=e=>{if(nav.scrollWidth>nav.clientWidth){e.preventDefault();nav.scrollLeft+=e.deltaY}}
  ;(walking?[18,5,17,19,25,26,27,13,28,29,30,31,20,21,22,23,24,1,0,7,8,9,11,10,2,3,4,6,12,14,15,16]:presets.map((v,i)=>i)).forEach(i=>{let name=(walking?places:presets)[i][0]
   let b=document.createElement('button');b.textContent=name;b.onclick=()=>walking?walk(i):choose(i);b.classList.toggle('on',walking&&i===spot);nav.append(b)
@@ -2975,7 +3010,7 @@ function walk(i=0){
  schedule()
 }
 function advance(dt){
- const key=(...names)=>+names.some(n=>keys.has(n))
+ const key=(...names)=>+names.some(n=>keys.has(n)||Array.from(padTouches.values()).includes(n))
  const prevAngle=angle
  updateLook(dt,key)
  turnLag+=(clamp((angle-prevAngle)/dt,-1,1)-turnLag)*(1-Math.exp(-dt*12))
@@ -2986,6 +3021,10 @@ function advance(dt){
  const ux=(side*cos(angle)-forward*sin(angle))/nrm,uz=(-forward*cos(angle)-side*sin(angle))/nrm
  const parts=Math.max(1,Math.ceil(dt*120)),h=dt/parts
  for(let p=0;p<parts;p++){
+  if(jumpQueue>0){
+   if(!air)jump()
+   else jumpQueue=Math.max(0,jumpQueue-h)
+  }
   const mult=pace*(quick?1.75:1),oldHeight=level
   const target=3.25*mult*(forward<0?.7:forward===0?.84:1)
   speed=moving?speed+(target-speed)*(1-Math.exp(-h*15)):0
@@ -3019,6 +3058,8 @@ function advance(dt){
   if(air&&footY<=level&&rise<=0){air=false;rise=0;squash=.074}
   feet=air?Math.max(0,footY-level):0
   let d=Math.hypot(cx-x0,cz-z0),stairs=Math.abs(level-oldHeight)>.001||isStep(level)
+  // Measure actual travel. Holding run against a wall gives no boost.
+  approach=!air&&moving?approach+(d/h-approach)*(1-Math.exp(-h*22)):0
   const wanted=eyeFloor(),response=air?48:Math.max(15,speed*2.1)
   smoothY+=(wanted-smoothY)*(1-Math.exp(-response*h))
   if(Math.abs(smoothY-wanted)<.0004)smoothY=wanted
@@ -3034,7 +3075,7 @@ function tick(t){
  last=t
  advance(elapsed)
  paint()
- if(!turnLag&&!turning()&&!keys.size&&!lift&&!air&&!squash&&smoothY===eyeFloor()){speed=0;looping=false;return}
+ if(!turnLag&&!turning()&&!keys.size&&!padTouches.size&&!lift&&!air&&!squash&&smoothY===eyeFloor()){speed=0;looping=false;return}
  requestAnimationFrame(tick)
 }
 
@@ -3043,13 +3084,13 @@ function tick(t){
 $('#walk').onclick=()=>walking?choose(active):walk(spot)
 // Orthographic fitting room, with its own depth buffer even on software devices.
 const outfitDialog=$('#closet'),swatches=['tracksuit','polo','formal']
-let fittingAngle=Math.PI-.22,portrait=false
+let fittingAngle=Math.PI-.12,portrait=false
 function fitting(){
  const canvas=$('#mirror'),g=canvas.getContext('2d'),W=canvas.width,H=canvas.height
  if(!g?.putImageData)return
  const mesh=studentMesh(limbs,{...student,full:true,base:0,x:0,z:0,yaw:fittingAngle,walk:0,phase:0,run:0,side:0,forward:1,jumping:0,seat:0})
  const pic=g.createImageData(W,H),px=new Uint32Array(pic.data.buffer),depth=new Float32Array(W*H).fill(-10)
- const scale=portrait?.526:.226
+ const scale=portrait?.756:.226
  for(let i=0;i<mesh.length;i+=4){mesh[i]=W/2+mesh[i]*H*scale;mesh[i+1]=H*(.042+(4.05-mesh[i+1])*scale)}
  for(let i=0;i<mesh.length;i+=12){
   const x=mesh[i],y=mesh[i+1],X=mesh[i+4],Y=mesh[i+5],U=mesh[i+8],T=mesh[i+9]
@@ -3062,7 +3103,10 @@ function fitting(){
    if(a<0||b<0||c<0)continue
    const index=j*W+k,z=mesh[i+2]*c+mesh[i+6]*a+mesh[i+10]*b
    if(z<=depth[index])continue
-   depth[index]=z;px[index]=mesh[i+3]|0xff000000
+   depth[index]=z
+   const p=mesh[i+3],q=mesh[i+7],r=mesh[i+11]
+   const blend=shift=>Math.round(((p>>shift)&255)*c+((q>>shift)&255)*a+((r>>shift)&255)*b)
+   px[index]=blend(0)|(blend(8)<<8)|(blend(16)<<16)|0xff000000
   }
  }
  g.putImageData(pic,0,0)
@@ -3086,8 +3130,8 @@ function faceView(){stopLook();boom=0;pitch=0;frontView=!frontView;refreshStuden
 $('#front').onclick=faceView
 $('#detail').onclick=()=>{portrait=!portrait;$('#detail').textContent=portrait?'全身':'近看';fitting()}
 function showOutfit(){
- stopLook();pts.clear();keys.clear();held=false;speed=0;lift=0
- fittingAngle=Math.PI-.22;outfitDialog.showModal();refreshStudent()
+ stopLook();pts.clear();clearInput();held=false;speed=0;lift=0
+ fittingAngle=Math.PI-.12;outfitDialog.showModal();refreshStudent()
 }
 $('#switchView').onclick=switchView
 $('#dress').onclick=showOutfit
@@ -3136,7 +3180,7 @@ window.onkeydown=e=>{
  }
 }
 window.onkeyup=e=>{keys.delete(e.code);if(e.code==='Space')held=false}
-window.onblur=()=>{stopLook();keys.clear();held=false;speed=0;pts.clear()}
+window.onblur=()=>{stopLook();clearInput();held=false;speed=0;pts.clear()}
 
 
 
@@ -3203,7 +3247,7 @@ function applyPicture(){
  if(walking){refreshEye();if(smoothY!==eyeFloor())kick()}
  schedule()
 }
-$('#settings').onclick=()=>{stopLook();keys.clear();pts.clear();speed=0;held=false;syncView();options.showModal()}
+$('#settings').onclick=()=>{stopLook();clearInput();pts.clear();speed=0;held=false;syncView();options.showModal()}
 $('#calm').onclick=()=>{picture={...defaults,turn:40,snap:true,lag:0,quality:picture.quality};setPace(1,true);zoom=1;stopLook();applyPicture()}
 $('#done').onclick=()=>options.close()
 $('#resetView').onclick=()=>{picture={...defaults};zoom=1;applyPicture()}
@@ -3254,7 +3298,7 @@ $('#shot11').src=url;$('#shot11').alt=n;
 $('#name11').textContent='Blender  ·  '+(current11+1)+' / 5　'+n;
 $('#go11').textContent=i<0?'进入鸟瞰':'到这里漫游'
 }
-function show11(){stopLook();pts.clear();keys.clear();held=false;speed=0;if(options.open)options.close();browse11(current11);gallery11.showModal()}
+function show11(){stopLook();pts.clear();clearInput();held=false;speed=0;if(options.open)options.close();browse11(current11);gallery11.showModal()}
 $('#showStudio').onclick=show11;$('#close11').onclick=()=>gallery11.close()
 $('#prev11').onclick=()=>browse11(current11-1);$('#next11').onclick=()=>browse11(current11+1)
 $('#go11').onclick=()=>{gallery11.close();let i=views11[current11][1];if(i<0)choose(0);else walk(i)}
@@ -3263,7 +3307,7 @@ $('#go11').onclick=()=>{gallery11.close();let i=views11[current11][1];if(i<0)cho
 ;(()=>{
  const key='yc9.update.position.1'
  window.yc9SavePoint=()=>{
-   if(pts.size||keys.size||held||air||seated||$('dialog').open||options.open||gallery11.open||outfitDialog.open)return false
+   if(pts.size||keys.size||padTouches.size||held||air||seated||$('dialog').open||options.open||gallery11.open||outfitDialog.open)return false
    try {
      sessionStorage.setItem(key,JSON.stringify({walking,spot,active,cx,cz,level,angle,pitch,time:Date.now()}))
    }catch{}
