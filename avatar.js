@@ -6,7 +6,8 @@ function studentMesh(out,state){
  const formal=kit==='formal',summer=kit==='polo',skirt=girl&&formal
  const white=0xf9fbff,green=0x139e8f,dark=0x0c796f,coat=0x163e39,khaki=0xccae8e,
  skin=0xffd6bd,hair=0x302839,shoe=formal?0x29292e:0xe8eef1,ink=0x202630
- const rest=full&&!seat?(1-walk)*(1-jumping):0
+ const rest=!seat?(1-walk)*(1-jumping):0
+ const breath=(state.breath||0)*(1-walk)*(1-jumping),turnLag=state.turnLag||0
  const C=cos(yaw),S=sin(yaw),width=girl?.92:1
  let count=0
  // The eyes move over the chest as the neck and upper back flex. Keep the
@@ -14,7 +15,8 @@ function studentMesh(out,state){
  const glance=full?0:min(1,max(0,((state.look??1.46)-.47)/.9))
  const eyeLead=full?0:.18+glance*(seat?.205:.391)
  function vert([u,h,v],c,q){
-  u+=rest*.067*sin(min(1,h/4)*PI*.89)
+  u+=(rest*.054-.026*walk*sin(phase))*sin(min(1,h/4)*PI*.89)
+  h+=.008*breath*max(0,min(1,h-2.14))
   v-=eyeLead
   out[count++]=x+u*C-v*S
   out[count++]=base+h
@@ -62,7 +64,7 @@ function studentMesh(out,state){
  for(let s of [-1,1]){
   const t=phase+(s<0?PI:0),step=-cos(t)*walk,up=max(0,sin(t))*walk
   const foot=sitting?.96:jumping?.15+s*.22:.104+(.028+.094*rest)*s+step*forward*(.54+.23*run)
-  const u=s*(.226*width+.023*rest)+step*side*.33
+  const u=s*(.226*width+.023*rest)+step*side*.153
   let y=0
   if(!sitting&&!jumping&&ground){
    const h=ground(x+u*C-foot*S,z-u*S-foot*C)-base
@@ -252,16 +254,26 @@ function studentMesh(out,state){
  }
  // Alternating arm swing, articulated wrist and fingers. Raise forearms on takeoff.
  for(const s of [-1,1]){
-  const drive=cos(phase)*walk*s*forward,upper=formal?coat:white,lower=summer?skin:formal?coat:green
-  const shoulder=[s*.45*width,3.085+shift+s*.018*rest,lean]
-  const elbow=[s*(.54+.20*jumping+.046*rest),2.51+shift+abs(drive)*run*.15+.23*jumping,lean-.085+drive*.304+(sitting?.218:0)]
-  const reach=.204+run*.177+drive*.28+.21*jumping+(sitting?.27:0)+rest*(s<0?.148:-.04)
-  const wrist=[s*(sitting?.32:.53-.146*max(0,drive)+.16*jumping-(s<0?.113:-.02)*rest),elbow[1]-sqrt(max(.012,.56**2-reach**2))+.16*jumping,elbow[2]+reach]
+  // Shoulder and elbow swing independently. The wrist trails the step.
+  const drive=cos(phase-.19)*walk*s*forward,swing=cos(phase-.4)*walk*s*forward
+  const upper=formal?coat:white,lower=summer?skin:formal?coat:green
+  const shoulder=[s*.45*width,3.085+shift+s*.013*rest,lean+.041*drive]
+  const a=.49*drive+.1*run*drive-.135+.29*jumping
+  const b=.24+.53*swing+.69*run+.56*jumping+.072*s*rest
+  const elbow=[s*(.526+.18*jumping+.042*rest),shoulder[1]-.574*cos(a),shoulder[2]+.574*sin(a)]
+  const wrist=[s*(.512-.091*max(0,swing)+.18*jumping+.018*s*rest),elbow[1]-.557*cos(b),elbow[2]+.557*sin(b)]
   if(!full&&!sitting){
-   wrist[2]+=.31+.16*walk+.052*s;wrist[1]+=.045+.40*walk
-   elbow[2]+=.13
+   // At rest the hands hang outside the thighs. Their backs only come
+   // into the lower corners of the view when looking down or swinging.
+   wrist[0]+=.068*s+.058*turnLag
+   wrist[2]+=.054+.016*s*rest+.063*walk+breath*.014
+   wrist[1]+=.07*walk+.092*run
+   elbow[2]+=.018
   }
-  if(sitting){elbow[2]=.26;elbow[1]=1.89;wrist[1]=1.94;wrist[2]=.728}
+  if(sitting){
+   elbow[2]=.158;elbow[1]=1.74
+   wrist[0]=s*.255;wrist[1]=1.448;wrist[2]=.56+.052*s
+  }
   const cuff=summer?green:formal?coat:dark
   oval(...shoulder,.154,.145,.159,upper,16)
   tube(shoulder,elbow,summer?[[0,.16],[.59,.174,white],[.65,.174,green],[.69,.175,white],[.75,.175,green],[.755,.11,skin],[1,.111,skin]]:
@@ -269,14 +281,21 @@ function studentMesh(out,state){
   oval(...elbow,summer?.111:.149,summer?.112:.146,summer?.11:.15,lower)
   tube(elbow,wrist,summer?[[0,.108],[.3,.108,skin],[.96,.074,skin],[1.08,.072,skin]]:
     [[0,.146],[.148,.158,lower],[.247,.137,lower],[.29,.147,lower],[.49,.142,lower],[.56,.131,lower],[.65,.145,lower],[.76,.131,lower],[.81,.141,lower],[.86,.108,lower],[.98,.104,cuff],[1,.085,white],[1.09,.076,skin]],20)
-  const [u,h,f]=wrist,bent=sitting?.992:min(1,max(.15,reach/.61)),d=sqrt(1-bent*bent)
-  const hand=(a,b,c)=>[u+s*a,h-b*d+c*bent,f+b*bent+c*d]
-  tube(hand(0,0,0),hand(0,.206,0),[[0,.067],[.47,.094,skin],[1,.079,skin]],10)
-  for(let j=0;j<4;j++){
-   const m=(j-1.5)*.04
-   tube(hand(0,.158,m),hand(-.037,.35-.021*abs(j-1),m),[[0,.025],[.74,.022,skin],[1,.016,skin],[1.04,0,skin]],6)
+  const [u,h,f]=wrist,angle=sitting?1.395:b*.72-.108+.061*swing
+  const roll=sitting?-1.42:-.58-.12*swing-.11*run
+  function hand(a,b,c){
+   const l=a*cos(roll)+c*sin(roll),v=c*cos(roll)-a*sin(roll)
+   return [u+s*l,h-b*cos(angle)+v*sin(angle),f+b*sin(angle)+v*cos(angle)]
   }
-  tube(hand(-.042,.082,.047),hand(-.093,.224,.059),[[0,.041],[.34,.039,skin],[.69,.03,skin],[.95,.024,skin],[1.05,.001,skin]],10)
+  bands([[0,.063,.068],[.073,.057,.081],[.144,.043,.089],[.197,.038,.078],[.202,.022,.056]],16,
+   ([v,w,r],j)=>hand(w*cos(j),v,r*sin(j)),()=>skin,a=>.90+.09*cos(a))
+  for(let j=0;j<4;j++){
+   const m=(j-1.5)*.039,L=[.118,.156,.175,.151][j],curl=(sitting?.12:.34)+run*.45+.038*(3-j)
+   const at=(t,w)=>hand(-L*curl*t*t+w,.178+L*t*(1-.29*curl),m*(1-.065*t))
+   tube(at(0,0),at(.55,0),[[0,.022],[.52,.021,skin],[1.1,.019,skin]],8)
+   tube(at(.52,0),at(1,0),[[0,.019],[.69,.017,skin],[.93,.014,skin],[1.04,0,skin]],8)
+  }
+  tube(hand(-.024,.066,.049),hand(-.06,.197,.112),[[0,.038],[.36,.034,skin],[.73,.026,skin],[.95,.021,skin],[1.06,.001,skin]],12)
  }
  if(count>out.length)throw Error('Character buffer capacity exceeded')
  return out.subarray(0,count)

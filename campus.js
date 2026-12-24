@@ -1846,7 +1846,7 @@ function materialField(){
 // First-person shoes and articulated trouser legs. World depth keeps the
 // near tread and railing in front of whichever limb is farther away.
 const limbs=new Float32Array(250000)
-let gaitForward=1,gaitSide=0,renderedBody=null
+let turnLag=0,gaitForward=1,gaitSide=0,renderedBody=null
 const student={girl:false,kit:'tracksuit',third:false}
 const characterKey='yc9.student.v1'
 try{
@@ -1857,7 +1857,7 @@ try{
 }catch{}
 function pose13(full=student.third){
  return studentMesh(limbs,{...student,full,x:cx,z:cz,base:level+feet,yaw:seated?seatAngle:angle,
- phase:stride,look:pitch,walk:lift,run:clamp((speed-3)/6,0,1)*lift,side:gaitSide,forward:gaitForward,
+ phase:stride,turnLag,breath:Math.sin(performance.now()*.00162),look:pitch,walk:lift,run:clamp((speed-3)/6,0,1)*lift,side:gaitSide,forward:gaitForward,
  seat:seated?occupied.top-level:0,jumping:air?clamp(.25+feet*.61,0,1):0,ground:groundAt})
 }
 // Sweep the camera boom against solid geometry. Only collect nearby triangles
@@ -2638,6 +2638,12 @@ for(let [name,x,y,z] of tags){let [u,v,d]=walking?footProject(x,Math.min(y,15),z
 if(u<30||v<50||u>innerWidth-30||v>innerHeight-75||(arm&&d>=arm)||used.some(([x,y])=>Math.abs(x-u)<75&&Math.abs(y-v)<36))continue
 used.push([u,v]);let b=document.createElement('b');b.style.left=u+'px';b.style.top=v+'px';b.textContent=name;labels.append(b)}
 }}
+// Idle breathing changes the mesh only, never the camera. Limit idle
+// redraws to when a character is in frame and the tab is visible.
+if(typeof document.hidden==='boolean')setInterval(()=>{
+ if(walking&&gpu&&!document.hidden&&!looping&&!scheduled&&(pitch>.77||student.third)&&
+   !outfitDialog.open&&!options.open&&!gallery11.open&&!$('dialog').open&&!$('#export8').disabled)schedule()
+},125)
 function schedule(){
  if(!scheduled){scheduled=true;requestAnimationFrame(()=>{scheduled=false;if(!walking||!looping)paint()})}
 }
@@ -2931,7 +2937,7 @@ paceBar.oninput=()=>setPace(paceBar.value,true)
 paceBar.onpointerup=()=>paceBar.blur()
 for(const b of $('.gear').children)b.onclick=()=>{setPace(b.dataset.speed,true);b.blur()}
 leap.onclick=()=>{jump();leap.blur()}
-function resetGait(){stopLook();pts.clear();
+function resetGait(){turnLag=0;stopLook();pts.clear();
  keys.clear();speed=lift=stride=feet=rise=squash=0;held=air=false;smoothY=level;unseat()
  eye=level+3.68
 }
@@ -2970,7 +2976,10 @@ function walk(i=0){
 }
 function advance(dt){
  const key=(...names)=>+names.some(n=>keys.has(n))
+ const prevAngle=angle
  updateLook(dt,key)
+ turnLag+=(clamp((angle-prevAngle)/dt,-1,1)-turnLag)*(1-Math.exp(-dt*12))
+ if(Math.abs(turnLag)<.007)turnLag=0
  const forward=key('KeyW')-key('KeyS'),side=key('KeyD')-key('KeyA'),quick=key('ShiftLeft','ShiftRight');if(seated){if(forward||side){unseat();refreshEye()}else return}
  if(forward||side){gaitForward=forward/Math.hypot(forward,side);gaitSide=side/Math.hypot(forward,side)}
  const moving=!!(forward||side),nrm=Math.max(1,Math.hypot(forward,side))
@@ -3025,7 +3034,7 @@ function tick(t){
  last=t
  advance(elapsed)
  paint()
- if(!turning()&&!keys.size&&!lift&&!air&&!squash&&smoothY===eyeFloor()){speed=0;looping=false;return}
+ if(!turnLag&&!turning()&&!keys.size&&!lift&&!air&&!squash&&smoothY===eyeFloor()){speed=0;looping=false;return}
  requestAnimationFrame(tick)
 }
 
