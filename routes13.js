@@ -300,3 +300,31 @@ console.log('leg poses pass')
  for(const h of [run,back,sprint])assert(h>still*1.29&&h<2.51)
  console.log('Simultaneous direction and jump OK. Normal / running apex:',still,run)
 }
+
+// Recreate the height crossing that used to switch off polished reflections.
+{
+ let cases=0
+ for(const [left,right,z] of classrooms)for(const y of floors){
+  walk(4);keys.clear();cx=left+81;cz=z+10;angle=-Math.PI/2
+  level=smoothY=y;setPace(6);keys.add('KeyW')
+  const initial=cx
+  advance(.34);jump();assert(air)
+  let highest=0
+  for(let i=0;i<64;i++){
+   advance(1/60)
+   highest=Math.max(highest,eye-y)
+   assert(indoors(cx,cz))
+   assert(Math.abs(level-y)<.01,'floor support '+[left,y,cx,level])
+   assert(reflectionPlane(cx,cz,level)<0)
+  }
+  keys.clear()
+  assert(!air&&cx>initial+4&&highest>6,'sprint '+[left,y,highest,cx-initial])
+  cases++
+ }
+ console.log('Classroom corridor jump tests passed:',cases)
+ const state={girl:true,kit:'polo',full:true,x:0,z:0,base:0,yaw:0,phase:0,walk:0,run:0,side:0,forward:1,seat:0,jumping:0}
+ const tiny=studentMesh(new Float32Array(32),state)
+ const normal=studentMesh(limbs,state)
+ assert.deepStrictEqual(tiny,normal)
+ console.log('Dynamic mesh growth preserves every vertex')
+}
