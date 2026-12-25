@@ -11,7 +11,7 @@ const ctx={location:{hostname:'test.github.io',href:'https://test.github.io/game
  fetch:()=>{throw Error('Network requested before first frame')}}
 ;(async()=>{
  const template=html.split('id="campus-source">')[1].split('</script>')[0]
- const bundle=template.replace(/\{% include_relative (avatar\.js|campus\.js) %\}/g,(_,name)=>fs.readFileSync(name,'utf8'))
+ const bundle=template.replace(/\{% include_relative (scene-cache\.js|avatar\.js|campus\.js) %\}/g,(_,name)=>fs.readFileSync(name,'utf8'))
  assert(bundle.includes('function studentMesh(')&&bundle.includes('function drawScene('))
  new vm.Script(bundle)
  dom['#campus-source']={textContent:bundle,remove(){}}
@@ -29,7 +29,7 @@ const ctx={location:{hostname:'test.github.io',href:'https://test.github.io/game
   document:{...ctx.document,querySelector:q=>q==='#campus-source'?{textContent:template}:{style:{}},body:{appendChild:s=>local.push(s)}}}
  vm.runInNewContext(inline,localCtx)
  while(frames.length)frames.shift()()
- assert.deepEqual(local.map(s=>s.src),['./avatar.js','./campus.js'])
+ assert.deepEqual(local.map(s=>s.src),['./scene-cache.js','./avatar.js','./campus.js'])
  assert(local.every(s=>s.async===false))
  ctx.fetch=async()=>({ok:true,text:async()=>rev})
  console.log('Embedded startup without a network request passed')

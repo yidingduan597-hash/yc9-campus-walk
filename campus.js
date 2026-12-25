@@ -307,7 +307,7 @@ function lesson(x,z,y,F){
  }
  beam(x+.6,y+6.98,m+.36,x+.6,y+6.65,m,.038,dark);beam(x+.6,y+6.65,m,x+.6,y+7.12,m-.32,.031,dark)
  box(x+2.4,m,4.4,13.6,y,.36,'#bca389')
- flat(x+2.4,m,4.4,13.6,'#d9bc93',y+.36)
+ flat(x+2.4,m,4.4,13.6,'#d9bc93',y+.366)
  flat(x+4.49,m,.09,13.6,'#856953',y+.373)
   box(x+1.78,m,1.7,4.6,y+.36,2.26,'#a77550');box(x+1.78,m,1.99,4.88,y+2.62,.15,'#e4bc87')
 
@@ -416,7 +416,7 @@ for(let F=0;F<5;F++){
  bayWall(a,b,z-15,y,F?j:0,-1)
  for(let l of [a,b,t-5,t+12,x,x+28,...(F&&j?[j-5,j+5]:[])]){
  let D=l===a||l===b?30:20,Z=D===30?z:z-5
- box(l,Z,.48,D,y,8,china)
+ box(l,Z,.48,D,y,7.994,china)
  box(l,Z,.53,D,y,2.85,mint)
  box(l,Z,.6,D,y,.26,alloy)
  }
@@ -426,7 +426,7 @@ for(let F=0;F<5;F++){
  for(let [L,R,near,far] of cuts){
  let X0=(L+R)/2,Z0=z+(near+far)/2
  if(F)box(X0,Z0,R-L,far-near,y-.64,.64,tile)
- flat(X0,Z0,R-L,far-near,china,lid)
+ flat(X0,Z0,R-L,far-near,china,lid-.006)
  let ink='#c4c0b8'
 
 
@@ -827,21 +827,21 @@ flight13(598,433,22,1,6,2.4)
  if(a>=513&&a<668)quad([a,H(a)-4.5,z],[b,H(b)-4.5,z],[b,28,z],[a,28,z],'#d7b399')
  }
  }
- for(let j=2;j<6;j++)box(591,425.08,152,.1,4.8*j+2,.072,'#af927e')
- for(let x=519;x<668;x+=8.6)if(x<590||x>606)box(x,425.11,.061,.13,0,29,'#c8ae96')
+ for(let j=2;j<6;j++)box(591,425.57,152,.1,4.8*j+2,.072,'#af927e')
+ for(let x=519;x<668;x+=8.6)if(x<590||x>606)box(x,425.66,.061,.13,0,29,'#c8ae96')
  // The north facade also needs clearance from the end wall at z=268.5.
  for(let Z of [425.53,268.42]){
  for(let j=0;j<3;j++)panel(574+j*16,Z,590+j*16,Z,Z>400&&j===1?10:.5,26.7,'gym')
  for(let i=0;i<=12;i++)if(Z<400||i<=4||i>=8)box(574+4*i,Z,.26,.71,0,27,steel)
  for(let i=Z>400?2:0;i<4;i++)box(598,Z,48.15,.57,7.3*i+.51,.36,steel)
  }
- panel(557,425.44,569.3,425.44,19.4,23.39,[1543,1096,480,146])
+ panel(557,425.76,569.3,425.76,19.4,23.39,[1543,1096,480,146])
  for(let i=0;i<5;i++){
  let x=640+i%3*5.2+(i>=3?2.6:0),y=i<3?20:17.96
- for(let j=0;j<28;j++){let A=t=>[x+2.35*cos(t),y+2.35*sin(t),425.49];beam(...A(P*j/28),...A(P*(j+1)/28),.095,'#535153')}
+ for(let j=0;j<28;j++){let A=t=>[x+2.35*cos(t),y+2.35*sin(t),425.79];beam(...A(P*j/28),...A(P*(j+1)/28),.095,'#535153')}
  }
  for(let i=0;i<3;i++){
- let x=525+15.6*i,y=11+i%2*2.1,z=425.56,ink='#158886'
+ let x=525+15.6*i,y=11+i%2*2.1,z=425.83,ink='#158886'
  function bar(a,b,c,d,w=.49){beam(x+a,y+b,z,x+c,y+d,z,w,ink)}
  globe(x+.55,y+3.6,z,.95,ink,12)
  bar(0,2.1,-1,-.61,1);bar(0,2.1,2.7,i?1:3.9);bar(2.7,i?1:3.9,4.1,i?-.8:5.7);bar(0,2,-3,1);bar(-3,1,-4.4,3)
@@ -882,10 +882,10 @@ for(const s of [-1,1]){
  const z=344+s*92,at=i=>[819+r*cos(i*P/96),y,z+s*r*sin(i*P/96)]
  for(let i=0;i<48;i++)tri([819,y,z],at(i+(s>0?1:0)),at(i+(s>0?0:1)),k)
 }}
-oval(127,'#c87359',.14);oval(95,'#579356',.19)
+oval(127,'#c87359',.14);oval(95,'#579356',.205)
 for(let j=0;j<=8;j++){let r=95+3.91*j
-for(let s of [-1,1]){line(819+s*r,252,819+s*r,436,.51,'#f8dbbc',.23);ring(819,344+s*92,r,.51,.23,'#f8dbbc',52,s<0?P/2:0,s<0?P:P/2)}}
-for(let j=0;j<16;j++)flat(819,214+j*17.33,163,17.33,j%2?'#69a562':'#76b16a',.245)
+for(let s of [-1,1]){line(819+s*r,252,819+s*r,436,.51,'#f8dbbc',.275);ring(819,344+s*92,r,.51,.30,'#f8dbbc',52,s<0?P/2:0,s<0?P:P/2)}}
+for(let j=0;j<16;j++)flat(819,214+j*17.33,163,17.33,j%2?'#69a562':'#76b16a',.255)
 function field(x,z,w,d,y=.33,t=.72){for(let s of [-1,1]){flat(x+s*w/2,z,t,d,white,y);flat(x,z+s*d/2,w,t,white,y)}}
 field(819,344,163,277);flat(819,344,163,.8,white,.34);ring(819,344,22,.9,.34,white)
 for(let s of [-1,1]){
@@ -1279,10 +1279,11 @@ group('水渠与道路对岸 · 远景住宅')
 for(let i=0;i<12;i++){
  let x=147+i*87,z=17-i*13,h=72+(i*7%5)*11
  box(x,z,66,43,0,h,'#c0bfb9')
- for(let j=0;j<Math.floor(h/8);j++){
- box(x,z+21.63,61,.5,j*8+2,4.8,'#607287')
- for(let t=-2;t<=2;t++)box(x+t*11.7,z+22,1.95,1.8,j*8,8,'#c8c6be')
- }}
+ const n=Math.floor(h/8)
+ for(let j=0;j<n;j++)box(x,z+21.63,61,.5,j*8+2,4.8,'#607287')
+ // A facade rib is one continuous solid, not stacked overlapping caps.
+ for(let t=-2;t<=2;t++)box(x+t*11.7,z+22,1.95,1.8,0,n*8,'#c8c6be')
+ }
 for(let i=0;i<8;i++){
  let x=1200+i*15,z=175+i*115,h=57+(i*9%4)*18
  box(x,z,44,87,0,h,'#b3b2ae')
@@ -1599,6 +1600,7 @@ function ambient(){
  for(let i=0;i<A.length;i++)contact[i]=Math.max(0,Math.min(255,Math.round(255*(A[i]*.61+C[i]*.39))))
 }
 function ambientAt(x,z){
+ if(!contact)return 0;
  let u=(x-612)*4/3+1023.5,v=(z-704)*4/3+1023.5
  if(u<0||u>=2047||v<0||v>=2047)return 0
  let k=(u|0)+2048*(v|0),p=fract(u),q=fract(v)
@@ -1612,14 +1614,14 @@ const ids=new Uint32Array(L*L);light=raster(L,L,ids);cx=1097;cz=769;span=178;nea
 }
 const floor=Math.floor,clamp=(x,l,h)=>Math.max(l,Math.min(x,h));function step(a,b){return +(b>=a)}
 function fract(t){return t-Math.floor(t)}
-function render(w,h,pixels){initLight()
+function render(w,h,pixels){if(typeof window.yc9FirstFrame!=='function')initLight()
 let d=walking?footRaster(w,h,pixels):raster(w,h,pixels),A=cos(angle),B=sin(angle),C=sin(pitch),D=cos(pitch)
 for(let j=0;j<h;j++)for(let i=0;i<w;i++){
 let k=j*w+i;if(d[k]<-1e5){if(walking){let sky=Math.min(1,Math.max(0,(.5*h-j)/S*D-C));pixels[k]=0xff000000|(215-144*sky)|(231-99*sky)<<8|(246-32*sky)<<16}continue}let rt=walking||arm?1/d[k]:1,depth=walking?-rt:arm?arm*(1-rt):d[k],u=(i-w*.5)*rt/S,t=(j-h*.5)*rt/S,v=t*C+depth*D,y=depth*C-t*D+(walking?eye:0),X=u*A+v*B+cx-620,Z=v*A-u*B+cz-680
 let r=X*LB+Z*LA,lx=Math.round(L*.5+(X*LA-Z*LB)*LS),ly=Math.round(L*.5+(r*LC-y*LD)*LS),m=ly*L+lx,dt=r*LD+y*LC+1.46+Math.min(2.4,Math.max(0,y*.48))
-let shadow=(lx<2||ly<2||lx>=L-2||ly>=L-2)?0:((light[m]>dt)*2+(light[m+1]>dt)+(light[m-1]>dt)+(light[m+L]>dt)+(light[m-L]>dt))/6
+let shadow=(!light||lx<2||ly<2||lx>=L-2||ly>=L-2)?0:((light[m]>dt)*2+(light[m+1]>dt)+(light[m-1]>dt)+(light[m+L]>dt)+(light[m-L]>dt))/6
 let nearX=X-477,nearZ=Z-89,nr=nearX*LB+nearZ*LA,nu=Math.round(L*.5+(nearX*LA-nearZ*LB)*L/178),nv=Math.round(L*.5+(nr*LC-y*LD)*L/178)
-if(nu>25&&nu<L-25&&nv>25&&nv<L-25){
+if(nearLight&&nu>25&&nu<L-25&&nv>25&&nv<L-25){
  let idx=nv*L+nu,dn=nr*LD+y*LC+.29+Math.min(2.4,Math.max(0,y*.48))
  shadow=((nearLight[idx]>dn)*2+(nearLight[idx+1]>dn)+(nearLight[idx-1]>dn)+(nearLight[idx+L]>dn)+(nearLight[idx-L]>dn))/6
 }
@@ -1849,7 +1851,7 @@ function materialField(){
 }
 // First-person shoes and articulated trouser legs. World depth keeps the
 // near tread and railing in front of whichever limb is farther away.
-const limbs=new Float32Array(330000)
+const limbs=new Float32Array(460000)
 let turnLag=0,gaitForward=1,gaitSide=0,renderedBody=null
 const student={girl:false,kit:'tracksuit',third:false}
 const characterKey='yc9.student.v1'
@@ -1936,6 +1938,61 @@ let shadowAt=[0,0,0,0]
 // Start optional detail textures only after the first interactive frame.
 let firstDraw=true
 const details=[]
+let lightingPromise;
+function packLighting(){
+ initLight();
+ const data=new Uint8Array(L*L*4);
+ for(let i=0;i<light.length;i++){
+  let val=Math.max(0,Math.min(65535,Math.round((light[i]+1024)*32)));data[i*4]=val>>8;data[i*4+1]=val&255;
+  val=Math.max(0,Math.min(65535,Math.round((nearLight[i]+1024)*32)));data[i*4+2]=val>>8;data[i*4+3]=val&255;
+ }
+ return {data,contact};
+}
+function loadLighting(){
+ if(lightingPromise)return lightingPromise;
+ lightingPromise=(async()=>{
+  const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),12000);
+  try{
+   const response=await fetch('./lighting.bin.gz'+(window.yc9VersionQuery||''),{signal:abort.signal});
+   if(!response.ok)throw Error('Lighting data '+response.status);
+   let raw=new Uint8Array(await response.arrayBuffer());
+   if(raw[0]===31&&raw[1]===139){
+    if(typeof DecompressionStream!=='function')throw Error('Gzip decoder unavailable');
+    raw=new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+   }
+   const header=new TextDecoder().decode(raw.subarray(0,12));
+   const expected=cacheMatches(window.yc9CollisionCache)?window.yc9CollisionCache.signature:sceneSignature();
+   if(header!=='YC9L'+expected||raw.length!==12+L*L*4+2048*2048)throw Error('Lighting cache not for this scene');
+   const data=raw.subarray(12,12+L*L*4);
+   contact=raw.subarray(12+L*L*4);
+   // Do not allocate two 24 MB float maps until software rendering actually uses them.
+   if(window.yc9Diagnostics)window.yc9Diagnostics.lightingCached=true;
+   return {data,contact};
+  }finally{clearTimeout(timer)}
+ })();
+ return lightingPromise;
+}
+function useCpuLighting(result){
+ if(!light){
+  light=new Float32Array(L*L);nearLight=new Float32Array(L*L);
+  for(let i=0;i<light.length;i++){
+   light[i]=(result.data[4*i]*256+result.data[4*i+1])/32-1024;
+   nearLight[i]=(result.data[4*i+2]*256+result.data[4*i+3])/32-1024;
+  }
+ }
+}
+function requestLighting(upload){
+ const begin=()=>loadLighting().then(result=>{if(upload)upload(result);else useCpuLighting(result);schedule()}).catch(error=>{
+  // The map remains walkable, with its material lighting, even when optional
+  // cached shadow data fails. Never block a mobile device trying to rebuild it.
+  console.warn('Optional campus shadows unavailable:',error.message);
+  if(location.protocol==='file:'){
+   const idle=window.requestIdleCallback||((f)=>setTimeout(f,1500));
+   idle(()=>{try{const result=packLighting();if(upload)upload(result);schedule()}catch(e){console.warn(e)}});
+  }
+ });
+ if(firstDraw)details.push(begin);else begin();
+}
 function detailImage(image,path){
  const load=()=>{
   image.decoding='async'
@@ -1947,6 +2004,11 @@ function detailImage(image,path){
 }
 function gpuStart(gl){
 
+ // Perspective depth previously collapsed fine details at long distance
+ // (1 - .33/depth). Logarithmic depth preserves small separations across
+ // the entire campus, including offscreen depth/reflection passes.
+ // Keep the old projection for hardware that lacks EXT_frag_depth.
+ const logDepth=!!gl.getExtension('EXT_frag_depth')
  const program=gl.createProgram()
  function add(type,source){
  let sh=gl.createShader(type);gl.shaderSource(sh,source);gl.compileShader(sh)
@@ -1959,12 +2021,13 @@ function gpuStart(gl){
  varying vec3 rgb;
  varying vec3 shade; varying vec3 world; varying vec3 leafUV; varying vec3 photo;
  varying float haze;
+ varying highp float eyeDepth;
  void main(){
  if(point.w==-10.){
   vec2 ray=point.xy/proj.xy;
   float back=-dir.w-ray.y*dir.z;
   world=vec3(ray.x*dir.x+back*dir.y,ray.y*dir.w-dir.z,back*dir.x-ray.x*dir.y);
-  photo=vec3(0.,0.,-1.);shade=vec3(0.);leafUV=vec3(0.);rgb=vec3(0.);haze=0.;
+  photo=vec3(0.,0.,-1.);shade=vec3(0.);leafUV=vec3(0.);rgb=vec3(0.);haze=0.;eyeDepth=0.;
   gl_Position=vec4(point.xy,.999999,1.);return;
  }
  world=point.xyz;vec3 pos=point.xyz-cam.xyz;
@@ -1972,6 +2035,7 @@ function gpuStart(gl){
  float v=dot(pos.xz,dir.yx);
  vec2 screen=vec2(pos.x*dir.x-pos.z*dir.y,pos.y*dir.w-v*dir.z);
  float depth=cam.w-v*dir.w-pos.y*dir.z;
+ eyeDepth=depth;
  if(proj.z>0.0)gl_Position=vec4(screen*proj.xy,depth-2.0*proj.z,depth);
  else gl_Position=vec4(screen*proj.xy,depth/3200.,1.);
  float f=point.w;
@@ -1987,6 +2051,7 @@ float lid=-f-1.; photo=f< -8.?vec3((vec2(mod(-f-16.,2048.),floor((-f-16.)/2048.)
  haze=max(0.,depth)*proj.w;
  }`)
  add(gl.FRAGMENT_SHADER,`
+ ${logDepth?'#extension GL_EXT_frag_depth : enable\n#define LOG_DEPTH 1':''}
  ${gl.getExtension('OES_standard_derivatives')?'#extension GL_OES_standard_derivatives : enable\n#define HD_FOOTPRINT 1':''}
 
  precision highp float;
@@ -1996,18 +2061,13 @@ float lid=-f-1.; photo=f< -8.?vec3((vec2(mod(-f-16.,2048.),floor((-f-16.)/2048.)
  varying vec3 rgb;
  varying vec3 shade; varying vec3 world; varying vec3 leafUV; varying vec3 photo;
  varying float haze;
+ varying highp float eyeDepth;
 float tap(vec2 uv,vec4 decode,float ref){
  return smoothstep(-.13,.13,dot(texture2D(lightMap,uv),decode)-ref);
 }
 // B-spline weights keep the shadow continuous when crossing a shadow texel.
-float visibility(){
- vec3 pos=shade-east;
- vec2 nearUV=pos.xy*(1820./178.)+.5;
- bool closeUp=max(abs(nearUV.x-.5),abs(nearUV.y-.5))<.49;
- vec2 uv=closeUp?nearUV:shade.xy;
+float filteredVisibility(vec2 uv,vec4 key,float ref){
  if(min(uv.x,uv.y)<.001||max(uv.x,uv.y)>.999)return 0.;
- vec4 key=closeUp?vec4(0.,0.,2040.,7.96875):vec4(2040.,7.96875,0.,0.);
- float ref=(closeUp?pos.z-1.17:shade.z)+1024.;
  const float side=${L}.0;
  vec2 f=fract(uv*side),k=(floor(uv*side)+.5)/side;
  vec2 l=.5*(1.-f)*(1.-f),r=.5*f*f,c=1.-r-l;
@@ -2028,6 +2088,18 @@ float visibility(){
   total+=w*(tap(p-vec2(1./side,0.),key,ref)*l.x+tap(p,key,ref)*c.x+tap(p+vec2(1./side,0.),key,ref)*r.x);
  }
  return total;
+}
+// Blend the high-resolution gate shadow map to the campus-wide map
+// smoothly rather than switching at a hard boundary.
+float visibility(){
+ vec3 pos=shade-east;
+ vec2 nearUV=pos.xy*(1820./178.)+.5;
+ float edge=max(abs(nearUV.x-.5),abs(nearUV.y-.5));
+ if(edge<=.455)return filteredVisibility(nearUV,vec4(0.,0.,2040.,7.96875),pos.z-1.17+1024.);
+ float wide=filteredVisibility(shade.xy,vec4(2040.,7.96875,0.,0.),shade.z+1024.);
+ if(edge>=.49)return wide;
+ float close=filteredVisibility(nearUV,vec4(0.,0.,2040.,7.96875),pos.z-1.17+1024.);
+ return mix(close,wide,smoothstep(.455,.49,edge));
 }
 vec3 skylight(vec3 ray){
  vec3 sunDir=normalize(vec3(-.398,.814,.436));
@@ -2086,6 +2158,15 @@ vec3 softMirror(float ripple){
 }
 
 void main(){
+ #ifdef LOG_DEPTH
+ // Use an explicitly highp varying for linear eye-space depth. Some
+ // GLES/WebGL implementations expose gl_FragCoord.w at lower precision.
+ // Reserve the last depth value for the sky. Orthographic views retain
+ // their original linear map; vertex projection still performs near clipping.
+ float viewDepth=max(eyeDepth,.00001);
+ gl_FragDepthEXT=photo.z<-.5?.9999999:
+   proj.z>0.?min(.999998,log2(1.+viewDepth)/log2(8193.)):gl_FragCoord.z;
+ #endif
  if(photo.z<-.5){gl_FragColor=vec4(skylight(normalize(world)),1.);return;}
  if(viewMode.y< -1.5&&world.y<renderInfo.w+.028)discard;
  if(viewMode.y< -.5&&viewMode.y> -1.5){
@@ -2124,7 +2205,9 @@ void main(){
  #ifdef HD_FOOTPRINT
   vec3 footprint=fwidth(world);
   vec3 ns=cross(dFdx(world),dFdy(world));
-  vec3 normal=ns*inversesqrt(max(dot(ns,ns),1.e-24));
+  float normalSq=dot(ns,ns);
+  vec3 normal=(normalSq>1.e-18&&normalSq<1.e+20)?
+    ns*inversesqrt(normalSq):vec3(0.,1.,0.);
   // The playing surface and its painted lines are all horizontal.
   vec2 fieldOffset=max(abs(world.xz-vec2(819.,344.))-vec2(0.,92.),vec2(0.));
   if((world.y<.39&&dot(fieldOffset,fieldOffset)<16129.)||
@@ -2452,13 +2535,10 @@ a=a*grade;b=b*grade;c=c*grade;
  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,0,-10,3,-1,0,-10,-1,3,0,-10]),gl.STATIC_DRAW)
   const legBuffer=gl.createBuffer();let buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,geo,gl.STATIC_DRAW)
  let a=gl.getAttribLocation(program,'point');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,4,gl.FLOAT,false,0,0)
- initLight()
- const data=new Uint8Array(L*L*4)
- for(let i=0;i<light.length;i++){let val=Math.max(0,Math.min(65535,Math.round((light[i]+1024)*32)));data[i*4]=val>>8;data[i*4+1]=val&255;val=Math.max(0,Math.min(65535,Math.round((nearLight[i]+1024)*32)));data[i*4+2]=val>>8;data[i*4+3]=val&255}
- gl.bindTexture(gl.TEXTURE_2D,gl.createTexture())
+ const shadowTex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,shadowTex)
  for(let p of [gl.TEXTURE_MAG_FILTER,gl.TEXTURE_MIN_FILTER])gl.texParameteri(gl.TEXTURE_2D,p,gl.NEAREST)
  for(let p of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,p,gl.CLAMP_TO_EDGE)
- gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,L,L,0,gl.RGBA,gl.UNSIGNED_BYTE,data)
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4))
  let loc=n=>gl.getUniformLocation(program,n)
  const studentSlot=loc('drawingStudent'),contactSlot=loc('contactPoint')
  const viewMode=loc('viewMode'),aa=!!gl.getContextAttributes()?.antialias&&gl.getParameter(gl.SAMPLES)>1
@@ -2483,8 +2563,20 @@ gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,foliage11);
 gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
 gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);gl.generateMipmap(gl.TEXTURE_2D);
 gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.activeTexture(gl.TEXTURE0);schedule()};detailImage(im,'./media2.png');}
- gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,2048,2048,0,gl.LUMINANCE,gl.UNSIGNED_BYTE,contact)
- gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.uniform1i(loc('ambientMap'),3);
+ const ambientTex=gl.createTexture();
+ gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,ambientTex);
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,1,1,0,gl.LUMINANCE,gl.UNSIGNED_BYTE,new Uint8Array(1));
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+ gl.uniform1i(loc('ambientMap'),3);
+ requestLighting(({data,contact})=>{
+  if(gl.isContextLost())return;
+  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,shadowTex);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,L,L,0,gl.RGBA,gl.UNSIGNED_BYTE,data);
+  gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,ambientTex);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,2048,2048,0,gl.LUMINANCE,gl.UNSIGNED_BYTE,contact);
+  gl.activeTexture(gl.TEXTURE0);
+ });
  gl.activeTexture(gl.TEXTURE2)
  const atlas=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,atlas)
  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([151,167,176,255]))
@@ -2606,7 +2698,7 @@ gl.activeTexture(gl.TEXTURE0)
 const $=s=>document.querySelector(s),scene=$('#scene'),nav=$('nav'),labels=$('#labels')
 let canvas=$('canvas'),gpu,ctx
 try{
- const gl=canvas.getContext('webgl',{antialias:true,alpha:false,preserveDrawingBuffer:false,powerPreference:'high-performance'})
+ const gl=window.yc9SafeMode?null:canvas.getContext('webgl',{antialias:true,alpha:false,preserveDrawingBuffer:false,powerPreference:'high-performance'})
  if(gl){
  gpu=gpuStart(gl)
  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fallback();schedule()})
@@ -2616,8 +2708,9 @@ function fallback(){
  if(typeof Image!=='undefined'){
  let im=new Image();im.onload=()=>{let c=document.createElement('canvas');c.width=c.height=2048;let g=c.getContext('2d');g.drawImage(im,0,0);inks=new Uint32Array(g.getImageData(0,0,2048,2048).data.buffer);schedule()};detailImage(im,'./media1.png')}
 
- gpu=null;let c=document.createElement('canvas');canvas.replaceWith(c);canvas=c
- ctx=canvas.getContext('2d',{alpha:false})
+ gpu=null;let c=document.createElement('canvas');canvas.replaceWith(c);canvas=c;
+ ctx=canvas.getContext('2d',{alpha:false});
+ if(typeof window.yc9FirstFrame==='function')requestLighting();
 }
 if(!gpu)fallback()
 const presets=[
@@ -2646,7 +2739,7 @@ function paint(save=false){
  return withCamera(()=>drawScene(save))}
 function drawScene(save=false){
  if(!save){let bottom=(Math.max(44,nav.clientHeight||44)+37)+'px';if($('.hint').style.bottom!==bottom)$('.hint').style.bottom=bottom}
- const sc=renderScale(save)
+ const sc=firstDraw&&!save?Math.min(renderScale(save),(gpu?1280:640)/Math.max(innerWidth,innerHeight,1)):renderScale(save);
  let w=Math.round(innerWidth*sc),h=Math.round(innerHeight*sc)
  if(w!==canvas.width||h!==canvas.height){canvas.width=w;canvas.height=h}
  if(gpu)gpu(w,h)
@@ -2657,7 +2750,8 @@ function drawScene(save=false){
   firstDraw=false
   $('#busy').style.display='none'
   window.yc9FirstFrame?.()
-  if(details.length)requestAnimationFrame(()=>{for(const load of details.splice(0))load()})
+  if(details.length)requestAnimationFrame(()=>{for(const load of details.splice(0))load()});
+  if(typeof window.yc9FirstFrame==='function')setTimeout(()=>schedule(),800)
  }
 $('#north').style.transform='rotate('+angle+'rad)'
 labels.replaceChildren()
@@ -2774,10 +2868,54 @@ function obstacles(grid,plane){
  }
 }
 
+// The offline geometry cache is optional and keyed to the actual mesh, collision
+// metadata and algorithm. A changed map invalidates the cache automatically.
+let cachedSceneSignature;
+function sceneSignature(){
+ if(cachedSceneSignature)return cachedSceneSignature;
+ let h=2166136261;
+ const words=new Uint32Array(V.buffer,V.byteOffset,V.length);
+ for(let i=0;i<words.length;i++)h=Math.imul(h^words[i],16777619);
+ const settings=JSON.stringify([floors,[...skipGrid],furnish,obstacles.toString(),'yc9-cache-v1']);
+ for(let i=0;i<settings.length;i++)h=Math.imul(h^settings.charCodeAt(i),16777619);
+ return cachedSceneSignature=(h>>>0).toString(16).padStart(8,'0');
+}
+function buildCollision(maps){
+ for(let [i,y] of floors.entries())for(let h of [1.41,2.64,3.57])obstacles(maps[i],y+h);
+ for(let [F,x,z,w,d] of furnish)for(let j=Math.round(2*z-d)-1;j<=Math.round(2*z+d)+1;j++)
+  maps[F].fill(1,j*2600+Math.round(2*x-w)-1,j*2600+Math.round(2*x+w)+2);
+}
+function cacheMatches(data){
+ // Source identity is checked from the embedded source text before startup.
+ // This avoids cross-engine sin/cos rounding differences invalidating correct caches.
+ if(data&&window.yc9VerifiedSourceHash&&data.sourceHash===window.yc9VerifiedSourceHash&&
+    data.vertices===V.length&&data.furnishCount===furnish.length)return true;
+ return !!data&&data.signature===sceneSignature();
+}
+function restoreCollision(maps,data){
+ if(!cacheMatches(data)||data.maps?.length!==maps.length)return false;
+ try{
+  for(let f=0;f<maps.length;f++){
+   const map=maps[f],bytes=atob(data.maps[f]);let i=0,end=0;
+   function number(){
+    let v=0,shift=0;
+    do{if(i>=bytes.length||shift>28)throw Error('Invalid collision cache');
+     const b=bytes.charCodeAt(i++);v+=(b&127)*2**shift;shift+=7;if(b<128)return v;
+    }while(true)
+   }
+   while(i<bytes.length){
+    const start=end+number(),len=number();end=start+len;
+    if(!len||start<0||end>map.length)throw Error('Invalid collision cache bounds');
+    map.fill(1,start,end);
+   }
+  }
+  return true;
+ }catch(e){for(const map of maps)map.fill(0);console.warn('Collision cache unavailable; rebuilding.',e);return false}
+}
 const maps=floors.map((y,i)=>i?new Uint8Array(grid.length):grid)
-for(let [i,y] of floors.entries())for(let h of [1.41,2.64,3.57])obstacles(maps[i],y+h)
-for(let [F,x,z,w,d] of furnish)for(let j=Math.round(2*z-d)-1;j<=Math.round(2*z+d)+1;j++)
- maps[F].fill(1,j*2600+Math.round(2*x-w)-1,j*2600+Math.round(2*x+w)+2)
+const collisionCacheUsed=restoreCollision(maps,globalThis.yc9CollisionCache);
+if(!collisionCacheUsed)buildCollision(maps);
+window.yc9Diagnostics={collisionCached:collisionCacheUsed,triangles:V.length/12,lightingCached:false};
 let smoothY=.24,seated=false,stand=null,occupied=null,seatAngle=0
 const isStep=y=>Math.abs(nearest(y,floors)-y)>.01
 
@@ -3238,6 +3376,7 @@ function renderScale(save=false){
  let long=Math.max(innerWidth,innerHeight,1),d=Math.max(1,devicePixelRatio||1)
  if(save)return (gpu?3840:2048)/long
  const q=picture.quality
+ if(!gpu&&window.yc9SafeMode)return Math.min(1,640/long)
  if(!gpu)return Math.min(Math.max(d,q==="fine"?1.5:1),(q==='smooth'?850:q==='hd'?1280:1640)/long)
  const cap=q==='smooth'?1920:q==='hd'?2880:3840
  const rate=q==='smooth'?1:q==='hd'?Math.min(2,Math.max(1.2,d)):Math.min(2.5,Math.max(1.7,d*1.32))

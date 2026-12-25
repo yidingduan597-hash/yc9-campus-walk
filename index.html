@@ -112,17 +112,22 @@ nav.tucked{opacity:0;pointer-events:none}nav.tucked:focus-within{opacity:1;point
 #studio button{padding:8px 13px;color:#14342c;background:#f6f4eb;border-radius:8px;font-size:14px}
 </style><dialog id="studio" aria-labelledby="name11"><div><strong id="name11"></strong><button id="close11">关闭</button></div>
 <img id="shot11"><div><button id="prev11">上一张</button><button id="go11">进入漫游</button><button id="next11">下一张</button></div></dialog>
-<!-- Pages embeds the two original sources per build. Local copies load them from disk. -->
+<!-- Pages embeds our static collision cache and both game sources. Local copies load them from disk. -->
 <script type="text/plain" id="campus-source">
 "use strict";
+{% include_relative scene-cache.js %}
+;
 {% include_relative avatar.js %}
 ;
+/* YC9-CAMPUS-SOURCE-START */
 {% include_relative campus.js %}
+/* YC9-CAMPUS-SOURCE-END */
 </script>
 <script>
 (function startCampus(){
   const hosted = location.hostname.endsWith('.github.io');
   const url = new URL(location.href);
+  window.yc9SafeMode=url.searchParams.get('safe')==='1';
   if(url.searchParams.has('yc9rev')||url.searchParams.has('studentUI')){
     url.searchParams.delete('studentUI');
     url.searchParams.delete('yc9rev');
@@ -143,10 +148,24 @@ nav.tucked{opacity:0;pointer-events:none}nav.tucked:focus-within{opacity:1;point
   const msg = document.querySelector('#busy');
   const embedded = bundle && bundle.textContent.includes('function studentMesh(')
     && bundle.textContent.includes('function drawScene(');
+  if(embedded){
+    const source=bundle.textContent.split('/* YC9-CAMPUS-SOURCE-START */')[1]?.split('/* YC9-CAMPUS-SOURCE-END */')[0];
+    if(source){
+      let signature=2166136261,text=source.replace(/\r\n/g,'\n').trim();
+      for(let i=0;i<text.length;i++)signature=Math.imul(signature^text.charCodeAt(i),16777619);
+      window.yc9VerifiedSourceHash=(signature>>>0).toString(16).padStart(8,'0');
+    }
+  }
   let current = /^[a-f0-9]{40}$/i.test(built) ? built : '';
   window.yc9VersionQuery = current ? '?v='+current : '';
   let finished=false;
-  const deadline=setTimeout(failed,20000);
+  let deadline=setTimeout(failed,20000);
+  window.yc9BootStage=(label)=>{
+    if(finished)return;
+    msg.textContent=label;
+    clearTimeout(deadline);
+    deadline=setTimeout(failed,20000);
+  };
   function cleanup(){
     clearTimeout(deadline);
     window.removeEventListener('error',failed);
@@ -163,6 +182,12 @@ nav.tucked{opacity:0;pointer-events:none}nav.tucked:focus-within{opacity:1;point
       location.replace(url.href);
     };
     msg.appendChild(retry);
+    if(!window.yc9SafeMode){
+      const safe=document.createElement('button');
+      safe.textContent='兼容模式';
+      safe.onclick=()=>{url.searchParams.set('safe','1');url.searchParams.set('yc9rev',Date.now());location.replace(url.href)};
+      msg.appendChild(safe);
+    }
   }
   window.addEventListener('error',failed);
   window.yc9FirstFrame=()=>{
@@ -177,7 +202,7 @@ nav.tucked{opacity:0;pointer-events:none}nav.tucked:focus-within{opacity:1;point
     }
   };
   function start(){
-    msg.textContent='正在准备校园场景…';
+    window.yc9BootStage('正在准备校园场景…');
     const script=document.createElement('script');
     if(embedded){
       script.textContent=bundle.textContent;
@@ -185,11 +210,14 @@ nav.tucked{opacity:0;pointer-events:none}nav.tucked:focus-within{opacity:1;point
       document.body.appendChild(script);
       script.remove();
     }else{
-      const avatar=document.createElement('script');
-      avatar.async=script.async=false;
+      const cache=document.createElement('script'), avatar=document.createElement('script');
+      cache.async=avatar.async=script.async=false;
+      // The static map cache is optional; a missing file still builds the map.
       avatar.onerror=script.onerror=failed;
+      cache.src='./scene-cache.js'+window.yc9VersionQuery;
       avatar.src='./avatar.js'+window.yc9VersionQuery;
       script.src='./campus.js'+window.yc9VersionQuery;
+      document.body.appendChild(cache);
       document.body.appendChild(avatar);
       document.body.appendChild(script);
     }
