@@ -427,14 +427,8 @@ for(let F=0;F<5;F++){
  let X0=(L+R)/2,Z0=z+(near+far)/2
  if(F)box(X0,Z0,R-L,far-near,y-.64,.64,tile)
  flat(X0,Z0,R-L,far-near,china,lid-.006)
- let ink='#c4c0b8'
-
-
-
-
-
- for(let X=L+1.8;X<R;X+=1.8)line(X,z+near,X,z+far,.019,ink,y+.012)
- for(let Z=near+1.8;Z<far;Z+=1.8)line(L,z+Z,R,z+Z,.019,ink,y+.012)
+ // The slab itself carries the 1.8-unit tile pattern in both renderers.
+ // No extra strips hovering above each floor or crossing at the joints.
  }
  if(F<4){
  const top=floors[F+1],rise=(top-y)/24,mid=y+12*rise
@@ -1639,6 +1633,11 @@ let grain=0;
 let lightness=1.0;
 if(d<15.03&&y>=.22&&y<42.1&&u>=0.0&&wx<(m==870.0?691.0:m==986.0?763.0:m==1100.0?880.0:966.0)){
  let floorY=Math.max(0.0,h);
+ if(Math.abs(h)<.018){
+  const gap=Math.min(Math.abs(fract(u/1.8+.5)-.5),Math.abs(fract((v+15)/1.8+.5)-.5))
+  const width=clamp(dist*.001,.007,.15)
+  lightness-=.115*clamp(1-gap/width,0,1)*Math.min(1,.012/width)*fade
+ }
  let windowSide=clamp((d-3.0)/12.0,0.0,1.0);
  let ceiling=clamp((h-6.7)*.9,0.0,1.0);
  let rim=clamp(1.0-Math.min(Math.abs(v-5.0),15.0-d)*.76,0.0,1.0);
@@ -1851,7 +1850,15 @@ function materialField(){
 }
 // First-person shoes and articulated trouser legs. World depth keeps the
 // near tread and railing in front of whichever limb is farther away.
-const limbs=new Float32Array(460000)
+let limbs=new Float32Array(1000000)
+function buildStudent(state){
+ const mesh=studentMesh(limbs,state)
+ if(mesh.buffer!==limbs.buffer){
+  limbs=new Float32Array(mesh.buffer)
+  cache=null
+ }
+ return mesh
+}
 let turnLag=0,gaitForward=1,gaitSide=0,renderedBody=null
 const student={girl:false,kit:'tracksuit',third:false}
 const characterKey='yc9.student.v1'
@@ -1862,7 +1869,7 @@ try{
  }
 }catch{}
 function pose13(full=student.third){
- return studentMesh(limbs,{...student,full,x:cx,z:cz,base:level+feet,yaw:seated?seatAngle:angle,
+ return buildStudent({...student,full,x:cx,z:cz,base:level+feet,yaw:seated?seatAngle:angle,
  phase:stride,turnLag,breath:Math.sin(performance.now()*.00162),look:pitch,walk:lift,run:clamp((speed-3)/6,0,1)*lift,side:gaitSide,forward:gaitForward,
  seat:seated?occupied.top-level:0,jumping:air?clamp(.25+feet*.61,0,1):0,ground:groundAt})
 }
@@ -2253,6 +2260,20 @@ if(interior){
  lightness=.966+.098*windowSide-ceiling*.068-rim*.15;
  if(h<.07){
   lightness-=.075*rim;
+  if(abs(h)<.018&&abs(normal.y)>.97){
+   vec2 tileCoord=vec2(u,v+15.)/1.8;
+   vec2 seam=abs(fract(tileCoord+.5)-.5);
+   float gap=min(seam.x,seam.y);
+   float aaWidth=.006;
+   #ifdef HD_FOOTPRINT
+    aaWidth=clamp(max(footprint.x,footprint.z)*.28,.004,.16);
+   #else
+    aaWidth=clamp(dist*.001,.006,.16);
+   #endif
+   float grout=(1.-smoothstep(.002,.006+aaWidth,gap))*min(1.,.011/aaWidth);
+   lightness+=.012*(hashCell(floor(tileCoord))-.5)*pavingDetail-.136*grout*pavingDetail;
+   lightness+=.022*windowSide;
+  }
  if(m>1200.&&y>17.15&&y<17.28){
  float q=length((vec2(wx,wz)-vec2(768.,1220.34))/vec2(2.49,1.56));
  lightness-=.39*(1.-smoothstep(.35,1.27,q));
@@ -2498,7 +2519,7 @@ a=a*grade;b=b*grade;c=c*grade;
     if(rgb.r>rgb.g*1.7&&edge>.84)color+=vec3(.21,.17,.135)*pow(1.-abs(dot(look,normal)),3.);
     if(y>5.77&&y<5.89&&rgb.r>.84)color=vec3(1.15,1.08,.835);
    }
-   if(viewMode.y>1.5&&abs(y-renderInfo.w)<.032&&edge>.97){
+   if(dining&&viewMode.y>1.5&&abs(y-renderInfo.w)<.032&&edge>.97){
     vec3 reflectedLight=softMirror(diffuse+.26*fleck);
     float fresnel=pow(1.-abs(dot(look,normal)),3.);
     color=mix(color,reflectedLight,(dining?.18:.13)+.21*fresnel);
@@ -2507,7 +2528,7 @@ a=a*grade;b=b*grade;c=c*grade;
    if(y>6.&&rgb.r>.947&&rgb.g>.94&&rgb.b>.9&&normal.y<-.8)color+=.13;
    color*=.963+.051*normal.y+.04*normal.z+.016*fleck;
  }
- if(viewMode.y>.5&&(interior||dining)&&leafUV.z<.5&&dist<135.){
+ if(viewMode.y>.5&&dining&&leafUV.z<.5&&dist<135.){
    float oc=occlusion(normal,dist);
    color*=1.-oc*vec3(.98,.94,.85);
  }
@@ -2651,8 +2672,8 @@ gl.activeTexture(gl.TEXTURE0)
   gl.uniform4f(cam,cx,walking?eye:0,cz,walking?0:arm)
   gl.uniform4f(proj,2*f/w,2*f/h,walking?.33:arm?12:0,walking?.00064:0)
  const ranges=visible(chunks,w,h)
-  const floorY=(cx>355&&cx<419&&cz>527&&cz<544.55&&!(cx>406.5&&cz<541))?nearest(level,meals):indoors(cx,cz)&&!isStep(level)?nearest(level,floors):-200
-  const doMirror=floorY>0&&Math.abs(eye-floorY)<6
+  const floorY=reflectionPlane(cx,cz,level)
+  const doMirror=floorY>0
   // Screen-space depth sampling on flat outdoor ground can leave dark tiles
   // on mobile GPUs. Outside, use only the baked world maps and foot contact.
   const useAO=walking&&doMirror&&picture.quality!=='smooth'&&prepare(w,h,true)
@@ -2923,6 +2944,11 @@ const isStep=y=>Math.abs(nearest(y,floors)-y)>.01
 
 
 let level=.24,speed=0,lift=0,stride=0,bob=picture.bob
+// The dining hall has a polished surface. In teaching blocks the matte
+// tiles never change rendering pass when the eye rises over a desk or jumps.
+function reflectionPlane(x,z,ground){
+ return (x>355&&x<419&&z>527&&z<544.55&&!(x>406.5&&z<541))?nearest(ground,meals):-200
+}
 function indoors(x,z){return classrooms.findIndex(([a,b,m])=>x>a&&x<b&&Math.abs(z-m)<15.3)>=0}
 function groundAt(x,z){
  const base=terrain(x,z)
@@ -3244,7 +3270,7 @@ let fittingAngle=Math.PI-.12,portrait=false
 function fitting(){
  const canvas=$('#mirror'),g=canvas.getContext('2d'),W=canvas.width,H=canvas.height
  if(!g?.putImageData)return
- const mesh=studentMesh(limbs,{...student,full:true,base:0,x:0,z:0,yaw:fittingAngle,walk:0,phase:0,run:0,side:0,forward:1,jumping:0,seat:0})
+ const mesh=buildStudent({...student,full:true,base:0,x:0,z:0,yaw:fittingAngle,walk:0,phase:0,run:0,side:0,forward:1,jumping:0,seat:0})
  const pic=g.createImageData(W,H),px=new Uint32Array(pic.data.buffer),depth=new Float32Array(W*H).fill(-10)
  const scale=portrait?.756:.226
  for(let i=0;i<mesh.length;i+=4){mesh[i]=W/2+mesh[i]*H*scale;mesh[i+1]=H*(.042+(4.05-mesh[i+1])*scale)}
