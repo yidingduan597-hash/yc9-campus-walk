@@ -32,3 +32,14 @@ GitHub Pages 构建时自动将提交编号写入 revision.txt。保留该文件
 ## 开发
 
 avatar.js 管理角色网格、服装和关节。index.html 管理页面布局、资源版本和自动更新。campus.js 包含建模、碰撞、渲染和输入处理。修改台阶时同步检查 flight13、gymRuns、groundAt、eyeFloor 和 pose13。用 Node.js 在项目目录运行 `node test13.cjs`，检查楼梯往返、讲台、跳跃、加速、镜头和地点入口。
+
+## V19 启动、校服与地图稳定性
+
+- 首帧优先：随页面提供缓存碰撞数据；高分辨率光影和照片材质在首帧后加载，资源暂时不可用也能继续漫游。
+- 可在游戏网址后添加 `?safe=1` 进入兼容模式；如果 WebGL 初始化失败，自动降级。
+- 地图更改后运行 `node build-scene-cache.cjs` 重建 `scene-cache.js` 和 `lighting.bin.gz`。缓存以静态场景指纹校验，过期缓存不会直接套用到新地图。
+- `node test13.cjs` 验证路线、楼梯、座椅、人物及控制；`node test-update.cjs` 验证页面启动和更新；`node test-scene-cache.cjs` 验证缓存数据。
+- 校服采用可核实的校名、条纹与胸前细节；参考照片未进入公开仓库。
+
+### 人物维护
+男女角色各有运动服、短袖和西装。面部由独立的轮廓截面、局部起伏和 Blender 采样的顶点色构成。换装预览与校园共用 avatar.js。修改校名时同步检查运动服和短袖的 label 调用，检查背面文字方向及长发遮挡。发布前运行上述三项测试。
