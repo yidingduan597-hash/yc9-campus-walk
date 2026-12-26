@@ -1914,8 +1914,9 @@ function cameraHit(x,y,z,a,b,c,len){
  return len
 }
 function easeView(t){return .5-.5*cos(Math.PI*clamp(t,0,1))}
+function awaitingTrack(){return gpu&&trackDraw&&Track36.active(student)&&!Track36.ready&&!Track36.failed}
 function followCamera(){
- if(!student.third)return null
+ if(!student.third||awaitingTrack())return null
  const heading=demoTime===null?(frontView?angle+Math.PI:angle):angle+1.71*easeView((7.5-demoTime)/1.75)+.57*easeView(1-demoTime/3)
  const tilt=clamp((frontView?.19:.22)+pitch*.71,-.16,1.13),a=sin(heading)*cos(tilt),b=sin(tilt),c=cos(heading)*cos(tilt)
  let Y=smoothY+(seated?1.61:Track36.active(student)?1.81:2.29)
@@ -1980,7 +1981,7 @@ function withCamera(draw){
  shadowAt=[cx,level,cz,cam||useTrack?1:0]
  const visibleBody=cam||pitch>.12||lift>.01||seated||air
  trackPose=useTrack&&visibleBody?poseState(!!cam):null
- renderedBody=!useTrack&&visibleBody?pose13(!!cam):null
+ renderedBody=!useTrack&&!awaitingTrack()&&visibleBody?pose13(!!cam):null
  if(trackPose){
   shadowAt[1]+=prepareTrackPose(trackPose)
   shadowAt[3]=1-.62*clamp(feet/1.6,0,1)
@@ -2023,7 +2024,7 @@ function loadLighting(){
  lightingPromise=(async()=>{
   const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),12000);
   try{
-   const response=await fetch('./lighting.bin.gz'+(window.yc9VersionQuery||''),{signal:abort.signal});
+   const response=await fetch('./lighting.bin.gz'+(window.yc9VersionQuery||''),{signal:abort.signal,priority:'low'});
    if(!response.ok)throw Error('Lighting data '+response.status);
    let raw=new Uint8Array(await response.arrayBuffer());
    if(raw[0]===31&&raw[1]===139){
@@ -2855,7 +2856,11 @@ function drawScene(save=false){
   firstDraw=false
   $('#busy').style.display='none'
   window.yc9FirstFrame?.()
-  if(details.length)requestAnimationFrame(()=>{for(const load of details.splice(0))load()});
+  if(details.length){
+   const loadDetails=()=>{for(const load of details.splice(0))load()}
+   if(awaitingTrack())setTimeout(loadDetails,2500)
+   else requestAnimationFrame(loadDetails)
+  }
   if(typeof window.yc9FirstFrame==='function')setTimeout(()=>schedule(),800)
  }
 $('#north').style.transform='rotate('+angle+'rad)'
@@ -3363,6 +3368,11 @@ let fittingAngle=Math.PI-.12,portrait=false
 function fitting(){
  const canvas=$('#mirror'),g=canvas.getContext('2d'),W=canvas.width,H=canvas.height
  if(!g?.putImageData)return
+ if(awaitingTrack()){
+  g.clearRect(0,0,W,H);g.fillStyle='#21564c';g.textAlign='center';g.font='24px sans-serif'
+  g.fillText($('#trackStatus').textContent,W/2,H/2)
+  return
+ }
  if(Track36.active(student)&&Track36.fit(canvas,fittingAngle,portrait))return
  const mesh=buildStudent({...student,full:true,base:0,x:0,z:0,yaw:fittingAngle,walk:0,phase:0,run:0,side:0,forward:1,jumping:0,seat:0})
  const pic=g.createImageData(W,H),px=new Uint32Array(pic.data.buffer),depth=new Float32Array(W*H).fill(-10)
@@ -3400,6 +3410,9 @@ function ensureTrack(){
    setTimeout(()=>{status.hidden=true},4000)
   }else {status.hidden=true;startDemo?.()}
   refreshStudent();schedule()
+ },percent=>{
+  status.textContent='正在加载男生运动服 · '+percent+'%'
+  if(outfitDialog.open&&Track36.active(student))fitting()
  })
 }
 function refreshStudent(){

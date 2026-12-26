@@ -866,16 +866,98 @@ const Track36=(()=>{
    }
   }
  }
- function load(done){
-  const img=new Image();img.src='./track36.jpg?v=36'
-  Promise.all([fetch('./track36.bin?v=36').then(r=>{if(!r.ok)throw Error('模型读取失败');return r.arrayBuffer()}),img.decode()])
-   .then(([bin])=>{
-    const [nv,ni]=new Uint32Array(bin,0,2)
-    if(!nv||!ni||bin.byteLength!==8+nv*32+ni*4)throw Error('运动服资源不完整')
-    data={bin,img}
-   })
+ // Lossless transport. Same GPU buffers and same original JPEG after unpacking.
+ const transport={"nv":246680,"ni":1331874,"parts":[["m36-f727b8a615fa.bin",786432],["m36-d81a63c069f9.bin",786432],["m36-512b5fd64448.bin",786432],["m36-8228dc8211d0.bin",786432],["m36-9de2c5b9599b.bin",786432],["m36-af4b5182a68e.bin",786432],["m36-3057e6264024.bin",786432],["m36-5c0cb5ffae23.bin",786432],["m36-b6fb93443ab3.bin",786432],["m36-bcdaf504d62a.bin",318573]],"mesh":"043d90a37a9a80529fcea376242702284c5cda575b179e071d306d2a8c97fe2b","jpg":"4dbaaa8a43631628484a667d7e7214c8dff3545f6b6f44b8ae7dd9d1c5839d29","jpgBytes":2241707}
+ async function verified(bytes,hash){
+  if(globalThis.crypto?.subtle){
+   const sum=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))
+   const hex=Array.from(sum,b=>b.toString(16).padStart(2,'0')).join('')
+   if(!hex.startsWith(hash))throw Error('资源校验失败')
+  }
+  return bytes
+ }
+ async function unpack(parts){
+  const {nv,ni}=transport
+  const stream=new Blob(parts).stream().pipeThrough(new DecompressionStream('gzip'))
+  const bytes=new Uint8Array(await new Response(stream).arrayBuffer())
+  if(bytes.length!==32*nv+4*ni)throw Error('模型数据不完整')
+  const out=new Uint32Array(2+8*nv+ni)
+  out[0]=nv;out[1]=ni
+  let p=0
+  function plane(start,stride,n){
+   let v=0
+   for(let i=0;i<n;i++){
+    const j=p+i,a=bytes[j]|bytes[j+n]<<8|bytes[j+2*n]<<16|bytes[j+3*n]<<24
+    v=(v+((a>>>1)^-(a&1)))>>>0
+    out[start+i*stride]=v
+   }
+   p+=4*n
+  }
+  for(let i=0;i<8;i++)plane(2+i,8,nv)
+  plane(2+8*nv,1,ni)
+  return verified(out.buffer,transport.mesh)
+ }
+ async function fetchModel(progress){
+  const {parts,nv,ni,mesh,jpg,jpgBytes}=transport
+  const bytes=8+nv*32+ni*4,total=jpgBytes+parts.reduce((n,p)=>n+p[1],0)
+  let cache,loaded=0
+  try{cache=await caches.open('yc9-tracksuit-'+mesh.slice(0,12))}catch{}
+  const advance=n=>{loaded+=n;progress(Math.min(99,Math.floor(loaded*100/total)))}
+  async function asset(url,size,hash,cacheOnly=false){
+   const check=async r=>{
+    if(!r?.ok)throw Error('资源不可用')
+    const b=await r.arrayBuffer()
+    if(b.byteLength!==size)throw Error('资源长度不符')
+    return verified(b,hash)
+   }
+   if(cache)try{return await check(await cache.match(url))}catch{}
+   if(cacheOnly){
+    try{return await check(await fetch(url,{mode:'same-origin',cache:'only-if-cached'}))}catch{return null}
+   }
+   for(let i=0;i<2;i++){
+    try{
+     const b=await check(await fetch(url,{cache:i?'reload':'force-cache',priority:'high'}))
+     if(cache)try{await cache.put(url,new Response(b))}catch{}
+     return b
+    }catch(e){if(i)throw e}
+   }
+  }
+  async function geometry(){
+   const raw='./track36.bin?v=36'
+   const old=await asset(raw,bytes,mesh,true)
+   if(old){advance(total-jpgBytes);return old}
+   if(typeof DecompressionStream==='function'){
+    const buffers=[]
+    let cursor=0
+    async function next(){
+     while(cursor<parts.length){
+      const i=cursor++,[name,size]=parts[i]
+      buffers[i]=await asset('./'+name,size,name.slice(4,16))
+      advance(size)
+     }
+    }
+    try{
+     await Promise.all([next(),next(),next()])
+     return await unpack(buffers)
+    }catch(e){cursor=parts.length;console.warn('改用原版模型',e)}
+   }
+   return asset(raw,bytes,mesh)
+  }
+  async function texture(){
+   const file=await asset('./track36.jpg?v=36',jpgBytes,jpg)
+   advance(jpgBytes)
+   const img=new Image(),src=URL.createObjectURL(new Blob([file],{type:'image/jpeg'}))
+   try{img.src=src;await img.decode();return img}
+   finally{URL.revokeObjectURL(src)}
+  }
+  const [bin,img]=await Promise.all([geometry(),texture()])
+  return {bin,img}
+ }
+ function load(done,progress=()=>{}){
+  fetchModel(progress).then(result=>{data=result;failed=false})
    .catch(e=>{failed=true;console.warn(e)}).then(done)
  }
+
  function fit(canvas,angle,portrait){
   if(!data)return false
   if(!studio){
