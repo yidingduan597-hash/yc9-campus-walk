@@ -1873,7 +1873,7 @@ function pose13(full=student.third){return buildStudent(poseState(full))}
 function poseState(full){
  return {...student,full,x:cx,z:cz,base:level+feet,yaw:seated?seatAngle:angle,
  phase:stride,turnLag,breath:Math.sin(performance.now()*.00162),look:pitch,walk:lift,run:runMix*lift,landing:squash,stairs:isStep(level),side:gaitSide,forward:gaitForward,
- seat:seated?occupied.top-level:0,jumping:air?clamp(feet*1.4,0,1):0,ground:groundAt}
+ crouch,seat:seated?occupied.top-level:0,jumping:air?clamp(feet*1.4,0,1):0,ground:groundAt}
 }
 // Sweep the camera boom against solid geometry. Only collect nearby triangles
 // on entering a new area, not every time the player turns.
@@ -1914,7 +1914,7 @@ function cameraHit(x,y,z,a,b,c,len){
  return len
 }
 function easeView(t){return .5-.5*cos(Math.PI*clamp(t,0,1))}
-function awaitingTrack(){return gpu&&trackDraw&&Track36.active(student)&&!Track36.ready&&!Track36.failed}
+function awaitingTrack(){return Track36.active(student)&&(!gpu||!trackDraw||!Track36.ready)}
 function followCamera(){
  if(!student.third||awaitingTrack())return null
  const heading=demoTime===null?(frontView?angle+Math.PI:angle):angle+1.71*easeView((7.5-demoTime)/1.75)+.57*easeView(1-demoTime/3)
@@ -2778,6 +2778,7 @@ gl.activeTexture(gl.TEXTURE0)
  for(let [start,end] of ranges)gl.drawArrays(gl.TRIANGLES,start/4,(end-start)/4)
  if(walking&&trackPose){
   trackDraw(trackPose,[cx,eye,cz,0],[cos(angle),sin(angle),sin(pitch),cos(pitch)],[2*f/w,2*f/h,.33,trackPose.full?0:1],program)
+   stamp38("高清绘制")
   gl.enableVertexAttribArray(a)
  }
  if(walking&&renderedBody){
@@ -2856,6 +2857,7 @@ function drawScene(save=false){
   firstDraw=false
   $('#busy').style.display='none'
   window.yc9FirstFrame?.()
+  stamp38('首帧')
   if(details.length){
    const loadDetails=()=>{for(const load of details.splice(0))load()}
    if(awaitingTrack())setTimeout(loadDetails,2500)
@@ -3026,6 +3028,15 @@ const maps=floors.map((y,i)=>i?new Uint8Array(grid.length):grid)
 const collisionCacheUsed=restoreCollision(maps,globalThis.yc9CollisionCache);
 if(!collisionCacheUsed)buildCollision(maps);
 window.yc9Diagnostics={collisionCached:collisionCacheUsed,triangles:V.length/12,lightingCached:false};
+let duck=false,crouch=0
+function duckPose(on){
+ duck=on
+ $('#duck').textContent=on?'站起':'蹲下'
+}
+function toggleDuck(){
+ if(!walking||air||seated||!Track36.active(student))return
+ duckPose(!duck);kick()
+}
 let smoothY=.24,seated=false,stand=null,occupied=null,seatAngle=0
 const isStep=y=>Math.abs(nearest(y,floors)-y)>.01
 
@@ -3187,7 +3198,7 @@ function sit(){
   angle=seatAngle=p.face==='both'?(cx>p.x?-P/4:P/4):p.face
   cx=p.x;cz=p.z;level=smoothY=p.base;pitch=0;seated=true
  }
- stopLook();clearInput();speed=runMix=lift=squash=0;refreshEye();where();schedule()
+ duckPose(false);crouch=0;stopLook();clearInput();speed=runMix=lift=squash=0;refreshEye();where();schedule()
 }
 $('#sit').onclick=sit
 // Keyboard, movement touches and the action button have separate lifetimes.
@@ -3241,7 +3252,7 @@ leap.onpointerdown=e=>{e.preventDefault();jump()}
 leap.oncontextmenu=e=>e.preventDefault()
 leap.onclick=e=>{if(!e.detail||!window.PointerEvent)jump();leap.blur()}
 function resetGait(){turnLag=0;stopLook();pts.clear();
- clearInput();speed=runMix=lift=stride=feet=rise=squash=0;held=air=false;smoothY=level;unseat()
+ duckPose(false);crouch=0;clearInput();speed=runMix=lift=stride=feet=rise=squash=0;held=air=false;smoothY=level;unseat()
  eye=level+3.68
 }
 function kick(){
@@ -3252,11 +3263,11 @@ function jump(){
  if(air){if(rise<0)jumpQueue=.115;return}
  // Base apex 1.93, running apex 2.50. Never compound height with the speed slider.
  const boost=clamp((approach-3.25)/2.42,0,1)
- air=true;rise=10.75+1.5*boost;jumpQueue=approach=squash=0;kick()
+ duckPose(false);air=true;rise=10.75+1.5*boost;jumpQueue=approach=squash=0;kick()
 }
 function refreshEye(){
  let magnitude=air?0:lift
- eye=smoothY+(seated?occupied.top-level+1.87:3.68)+(bob?magnitude*((isStep(level)?.036:.022)*sin(stride*2)+.006*sin(stride))-squash*.36:0)
+ eye=smoothY+(seated?occupied.top-level+1.87:3.68-.59*crouch)+(bob?magnitude*((isStep(level)?.036:.022)*sin(stride*2)+.006*sin(stride))-squash*.36:0)
 }
 
 
@@ -3307,7 +3318,9 @@ function advance(dt){
   const target=3.25*mult*(forward<0?.7:forward===0?.84:1)
   speed=moving?speed+(target-speed)*(1-Math.exp(-h*15)):0
   let x0=cx,z0=cz
-  squash*=Math.exp(-h*13);if(squash<.0007)squash=0
+  if(duck&&(forward||side))duckPose(false)
+   crouch=duck?Math.min(1,crouch+h*4):Math.max(0,crouch-h*5)
+   squash*=Math.exp(-h*13);if(squash<.0007)squash=0
   // Use absolute height in flight. A higher floor must not boost a jump.
   let footY=level+feet
   if(air){
@@ -3355,7 +3368,7 @@ function tick(t){
  last=t
  advance(elapsed)
  paint()
- if(demoTime===null&&!turnLag&&!turning()&&!keys.size&&!padTouches.size&&!lift&&!air&&!squash&&smoothY===eyeFloor()){speed=0;looping=false;return}
+ if(demoTime===null&&!turnLag&&!turning()&&!keys.size&&!padTouches.size&&!lift&&!air&&!squash&&crouch===Number(duck)&&smoothY===eyeFloor()){speed=0;looping=false;return}
  requestAnimationFrame(tick)
 }
 
@@ -3398,25 +3411,38 @@ function fitting(){
  g.putImageData(pic,0,0)
 }
 let loadingTrack=false
-function ensureTrack(){
+const times38={}
+function stamp38(key){
+ if(times38[key]||!new URLSearchParams(globalThis.location?.search).has('timing'))return
+ times38[key]=(performance.now()/1000).toFixed(2)+'s'
+ const el=$('#timing38')
+ el.hidden=false
+ el.textContent='v38 · '+Object.entries(times38).map(([k,v])=>k+' '+v).join(' · ')
+}
+function ensureTrack(retry=false){
  const status=$('#trackStatus')
- status.hidden=!Track36.active(student)||Track36.ready||Track36.failed||!gpu||!trackDraw
- if(status.hidden||loadingTrack||Track36.failed||typeof Image==='undefined')return
+ status.hidden=!Track36.active(student)||Track36.ready
+ if(status.hidden||loadingTrack||typeof Image==='undefined')return
+ if(!gpu||!trackDraw){status.textContent='高清人物需要 WebGL，请开启硬件加速';return}
+ if(Track36.failed&&!retry)return
  loadingTrack=true
+ status.textContent='正在加载高清运动服 · 可先走动'
  Track36.load(()=>{
   loadingTrack=false
-  if(Track36.failed){
-   status.textContent='运动服资源加载失败，已使用兼容模型'
-   setTimeout(()=>{status.hidden=true},4000)
-  }else {status.hidden=true;startDemo?.()}
+  status.hidden=!Track36.active(student)||Track36.ready
+  if(Track36.failed)status.textContent='高清人物加载失败 · 点击重试'
+  else {stamp38('解码');startDemo?.()}
   refreshStudent();schedule()
  },percent=>{
-  status.textContent='正在加载男生运动服 · '+percent+'%'
+  status.textContent='正在加载高清运动服 · '+percent+'%'
   if(outfitDialog.open&&Track36.active(student))fitting()
  })
 }
+$('#trackStatus').onclick=()=>{if(Track36.failed)ensureTrack(true)}
+window.addEventListener?.('online',()=>{if(Track36.failed)ensureTrack(true)})
 function refreshStudent(){
  $('#front').hidden=!student.third
+ $('#duck').hidden=!Track36.active(student)
  $('#feetView').hidden=!Track36.active(student)
  $('#feetView').textContent=!student.third&&pitch>1.25?'抬头':'低头看校服'
  $('#front').textContent=frontView?'回到背后':'看正面'
@@ -3428,6 +3454,7 @@ function refreshStudent(){
 }
 function changeStudent(p){
  Object.assign(student,p)
+ if(!Track36.active(student)){duckPose(false);crouch=0;refreshEye()}
  ensureTrack()
  try{localStorage.setItem(characterKey,JSON.stringify(student))}catch{}
  refreshStudent();schedule()
@@ -3463,6 +3490,7 @@ window.onkeydown=e=>{
  if(walking&&!e.repeat&&e.code==='KeyC'){switchView();return}
  if(walking&&!e.repeat&&e.code==='KeyU'){showOutfit();return}
  if(walking&&e.code==='KeyV'&&!e.repeat){stopLook();pitch=pitch>1.1?0:Math.PI/2;schedule();return}
+ if(e.code==='KeyX'&&!e.repeat)toggleDuck()
  if(e.code==='KeyE'&&!e.repeat)sit()
  if(walking&&e.code==='Space'){
   e.preventDefault()
@@ -3622,6 +3650,7 @@ if(typeof Image!=='undefined'){
  ensureTrack()
  if(trackLook==='closet')showOutfit()
 }
+$('#duck').onclick=toggleDuck
 $('#feetView').onclick=()=>{
  $('#feetView').blur()
  stopLook();boom=0;frontView=false

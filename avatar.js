@@ -682,7 +682,7 @@ const Track36=(()=>{
   const beat=(s.phase/Math.PI+16)%1
   const flight=.085*run*Math.sin(Math.PI*sat((beat-.70)/.30))**2
   const drop=sit?sit+.163-1.98:
-    (-.042+.026*wave)*walk+run*(-.058-.058*Math.sin(s.phase*2))+flight-.089*jump-(s.landing||0)
+    (-.042+.026*wave)*walk+run*(-.058-.058*Math.sin(s.phase*2))+flight-.089*jump-(s.landing||0)-.59*(s.crouch||0)
   const foot=side=>{
    const t=(s.phase/(Math.PI*2)+(side>0?.5:0)+8)%1
    const stance=.55-.20*run
@@ -720,7 +720,7 @@ const Track36=(()=>{
    const shoulder=Math.cos(2*Math.PI*(t+.065))*s.forward
    const arm=.052-.235*walk*shoulder-run*(.422+.247*shoulder)+.13*jump
    const elbow=.105*walk+run*(1.363+.068*shoulder)+.38*jump
-   return {x,z,y,toe,arm:sit?-.065:arm,elbow:sit?.82:elbow,lift,ground}
+   return {x,z,y,toe,arm:sit?-.065:arm-.48*(s.crouch||0),elbow:sit?.82:elbow+.47*(s.crouch||0),lift,ground}
   }
   const left=foot(1),right=foot(-1)
   return {left,right,drop}
@@ -784,6 +784,7 @@ const Track36=(()=>{
    n.xz=rot(twist*above)*n.xz;
    v.x+=.028*sin(phase)*walk*smoothstep(.3,2.2,h);
    v.z+=max(h-2.,0.)*((.027*walk+.136*run)*action.y+.056*jump);
+   v.z+=stepH.x*.21*smoothstep(1.9,3.37,h);
    v.y+=stepH.z*.009*smoothstep(2.1,3.4,h);
    if(proj.w>.5){
     hideHead=h;
@@ -858,7 +859,7 @@ const Track36=(()=>{
    U('leftFoot',L.x,L.y,L.z,L.toe)
    U('rightFoot',R.x,R.y,R.z,R.toe)
    U('anglePair',L.arm,L.elbow,R.arm,R.elbow)
-   U('stepH',0,0,s.breath||0,s.compensate||0)
+   U('stepH',s.crouch||0,0,s.breath||0,s.compensate||0)
    gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_INT,0)
    if(restore){
     gl.disableVertexAttribArray(1);gl.disableVertexAttribArray(2)
@@ -901,7 +902,20 @@ const Track36=(()=>{
   const {parts,nv,ni,mesh,jpg,jpgBytes}=transport
   const bytes=8+nv*32+ni*4,total=jpgBytes+parts.reduce((n,p)=>n+p[1],0)
   let cache,loaded=0
-  try{cache=await caches.open('yc9-tracksuit-'+mesh.slice(0,12))}catch{}
+  const cold=typeof location!=='undefined'&&new URLSearchParams(location.search).get('timing')==='cold'
+  async function bounded(p,ms,onTimeout){
+   let timer
+   try{return await Promise.race([p,new Promise((_,reject)=>{
+    timer=setTimeout(()=>{onTimeout?.();reject(Error('读取超时'))},ms)
+   })])}finally{clearTimeout(timer)}
+  }
+  
+  const network=async(url,opts,check,size)=>{
+   const controller=typeof AbortController==='function'?new AbortController():null
+   return bounded(fetch(url,{...opts,signal:controller?.signal}).then(check),
+    opts.cache==='only-if-cached'?800:size>3000000?150000:size>1000000?55000:24000,()=>controller?.abort())
+  }
+  try{cache=await bounded(caches.open('yc9-tracksuit-'+mesh.slice(0,12)),900)}catch{}
   const advance=n=>{loaded+=n;progress(Math.min(99,Math.floor(loaded*100/total)))}
   async function asset(url,size,hash,cacheOnly=false){
    const check=async r=>{
@@ -910,14 +924,15 @@ const Track36=(()=>{
     if(b.byteLength!==size)throw Error('资源长度不符')
     return verified(b,hash)
    }
-   if(cache)try{return await check(await cache.match(url))}catch{}
+   if(!cold&&cache)try{return await bounded(cache.match(url).then(check),950)}catch{}
    if(cacheOnly){
-    try{return await check(await fetch(url,{mode:'same-origin',cache:'only-if-cached'}))}catch{return null}
+    if(cold)return null
+    try{return await network(url,{mode:'same-origin',cache:'only-if-cached'},check,size)}catch{return null}
    }
    for(let i=0;i<2;i++){
     try{
-     const b=await check(await fetch(url,{cache:i?'reload':'force-cache',priority:'high'}))
-     if(cache)try{await cache.put(url,new Response(b))}catch{}
+     const b=await network(url,{cache:i||cold?'reload':'force-cache',priority:'high'},check,size)
+     if(cache)try{cache.put(url,new Response(b)).catch(()=>{})}catch{}
      return b
     }catch(e){if(i)throw e}
    }
@@ -937,7 +952,8 @@ const Track36=(()=>{
      }
     }
     try{
-     await Promise.all([next(),next(),next()])
+     const lanes=globalThis.navigator?.connection?.saveData?2:6
+     await Promise.all(Array.from({length:lanes},next))
      return await unpack(buffers)
     }catch(e){cursor=parts.length;console.warn('改用原版模型',e)}
    }
@@ -947,13 +963,20 @@ const Track36=(()=>{
    const file=await asset('./track36.jpg?v=36',jpgBytes,jpg)
    advance(jpgBytes)
    const img=new Image(),src=URL.createObjectURL(new Blob([file],{type:'image/jpeg'}))
-   try{img.src=src;await img.decode();return img}
+   try{
+    await bounded(new Promise((resolve,reject)=>{
+     img.onload=resolve;img.onerror=()=>reject(Error('纹理解码失败'));img.src=src
+     if(img.decode)img.decode().then(resolve,()=>{if(img.complete)img.naturalWidth?resolve():reject(Error('纹理解码失败'))})
+    }),15000)
+    return img
+   }
    finally{URL.revokeObjectURL(src)}
   }
   const [bin,img]=await Promise.all([geometry(),texture()])
   return {bin,img}
  }
  function load(done,progress=()=>{}){
+  failed=false
   fetchModel(progress).then(result=>{data=result;failed=false})
    .catch(e=>{failed=true;console.warn(e)}).then(done)
  }

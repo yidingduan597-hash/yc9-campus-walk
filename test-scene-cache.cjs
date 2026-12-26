@@ -18,7 +18,14 @@ assert.equal(raw.subarray(0,12).toString(),'YC9L'+sceneSignature());
 assert.equal(raw.length,12+L*L*4+2048*2048);
 const fail=maps.map(m=>new Uint8Array(m.length));
 assert.equal(restoreCollision(fail,{...window.yc9CollisionCache,signature:'00000000'}),false);
-assert.equal(restoreCollision(fail,{...window.yc9CollisionCache,maps:['/w==',...window.yc9CollisionCache.maps.slice(1)]}),false);
+const warn=console.warn,diagnostics=[];
+try{
+ console.warn=(...args)=>diagnostics.push(args);
+ assert.equal(restoreCollision(fail,{...window.yc9CollisionCache,maps:['/w==',...window.yc9CollisionCache.maps.slice(1)]}),false);
+}finally{console.warn=warn}
+assert.equal(diagnostics.length,1);
+assert.match(diagnostics[0][0],/Collision cache unavailable/);
+assert.equal(diagnostics[0][1].message,'Invalid collision cache');
 for(const m of fail)assert(!m.some(Boolean));
 console.log('Five collision maps byte-equivalent, stale/corrupt cache fallback valid, lighting asset size and signature valid; '+(Date.now()-t)+' ms');
 }`);
