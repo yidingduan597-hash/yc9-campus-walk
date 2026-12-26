@@ -667,3 +667,232 @@ function makeUniformDetails(rows,point,kit,girl,width,colors){
  label('NO.9 Middle School',0,3.015,.68,.118,true,u=>-.67*u*u)
  return {panels,lettered}
 }
+;
+// The 3.6 tracksuit uses a separate indexed stream and shares campus depth.
+const Track36=(()=>{
+ let data,studio,mirror,failed=false
+ const active=s=>!s.girl&&s.kit==='tracksuit'
+ // Model axes: +Z forward, +X character left, Y measured from soles.
+ // The shared rig runs once per pose. Both cameras, shadows and terrain use its footprints.
+ const sat=t=>Math.max(0,Math.min(1,t))
+ const ease=t=>sat(t)**2*(3-2*sat(t))
+ function motion(s){
+  const walk=s.walk,run=s.run,jump=s.jumping,sit=s.seat
+  const wave=Math.cos(s.phase*2)
+  const beat=(s.phase/Math.PI+16)%1
+  const flight=.085*run*Math.sin(Math.PI*sat((beat-.70)/.30))**2
+  const drop=sit?sit+.163-1.98:
+    (-.042+.026*wave)*walk+run*(-.058-.058*Math.sin(s.phase*2))+flight-.089*jump-(s.landing||0)
+  const foot=side=>{
+   const t=(s.phase/(Math.PI*2)+(side>0?.5:0)+8)%1
+   const stance=.55-.20*run
+   const u=sat((t-stance)/(1-stance)),k=Math.sin(u*Math.PI)
+   const swing=t<stance?1-2*t/stance:2*ease(u)-1
+   // In a run the heel first folds up behind the body, then the knee drives through.
+   const drive=walk*swing-run*.31*k*(1-u)
+
+   const stride=s.stairs?.48:.69+.085*run
+   const dz=drive*s.forward*stride+jump*(.10+.18*side)
+   const drift=-s.side*drive*.18
+   // Widen the leading foot for a side-step without crossing ankles.
+   const x=side*(.248-.046*walk-.015*run+.137*Math.abs(s.side)*walk)+drift
+   const z=sit?(s.bench?1.127:.903):-.051+dz
+   const toe=(walk*.14+run*.62)*k*(1-u)-.115*walk*Math.sin(Math.PI*u**3)
+   const lift=walk*k*(.152+(s.stairs?.19:0))+.45*run*k*(1.36-u)+flight+jump*(.28+.13*side)
+   let ground=0
+   if(s.floorAt){
+    // Sample both edges and the central line. Rotating about the ankle lowers
+    // the toe when the heel comes up. Include that in the support height.
+    const c=Math.cos(toe),sn=Math.sin(toe)
+    let support=-Infinity
+    for(const along of [-.207,-.095,.04,.175,.305,.407,.47]){
+     const across=along>.45?.08:along<-.15?.093:.141
+     const f=z+along*c-.22*sn+Math.sign(along)*.07*Math.abs(sn)
+     const offset=.22*(1-c)-Math.max(-.187,Math.min(.448,along))*sn
+     for(const edge of [-across,0,across]){
+      const y=s.floorAt(x+edge*side+.033*side*along,f)
+      if(Number.isFinite(y))support=Math.max(support,y-offset)
+     }
+    }
+    if(Number.isFinite(support))ground=support-s.base
+   }
+   const y=.22+.010+lift+(jump?Math.max(0,ground):ground)
+   const shoulder=Math.cos(2*Math.PI*(t+.065))*s.forward
+   const arm=.052-.235*walk*shoulder-run*(.422+.247*shoulder)+.13*jump
+   const elbow=.105*walk+run*(1.363+.068*shoulder)+.38*jump
+   return {x,z,y,toe,arm:sit?-.065:arm,elbow:sit?.82:elbow,lift,ground}
+  }
+  const left=foot(1),right=foot(-1)
+  return {left,right,drop}
+ }
+ const vs=`
+ precision highp float;
+ attribute vec3 pos,nor;
+ attribute vec2 uv;
+ uniform vec4 camera,dir,proj,model,gait,action,stepH,leftFoot,rightFoot,anglePair;
+ varying vec3 normal;
+ varying vec2 st;
+ varying float distanceZ,hideHead;
+ mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,s,-s,c);}
+ void main(){
+  vec3 v=pos,n=nor;hideHead=0.;
+  float side=sign(v.x),ax=abs(v.x),h=v.y;
+  float walk=gait.x,run=gait.y,jump=gait.z,sit=gait.w;
+  float phase=action.x;
+  float shift=action.w;
+  vec4 foot=side<0.?rightFoot:leftFoot;
+  vec2 flex=side<0.?anglePair.zw:anglePair.xy;
+  float wrist=1.-smoothstep(2.056,2.30,h);
+  float arm=mix(smoothstep(.346,.413,ax),smoothstep(.378,.398,ax),wrist)
+      *(1.-smoothstep(3.04,3.31,h))*smoothstep(1.66,1.693,h);
+  float leg=(1.-smoothstep(1.67,2.00,h))*(1.-arm);
+  if(camera.w<.5){
+   if(leg>0.){
+    // Rotate each shoe in its own ankle space, keeping the original trouser seam.
+    float cuff=1.-smoothstep(.235,.57,h);
+    vec2 pivot=vec2(side*.248,-.051);
+    v.xz=pivot+rot(side*.158*cuff)*(v.xz-pivot);
+    n.xz=rot(side*.158*cuff)*n.xz;
+    vec2 ankle=foot.yz,hip=vec2(1.98+shift,0.);
+    vec2 d=hip-ankle;
+    vec2 knee=(hip+ankle)*.5+normalize(vec2(-d.y,d.x))*sqrt(max(.0001,.88*.88-dot(d,d)*.25));
+    if(sit>0.)knee=vec2(max(hip.x,ankle.x+.806),.887);
+    float upper=clamp((h-.915)/.37,0.,1.),shoe=1.-smoothstep(.235,.40,h);
+    vec2 low=mix(ankle,knee,(h-.22)/.88);
+    vec2 high=mix(knee,hip,(h-1.10)/.88);
+    float a=mix(atan(knee.y-ankle.y,knee.x-ankle.x),atan(hip.y-knee.y,hip.x-knee.x),upper);
+    // Round the knee through the bend to avoid a sharp fold in the side stripes.
+    vec2 center=mix(low,high,upper)+upper*(1.-upper)*.21*((ankle+hip)*.5-knee);
+    vec2 axis=center+rot(a)*vec2(0.,v.z+.051*(1.-smoothstep(.4,1.3,h)));
+    axis=mix(axis,ankle+rot(foot.w)*vec2(h-.22,v.z+.051),shoe);
+    v.yz=mix(v.yz+vec2(shift,0.),axis,leg);
+    n.yz=rot(leg*mix(a,foot.w,shoe))*n.yz;
+    v.x+=leg*(foot.x-pivot.x)*(1.-smoothstep(.32,1.86,h));
+   }else v.y+=shift;
+   if(arm>0.){
+    // Rotate forearm around the bent elbow, then carry it with the upper arm.
+    vec2 shoulder=vec2(3.068+shift,-.035),elbow=vec2(2.533+shift,-.058);
+    float f=flex.y*(1.-smoothstep(2.395,2.65,h))*arm;
+    v.yz=elbow+rot(-f)*(v.yz-elbow);
+    v.yz=shoulder+rot(-flex.x*arm)*(v.yz-shoulder);
+    n.yz=rot(-flex.x*arm-f)*n.yz;
+    v.x+=arm*side*(.017*wrist-.155*float(sit>0.)*wrist+.019*walk+.048*jump+.025*run-.047*run*wrist);
+   }
+   float above=smoothstep(1.83,3.04,h);
+   float twist=.071*walk*cos(phase+.28)*action.y*(1.-smoothstep(3.06,3.48,h));
+   v.xz=rot(twist*above)*v.xz;
+   n.xz=rot(twist*above)*n.xz;
+   v.x+=.028*sin(phase)*walk*smoothstep(.3,2.2,h);
+   v.z+=max(h-2.,0.)*((.027*walk+.136*run)*action.y+.056*jump);
+   v.y+=stepH.z*.009*smoothstep(2.1,3.4,h);
+   if(proj.w>.5){
+    hideHead=h;
+    v.z-=stepH.w;
+   }
+  }
+  v.xz=rot(-model.w)*(-v.xz);
+  n.xz=rot(-model.w)*(-n.xz);
+  st=uv;
+  if(camera.w>.5){
+   normal=n;
+   gl_Position=vec4(v.x*proj.x,(v.y-proj.z)*proj.y,-v.z*.8,1.);
+   distanceZ=0.;
+  }else{
+   normal=vec3(n.x*dir.x-n.z*dir.y,n.y,n.x*dir.y+n.z*dir.x);
+   vec3 p=v+model.xyz-camera.xyz;
+   float back=dot(p.xz,dir.yx);
+   distanceZ=-back*dir.w-p.y*dir.z;
+   gl_Position=vec4(vec2(p.x*dir.x-p.z*dir.y,p.y*dir.w-back*dir.z)*proj.xy,distanceZ-2.*proj.z,distanceZ);
+  }
+ }`
+ function renderer(gl,log){
+  if(!gl||!gl.getExtension('OES_element_index_uint'))throw Error('设备不支持模型索引')
+  const fs=(log?'#extension GL_EXT_frag_depth : enable\n':'')+`
+  precision highp float;
+  varying vec3 normal; varying vec2 st; varying float distanceZ,hideHead;
+  uniform sampler2D cloth;
+  void main(){
+   if(hideHead>3.20)discard;vec3 N=normalize(normal);
+   vec3 albedo=texture2D(cloth,st).rgb;
+   float key=max(dot(N,normalize(vec3(.55,.69,.63))),0.);
+   float fill=max(dot(N,normalize(vec3(-.76,.16,.5))),0.);
+   float rim=pow(1.-abs(clamp(N.z,-1.,1.)),3.)*max(N.y+.35,0.);
+   vec3 rgb=albedo*(vec3(.749,.762,.79)+vec3(.318,.291,.273)*key+.151*fill+.044*N.y)+.062*rim;
+   gl_FragColor=vec4(rgb,1.);
+  `+(log?'gl_FragDepthEXT=min(.999998,log2(1.+max(distanceZ,.00001))/log2(8193.));':'')+'}'
+  const pg=gl.createProgram()
+  for(const [type,code] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){
+   const shader=gl.createShader(type);gl.shaderSource(shader,code);gl.compileShader(shader)
+   if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(shader))
+   gl.attachShader(pg,shader);gl.deleteShader(shader)
+  }
+  const attrs=['pos','nor','uv']
+  attrs.forEach((name,i)=>gl.bindAttribLocation(pg,i,name));gl.linkProgram(pg)
+  if(!gl.getProgramParameter(pg,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(pg))
+  const loc=Object.fromEntries(['camera','dir','proj','model','gait','action','stepH','leftFoot','rightFoot','anglePair','cloth'].map(k=>[k,gl.getUniformLocation(pg,k)]))
+  const vertex=gl.createBuffer(),indices=gl.createBuffer(),texture=gl.createTexture()
+  let count=0
+  return function draw(s,cam,angles,projection,restore){
+   gl.activeTexture(gl.TEXTURE0)
+   const old=restore?gl.getParameter(gl.TEXTURE_BINDING_2D):null
+   gl.bindTexture(gl.TEXTURE_2D,texture)
+   gl.bindBuffer(gl.ARRAY_BUFFER,vertex);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,indices)
+   if(!count){
+    const [nv,ni]=new Uint32Array(data.bin,0,2)
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data.bin,8,nv*8),gl.STATIC_DRAW)
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(data.bin,8+nv*32,ni),gl.STATIC_DRAW)
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false)
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,data.img)
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)
+    gl.generateMipmap(gl.TEXTURE_2D);count=ni
+   }
+   gl.useProgram(pg);gl.enable(gl.DEPTH_TEST)
+   for(let i=0;i<3;i++){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,i===2?2:3,gl.FLOAT,false,32,12*i)}
+   const U=(k,...v)=>gl.uniform4f(loc[k],...v)
+   gl.uniform1i(loc.cloth,0)
+   U('camera',...cam);U('proj',...projection);U('dir',...angles)
+   U('model',s.x,s.base,s.z,s.yaw)
+   U('gait',s.walk,s.run,s.jumping,s.seat)
+   const {left:L,right:R,drop}=s.motion||motion(s)
+   U('action',s.phase,s.forward,s.side,drop)
+   U('leftFoot',L.x,L.y,L.z,L.toe)
+   U('rightFoot',R.x,R.y,R.z,R.toe)
+   U('anglePair',L.arm,L.elbow,R.arm,R.elbow)
+   U('stepH',0,0,s.breath||0,s.compensate||0)
+   gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_INT,0)
+   if(restore){
+    gl.disableVertexAttribArray(1);gl.disableVertexAttribArray(2)
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,null);gl.bindTexture(gl.TEXTURE_2D,old);gl.useProgram(restore)
+   }
+  }
+ }
+ function load(done){
+  const img=new Image();img.src='./track36.jpg?v=36'
+  Promise.all([fetch('./track36.bin?v=36').then(r=>{if(!r.ok)throw Error('模型读取失败');return r.arrayBuffer()}),img.decode()])
+   .then(([bin])=>{
+    const [nv,ni]=new Uint32Array(bin,0,2)
+    if(!nv||!ni||bin.byteLength!==8+nv*32+ni*4)throw Error('运动服资源不完整')
+    data={bin,img}
+   })
+   .catch(e=>{failed=true;console.warn(e)}).then(done)
+ }
+ function fit(canvas,angle,portrait){
+  if(!data)return false
+  if(!studio){
+   mirror=document.createElement('canvas')
+   mirror.width=canvas.width;mirror.height=canvas.height
+   const gl=mirror.getContext('webgl',{antialias:true,alpha:true})
+   if(!gl)return false
+   const draw=renderer(gl,false)
+   studio=(s,p)=>{
+    gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
+    draw(s,[0,0,0,1],[1,0,0,1],p)
+    const g=canvas.getContext('2d');g.clearRect(0,0,canvas.width,canvas.height);g.drawImage(mirror,0,0)
+   }
+  }
+  let scale=portrait?1.47:.463
+  studio({yaw:angle,x:0,z:0,base:0,walk:0,run:0,phase:0,side:0,forward:1,look:0,jumping:0,seat:0},[scale*canvas.height/canvas.width,scale,portrait?3.41:2,0])
+  return true
+ }
+ return {motion,load,renderer,fit,active,get ready(){return !!data},get failed(){return failed}}
+})()

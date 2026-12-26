@@ -1859,8 +1859,9 @@ function buildStudent(state){
  }
  return mesh
 }
+let trackPose=null,trackDraw=null
 let turnLag=0,gaitForward=1,gaitSide=0,renderedBody=null
-const student={girl:false,kit:'tracksuit',third:false}
+const student={girl:false,kit:'tracksuit',third:true}
 const characterKey='yc9.student.v1'
 try{
  const p=JSON.parse(localStorage.getItem(characterKey))
@@ -1868,13 +1869,15 @@ try{
   student.kit=p.kit;student.girl=!!p.girl;student.third=!!p.third
  }
 }catch{}
-function pose13(full=student.third){
- return buildStudent({...student,full,x:cx,z:cz,base:level+feet,yaw:seated?seatAngle:angle,
- phase:stride,turnLag,breath:Math.sin(performance.now()*.00162),look:pitch,walk:lift,run:clamp((speed-3)/6,0,1)*lift,side:gaitSide,forward:gaitForward,
- seat:seated?occupied.top-level:0,jumping:air?clamp(.25+feet*.61,0,1):0,ground:groundAt})
+function pose13(full=student.third){return buildStudent(poseState(full))}
+function poseState(full){
+ return {...student,full,x:cx,z:cz,base:level+feet,yaw:seated?seatAngle:angle,
+ phase:stride,turnLag,breath:Math.sin(performance.now()*.00162),look:pitch,walk:lift,run:runMix*lift,landing:squash,stairs:isStep(level),side:gaitSide,forward:gaitForward,
+ seat:seated?occupied.top-level:0,jumping:air?clamp(feet*1.4,0,1):0,ground:groundAt}
 }
 // Sweep the camera boom against solid geometry. Only collect nearby triangles
 // on entering a new area, not every time the player turns.
+let demoTime=null,startDemo=null
 let cameraZone=null,boom=0,boomTime=0,frontView=false
 function cameraHit(x,y,z,a,b,c,len){
  const range=len+4
@@ -1910,12 +1913,13 @@ function cameraHit(x,y,z,a,b,c,len){
  }
  return len
 }
+function easeView(t){return .5-.5*cos(Math.PI*clamp(t,0,1))}
 function followCamera(){
  if(!student.third)return null
- const heading=frontView?angle+Math.PI:angle
- const tilt=clamp((frontView?.084:.22)+pitch*.71,-.16,1.13),a=sin(heading)*cos(tilt),b=sin(tilt),c=cos(heading)*cos(tilt)
- let Y=smoothY+(seated?2.22:2.29)
- const distance=Math.max(6.2,9.9*focal(innerWidth,innerHeight)/innerHeight)
+ const heading=demoTime===null?(frontView?angle+Math.PI:angle):angle+1.71*easeView((7.5-demoTime)/1.75)+.57*easeView(1-demoTime/3)
+ const tilt=clamp((frontView?.19:.22)+pitch*.71,-.16,1.13),a=sin(heading)*cos(tilt),b=sin(tilt),c=cos(heading)*cos(tilt)
+ let Y=smoothY+(seated?1.61:Track36.active(student)?1.81:2.29)
+ const distance=Track36.active(student)?Math.max(5.1,(frontView?6.36:7.6)*focal(innerWidth,innerHeight)/innerHeight):Math.max(6.2,9.9*focal(innerWidth,innerHeight)/innerHeight)
  let want=cameraHit(cx,Y,cz,a,b,c,distance+.62)-.62
  if(want<distance*.84){
   Y+=clamp(1-want/(distance*.84),0,1)*(seated?.51:1.49)
@@ -1927,16 +1931,75 @@ function followCamera(){
  if(boom<2.35)return null
  return [cx+a*boom,cz+c*boom,Y+b*boom,tilt,heading]
 }
+// Use the rendered tread and paving triangles, including raised kerbs.
+// Cache non-vertical faces so a full footprint does not need dozens of scene sweeps.
+let soleZone=null
+function prepareTrackPose(s){
+ const C=cos(s.yaw),S=sin(s.yaw),base=level
+ const range=s.seat?.47:.78
+ if(!soleZone||Math.hypot(s.x-soleZone.x,s.z-soleZone.z)>1.8||Math.abs(base-soleZone.y)>.9){
+  cameraHit(s.x,base,s.z,0,-1,0,3.5)
+  const surfaces=[]
+  for(const i of cameraZone.items){
+   const x=V[i],y=V[i+1],z=V[i+2]
+   const a=V[i+4]-x,b=V[i+5]-y,c=V[i+6]-z,d=V[i+8]-x,e=V[i+9]-y,f=V[i+10]-z
+   const det=a*f-c*d
+   if(Math.abs(det)<1e-8||Math.abs(b*f-c*e)>1.6*Math.abs(det)||Math.abs(a*e-b*d)>1.6*Math.abs(det))continue
+   if(Math.min(y,y+b,y+e)>base+1.7||Math.max(y,y+b,y+e)<base-1.7)continue
+   surfaces.push({x,y,z,a:a/det,b,c:c/det,d:d/det,e,f:f/det})
+  }
+  soleZone={x:s.x,y:base,z:s.z,surfaces}
+ }
+ const surfaces=soleZone.surfaces
+ s.floorAt=(x,z)=>{
+  const X=s.x-x*C-z*S,Z=s.z+x*S-z*C
+  let high=-Infinity
+  for(const t of surfaces){
+   const dx=X-t.x,dz=Z-t.z,u=dx*t.f-dz*t.d
+   if(u<-.00001||u>1.00001)continue
+   const v=dz*t.a-dx*t.c
+   if(v<-.00001||u+v>1.00001)continue
+   const y=t.y+u*t.b+v*t.e
+   if(y<=base+range&&y>=base-range&&y>high)high=y
+  }
+  return high
+ }
+ const center=s.floorAt(0,0)
+ const offset=!s.seat&&Math.abs(center-base)<.31?center-base:0
+ s.base+=offset
+ s.bench=s.seat&&occupied?.kind==='lane'
+ s.motion=Track36.motion(s)
+ return offset
+}
+
+
 function withCamera(draw){
  if(!walking)return draw()
  const cam=followCamera(),old=[cx,cz,eye,pitch,angle]
- shadowAt=[cx,level,cz,cam?1:0]
- renderedBody=cam||pitch>.12||lift>.01||seated||air?pose13(!!cam):null
+ const useTrack=gpu&&trackDraw&&Track36.ready&&Track36.active(student)
+ shadowAt=[cx,level,cz,cam||useTrack?1:0]
+ const visibleBody=cam||pitch>.12||lift>.01||seated||air
+ trackPose=useTrack&&visibleBody?poseState(!!cam):null
+ renderedBody=!useTrack&&visibleBody?pose13(!!cam):null
+ if(trackPose){
+  shadowAt[1]+=prepareTrackPose(trackPose)
+  shadowAt[3]=1-.62*clamp(feet/1.6,0,1)
+ }
+ if(trackPose&&!cam){
+  // The eyes lean over the jacket. Test the lean against walls, leaving the feet anchored.
+  const t=clamp((pitch-.35)/1.16,0,1),lean=t*t*(3-2*t)*(seated?.39:.68)
+  const dx=-sin(angle),dz=-cos(angle)
+  const amount=lean?clamp(cameraHit(cx,eye,cz,dx,0,dz,lean+.37)-.37,0,lean):0
+  cx+=dx*amount;cz+=dz*amount
+  trackPose.compensate=lean-amount
+  eye+=trackPose.base-level-feet
+  if(air)eye+=level+feet-smoothY
+ }
  try{
   if(cam)[cx,cz,eye,pitch,angle]=cam
   return draw()
  }finally{
-  ;[cx,cz,eye,pitch,angle]=old;renderedBody=null
+  ;[cx,cz,eye,pitch,angle]=old;renderedBody=null;trackPose=null
  }
 }
 let shadowAt=[0,0,0,0]
@@ -2016,6 +2079,7 @@ function gpuStart(gl){
  // the entire campus, including offscreen depth/reflection passes.
  // Keep the old projection for hardware that lacks EXT_frag_depth.
  const logDepth=!!gl.getExtension('EXT_frag_depth')
+ try{trackDraw=Track36.renderer(gl,logDepth)}catch(e){console.warn(e)}
  const program=gl.createProgram()
  function add(type,source){
  let sh=gl.createShader(type);gl.shaderSource(sh,source);gl.compileShader(sh)
@@ -2063,7 +2127,7 @@ float lid=-f-1.; photo=f< -8.?vec3((vec2(mod(-f-16.,2048.),floor((-f-16.)/2048.)
 
  precision highp float;
  precision highp sampler2D;
- uniform vec4 contactPoint;uniform bool drawingStudent;uniform sampler2D lightMap;uniform sampler2D leaves;uniform sampler2D atlas;uniform sampler2D ambientMap;uniform sampler2D material; uniform vec4 viewMode;uniform sampler2D depthPass,reflected; uniform vec4 dir,cam,proj,renderInfo;uniform vec4 tileOrigin;uniform sampler2D menuTex;
+ uniform vec4 contactPoint,footShade,leftSole,rightSole;uniform bool drawingStudent;uniform sampler2D lightMap;uniform sampler2D leaves;uniform sampler2D atlas;uniform sampler2D ambientMap;uniform sampler2D material; uniform vec4 viewMode;uniform sampler2D depthPass,reflected; uniform vec4 dir,cam,proj,renderInfo;uniform vec4 tileOrigin;uniform sampler2D menuTex;
  const vec3 east=vec3(${(477*LA-89*LB)/1820+.5},${(477*LB+89*LA)*LC/1820+.5},${(477*LB+89*LA)*LD});
  varying vec3 rgb;
  varying vec3 shade; varying vec3 world; varying vec3 leafUV; varying vec3 photo;
@@ -2541,7 +2605,14 @@ a=a*grade;b=b*grade;c=c*grade;
 
  color=mix(color,vec3(.808,.867,.915),min(.74,haze*.79));
  vec3 dv=world-contactPoint.xyz;
- color*=1.-contactPoint.w*.32*(1.-smoothstep(.06,.82,dot(dv.xz,dv.xz)+abs(dv.y)));
+ if(contactPoint.w>0.&&abs(dv.y)<.44&&dot(dv.xz,dv.xz)<2.25){
+   vec2 shoeSpace=vec2(dot(dv.xz,vec2(footShade.x,-footShade.y)),-dot(dv.xz,footShade.yx));
+   vec2 L=(shoeSpace-leftSole.xy)*vec2(4.55,2.52);
+   vec2 R=(shoeSpace-rightSole.xy)*vec2(4.55,2.52);
+   float crease=.36*footShade.w*(1.-smoothstep(.14,1.33,min(dot(L,L)+8.*abs(dv.y-leftSole.z),dot(R,R)+8.*abs(dv.y-rightSole.z))));
+   float shade=.245*(1.-smoothstep(.0,.98,dot(dv.xz,dv.xz)+abs(dv.y)));
+   color*=1.-contactPoint.w*(crease+shade);
+  }
  gl_FragColor=vec4(color,coverage);
 
  }`)
@@ -2561,7 +2632,7 @@ a=a*grade;b=b*grade;c=c*grade;
  for(let p of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,p,gl.CLAMP_TO_EDGE)
  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4))
  let loc=n=>gl.getUniformLocation(program,n)
- const studentSlot=loc('drawingStudent'),contactSlot=loc('contactPoint')
+ const leftSlot=loc('leftSole'),rightSlot=loc('rightSole'),shoeSlot=loc('footShade'),studentSlot=loc('drawingStudent'),contactSlot=loc('contactPoint')
  const viewMode=loc('viewMode'),aa=!!gl.getContextAttributes()?.antialias&&gl.getParameter(gl.SAMPLES)>1
  gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture())
  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,512,512,0,gl.RGBA,gl.UNSIGNED_BYTE,materialField())
@@ -2692,12 +2763,22 @@ gl.activeTexture(gl.TEXTURE0)
    gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(-tileX,-tileY,w,h)
    gl.uniform1i(depthSlot,5);gl.uniform1i(mirrorSlot,doMirror?6:0)
   }else if(!useAO){gl.uniform1i(depthSlot,0);gl.uniform1i(mirrorSlot,0)}
+  const footYaw=trackPose?.yaw??angle
+  gl.uniform4f(shoeSlot,cos(footYaw),sin(footYaw),0,trackPose?1:0)
+  if(trackPose){
+   const sole=(slot,f)=>gl.uniform4f(slot,-f.x,f.z+.13,trackPose.base+f.y-.22-shadowAt[1],0)
+   sole(leftSlot,trackPose.motion.left);sole(rightSlot,trackPose.motion.right)
+  }
   gl.uniform4f(contactSlot,shadowAt[0],shadowAt[1],shadowAt[2],walking?shadowAt[3]:0)
   gl.uniform4f(viewMode,aa?1:0,useAO?(doMirror?2:1):0,tw,th)
 
 
   gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.vertexAttribPointer(a,4,gl.FLOAT,false,0,0)
  for(let [start,end] of ranges)gl.drawArrays(gl.TRIANGLES,start/4,(end-start)/4)
+ if(walking&&trackPose){
+  trackDraw(trackPose,[cx,eye,cz,0],[cos(angle),sin(angle),sin(pitch),cos(pitch)],[2*f/w,2*f/h,.33,trackPose.full?0:1],program)
+  gl.enableVertexAttribArray(a)
+ }
  if(walking&&renderedBody){
   const body=renderedBody;gl.uniform1i(studentSlot,1)
   gl.bindBuffer(gl.ARRAY_BUFFER,legBuffer);gl.bufferData(gl.ARRAY_BUFFER,body,gl.DYNAMIC_DRAW)
@@ -2755,6 +2836,9 @@ $('#sub').textContent=String(i+1).padStart(2,'0')+'  /  '+name
 schedule(false)}
 function paint(save=false){
  const looking=walking&&pitch>1.02&&!student.third
+ const lookLabel=!student.third&&pitch>1.25?'抬头':'低头看校服'
+ if($('#feetView').textContent!==lookLabel)$('#feetView').textContent=lookLabel
+ $('#aim').hidden=looking||student.third||!walking||!picture.reticle
  nav.classList.toggle('tucked',looking)
  $('.hint').style.visibility=looking||walking&&student.third?'hidden':''
  return withCamera(()=>drawScene(save))}
@@ -2819,7 +2903,7 @@ function updateLook(dt,key){
  if(!seconds){
   const x=dragX+hx*rate*dt,y=dragY+hy*rate*.68*dt
   const f=Math.min(1,Math.min(2.6,rate*2.1)*dt/Math.max(.000001,Math.hypot(x,y)))
-  angle+=x*f;pitch=clamp(pitch+y*f,-1.42,1.51);stopLook();return
+  angle+=x*f;pitch=clamp(pitch+y*f,-1.42,Math.PI/2);stopLook();return
  }
  const n=Math.max(1,Math.ceil(dt*180)),h=dt/n
  for(let i=0;i<n;i++){
@@ -2832,7 +2916,7 @@ function updateLook(dt,key){
   const x=dx+velX*h,y=dy+velY*h
   const cap=Math.min(2.6,rate*2.1)*h
   const f=Math.min(1,cap/Math.max(.000001,Math.hypot(x,y)))
-  angle+=x*f;pitch=clamp(pitch+y*f,-1.42,1.51)
+  angle+=x*f;pitch=clamp(pitch+y*f,-1.42,Math.PI/2)
  }
  if(Math.abs(dragX)<.00012)dragX=0
  if(Math.abs(dragY)<.00012)dragY=0
@@ -2943,7 +3027,7 @@ const isStep=y=>Math.abs(nearest(y,floors)-y)>.01
 
 
 
-let level=.24,speed=0,lift=0,stride=0,bob=picture.bob
+let level=.24,speed=0,runMix=0,lift=0,stride=0,bob=picture.bob
 // The dining hall has a polished surface. In teaching blocks the matte
 // tiles never change rendering pass when the eye rises over a desk or jumps.
 function reflectionPlane(x,z,ground){
@@ -3098,7 +3182,7 @@ function sit(){
   angle=seatAngle=p.face==='both'?(cx>p.x?-P/4:P/4):p.face
   cx=p.x;cz=p.z;level=smoothY=p.base;pitch=0;seated=true
  }
- stopLook();clearInput();speed=lift=squash=0;refreshEye();where();schedule()
+ stopLook();clearInput();speed=runMix=lift=squash=0;refreshEye();where();schedule()
 }
 $('#sit').onclick=sit
 // Keyboard, movement touches and the action button have separate lifetimes.
@@ -3152,7 +3236,7 @@ leap.onpointerdown=e=>{e.preventDefault();jump()}
 leap.oncontextmenu=e=>e.preventDefault()
 leap.onclick=e=>{if(!e.detail||!window.PointerEvent)jump();leap.blur()}
 function resetGait(){turnLag=0;stopLook();pts.clear();
- clearInput();speed=lift=stride=feet=rise=squash=0;held=air=false;smoothY=level;unseat()
+ clearInput();speed=runMix=lift=stride=feet=rise=squash=0;held=air=false;smoothY=level;unseat()
  eye=level+3.68
 }
 function kick(){
@@ -3186,13 +3270,20 @@ function menu(){
 function walk(i=0){
  walking=true;boom=0;spot=i;arm=0;zoom=1;menu()
  let [name,x,z,a,p]=places[i]
- cx=x;cz=z;angle=a;pitch=p;level=places[i][5]||.24;eye=level+3.68;stride=speed=lift=0;smoothY=level
+ cx=x;cz=z;angle=a;pitch=p;level=places[i][5]||.24;eye=level+3.68;stride=speed=runMix=lift=0;smoothY=level
  for(let b of nav.children)if(b.textContent===name)b.scrollIntoView?.({block:'nearest',inline:'center'})
  where()
  schedule()
 }
 function advance(dt){
- const key=(...names)=>+names.some(n=>keys.has(n)||Array.from(padTouches.values()).includes(n))
+ if(demoTime!==null){
+  const previous=demoTime
+  demoTime+=dt
+  if(previous<5.1&&demoTime>=5.1)jump()
+  if(demoTime>=7.5)demoTime=null
+ }
+ const key=(...names)=>+names.some(n=>keys.has(n)||Array.from(padTouches.values()).includes(n)||
+  (demoTime!==null&&(n==='KeyW'||(n==='ShiftLeft'&&demoTime>=2.7&&demoTime<6.65))))
  const prevAngle=angle
  updateLook(dt,key)
  turnLag+=(clamp((angle-prevAngle)/dt,-1,1)-turnLag)*(1-Math.exp(-dt*12))
@@ -3211,7 +3302,7 @@ function advance(dt){
   const target=3.25*mult*(forward<0?.7:forward===0?.84:1)
   speed=moving?speed+(target-speed)*(1-Math.exp(-h*15)):0
   let x0=cx,z0=cz
-  squash*=Math.exp(-h*25);if(squash<.0007)squash=0
+  squash*=Math.exp(-h*13);if(squash<.0007)squash=0
   // Use absolute height in flight. A higher floor must not boost a jump.
   let footY=level+feet
   if(air){
@@ -3237,7 +3328,7 @@ function advance(dt){
    if(dx)move(cx+dx,cz)
    if(dz)move(cx,cz+dz)
   }
-  if(air&&footY<=level&&rise<=0){air=false;rise=0;squash=.074}
+  if(air&&footY<=level&&rise<=0){air=false;rise=0;squash=.098}
   feet=air?Math.max(0,footY-level):0
   let d=Math.hypot(cx-x0,cz-z0),stairs=Math.abs(level-oldHeight)>.001||isStep(level)
   // Measure actual travel. Holding run against a wall gives no boost.
@@ -3245,7 +3336,9 @@ function advance(dt){
   const wanted=eyeFloor(),response=air?48:Math.max(15,speed*2.1)
   smoothY+=(wanted-smoothY)*(1-Math.exp(-response*h))
   if(Math.abs(smoothY-wanted)<.0004)smoothY=wanted
-  if(!air)stride+=Math.min(d*Math.PI/(stairs?14/12:1.55),h*14)
+  const runGoal=moving&&!air&&d>1e-6?(quick?1:clamp((pace-2)/1.25,0,1)):0
+  runMix+=(runGoal-runMix)*(1-Math.exp(-h*12))
+  if(!air)stride+=Math.min(d*Math.PI/(stairs?14/12:1.35+.8*runMix),h*(9.3+4.7*runMix))
   lift+=((!air&&d>1e-6?Math.min(1,d/h/2.8):0)-lift)*(1-Math.exp(-h*18))
   if(!moving&&lift<.006)lift=0
  }
@@ -3257,7 +3350,7 @@ function tick(t){
  last=t
  advance(elapsed)
  paint()
- if(!turnLag&&!turning()&&!keys.size&&!padTouches.size&&!lift&&!air&&!squash&&smoothY===eyeFloor()){speed=0;looping=false;return}
+ if(demoTime===null&&!turnLag&&!turning()&&!keys.size&&!padTouches.size&&!lift&&!air&&!squash&&smoothY===eyeFloor()){speed=0;looping=false;return}
  requestAnimationFrame(tick)
 }
 
@@ -3270,6 +3363,7 @@ let fittingAngle=Math.PI-.12,portrait=false
 function fitting(){
  const canvas=$('#mirror'),g=canvas.getContext('2d'),W=canvas.width,H=canvas.height
  if(!g?.putImageData)return
+ if(Track36.active(student)&&Track36.fit(canvas,fittingAngle,portrait))return
  const mesh=buildStudent({...student,full:true,base:0,x:0,z:0,yaw:fittingAngle,walk:0,phase:0,run:0,side:0,forward:1,jumping:0,seat:0})
  const pic=g.createImageData(W,H),px=new Uint32Array(pic.data.buffer),depth=new Float32Array(W*H).fill(-10)
  const scale=portrait?.756:.226
@@ -3293,8 +3387,25 @@ function fitting(){
  }
  g.putImageData(pic,0,0)
 }
+let loadingTrack=false
+function ensureTrack(){
+ const status=$('#trackStatus')
+ status.hidden=!Track36.active(student)||Track36.ready||Track36.failed||!gpu||!trackDraw
+ if(status.hidden||loadingTrack||Track36.failed||typeof Image==='undefined')return
+ loadingTrack=true
+ Track36.load(()=>{
+  loadingTrack=false
+  if(Track36.failed){
+   status.textContent='运动服资源加载失败，已使用兼容模型'
+   setTimeout(()=>{status.hidden=true},4000)
+  }else {status.hidden=true;startDemo?.()}
+  refreshStudent();schedule()
+ })
+}
 function refreshStudent(){
  $('#front').hidden=!student.third
+ $('#feetView').hidden=!Track36.active(student)
+ $('#feetView').textContent=!student.third&&pitch>1.25?'抬头':'低头看校服'
  $('#front').textContent=frontView?'回到背后':'看正面'
  $('#switchView').textContent=student.third?'切回第一人称':'切到第三人称'
  for(const [id,on] of [['boy',!student.girl],['girl',student.girl],...swatches.map(k=>[k,k===student.kit])]){
@@ -3304,6 +3415,7 @@ function refreshStudent(){
 }
 function changeStudent(p){
  Object.assign(student,p)
+ ensureTrack()
  try{localStorage.setItem(characterKey,JSON.stringify(student))}catch{}
  refreshStudent();schedule()
 }
@@ -3312,7 +3424,7 @@ function faceView(){stopLook();boom=0;pitch=0;frontView=!frontView;refreshStuden
 $('#front').onclick=faceView
 $('#detail').onclick=()=>{portrait=!portrait;$('#detail').textContent=portrait?'全身':'近看';fitting()}
 function showOutfit(){
- stopLook();pts.clear();clearInput();held=false;speed=0;lift=0
+ stopLook();pts.clear();clearInput();held=false;speed=runMix=0;lift=0
  fittingAngle=Math.PI-.12;outfitDialog.showModal();refreshStudent()
 }
 $('#switchView').onclick=switchView
@@ -3337,7 +3449,7 @@ window.onkeydown=e=>{
  if(walking&&student.third&&!e.repeat&&e.code==='KeyR'){faceView();return}
  if(walking&&!e.repeat&&e.code==='KeyC'){switchView();return}
  if(walking&&!e.repeat&&e.code==='KeyU'){showOutfit();return}
- if(walking&&e.code==='KeyV'&&!e.repeat){stopLook();pitch=pitch>1.1?0:1.475;schedule();return}
+ if(walking&&e.code==='KeyV'&&!e.repeat){stopLook();pitch=pitch>1.1?0:Math.PI/2;schedule();return}
  if(e.code==='KeyE'&&!e.repeat)sit()
  if(walking&&e.code==='Space'){
   e.preventDefault()
@@ -3350,7 +3462,7 @@ window.onkeydown=e=>{
  if(e.target===paceBar&&/^(Arrow|Home|End|Page)/.test(e.code))return
  if(walking&&picture.snap&&/^Arrow/.test(e.code)){
   e.preventDefault();stopLook()
-  if(!e.repeat){angle+=Math.PI/12*((e.code==='ArrowLeft')-(e.code==='ArrowRight'));pitch=clamp(pitch+Math.PI/24*((e.code==='ArrowDown')-(e.code==='ArrowUp')),-1.42,1.51);schedule()}
+  if(!e.repeat){angle+=Math.PI/12*((e.code==='ArrowLeft')-(e.code==='ArrowRight'));pitch=clamp(pitch+Math.PI/24*((e.code==='ArrowDown')-(e.code==='ArrowUp')),-1.42,Math.PI/2);schedule()}
   return
  }
  if(e.code==='KeyB'&&!e.repeat){picture.bob=!bob;applyPicture()}
@@ -3470,9 +3582,39 @@ $('#export8').onclick=()=>{
  finally{picture.quality=old;paint()}
 }
 
+const trackLook=new URLSearchParams(window.location?.search||'').get('view')
+const previewTrack=['motion','bench','stairs','run','down','back','front','closet'].includes(trackLook)
+if(previewTrack)
+Object.assign(student,{girl:false,kit:'tracksuit',third:trackLook!=='down'})
+frontView=previewTrack&&trackLook!=='back'
 walk(9)
+if(previewTrack)pitch=trackLook==='down'?Math.PI/2:0
+if(trackLook==='bench'){
+ const p=interactSeats.find(p=>p.kind==='lane'&&p.z===1092&&p.x>473)
+ if(p){walk(7);cx=p.x-sin(p.face)*1.55;cz=p.z;level=smoothY=p.base;angle=p.face+Math.PI;pitch=0;sit()}
+}
+if(trackLook==='run'){walk(11);setPace(4)}
+if(trackLook==='stairs'){walk(5);frontView=false;setPace(1)}
+refreshStudent()
+// Optional one-shot side view. Manual controls always take over immediately.
+if(trackLook==='motion'){
+ walk(11);setPace(1);frontView=false
+ let cancelled=false
+ const stopDemo=()=>{cancelled=true;demoTime=null}
+ for(const event of ['keydown','pointerdown','wheel','blur'])window.addEventListener?.(event,stopDemo,{capture:true,once:true})
+ startDemo=()=>{if(!cancelled){demoTime=0;kick()}}
+}
 
-
+if(typeof Image!=='undefined'){
+ ensureTrack()
+ if(trackLook==='closet')showOutfit()
+}
+$('#feetView').onclick=()=>{
+ $('#feetView').blur()
+ stopLook();boom=0;frontView=false
+ pitch=!student.third&&pitch>1.25?0:Math.PI/2
+ changeStudent({third:false})
+}
 const views11=[["科技馆广场", 9, "./media4.jpg"+(window.yc9VersionQuery||'')], ["林荫大道", 7, "./media5.jpg"+(window.yc9VersionQuery||'')], ["食堂", 19, "./media6.jpg"+(window.yc9VersionQuery||'')], ["修德楼三楼钢琴", 18, "./media7.jpg"+(window.yc9VersionQuery||'')], ["全校鸟瞰", -1, "./media8.jpg"+(window.yc9VersionQuery||'')]];
 const gallery11=$('#studio');let current11=0;
 function browse11(j){
@@ -3499,7 +3641,7 @@ $('#go11').onclick=()=>{gallery11.close();let i=views11[current11][1];if(i<0)cho
  try {
    const p=JSON.parse(sessionStorage.getItem(key))
    sessionStorage.removeItem(key)
-   if(!p||Date.now()-p.time>180000)return
+   if(previewTrack||!p||Date.now()-p.time>180000)return
    if(!p.walking){if(presets[p.active])choose(p.active);return}
    if(!places[p.spot]||![p.cx,p.cz,p.level,p.angle,p.pitch].every(Number.isFinite))return
    walk(p.spot)
