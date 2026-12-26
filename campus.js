@@ -2022,7 +2022,7 @@ function packLighting(){
 function loadLighting(){
  if(lightingPromise)return lightingPromise;
  lightingPromise=(async()=>{
-  const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),12000);
+  const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),90000);
   try{
    const response=await fetch('./lighting.bin.gz'+(window.yc9VersionQuery||''),{signal:abort.signal,priority:'low'});
    if(!response.ok)throw Error('Lighting data '+response.status);
@@ -2860,7 +2860,10 @@ function drawScene(save=false){
   stamp38('首帧')
   if(details.length){
    const loadDetails=()=>{for(const load of details.splice(0))load()}
-   if(awaitingTrack())setTimeout(loadDetails,2500)
+   if(awaitingTrack()&&gpu&&trackDraw){
+    const afterModel=()=>loadingTrack?setTimeout(afterModel,350):loadDetails()
+    setTimeout(afterModel,350)
+   }
    else requestAnimationFrame(loadDetails)
   }
   if(typeof window.yc9FirstFrame==='function')setTimeout(()=>schedule(),800)
@@ -3417,7 +3420,7 @@ function stamp38(key){
  times38[key]=(performance.now()/1000).toFixed(2)+'s'
  const el=$('#timing38')
  el.hidden=false
- el.textContent='v38 · '+Object.entries(times38).map(([k,v])=>k+' '+v).join(' · ')
+ el.textContent='v39 · '+Object.entries(times38).map(([k,v])=>k+' '+v).join(' · ')
 }
 function ensureTrack(retry=false){
  const status=$('#trackStatus')
