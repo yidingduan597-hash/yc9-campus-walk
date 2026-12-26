@@ -76,7 +76,7 @@ nav.tucked{opacity:0;pointer-events:none}nav.tucked:focus-within{opacity:1;point
 <input id="pace" type="range" min="0.5" max="6" step="0.25" value="2" aria-label="移动速度倍数">
 <div class="gear"><button data-speed="1">散步</button><button data-speed="2">快走</button><button data-speed="4">跑步</button><button data-speed="6">极速</button></div>
 <div class="playerActions"><button id="switchView" title="C">切到第三人称</button><button id="dress" title="U" aria-haspopup="dialog">换装</button></div>
-<button id="front" hidden title="R">看正面</button><button id="leap"  type="button"><span>↑　跳跃</span><kbd>空格</kbd></button><button id="sit" hidden>坐下　E</button></section><div id="pad"><button>▲</button><button>◀</button><button>▼</button><button>▶</button></div>
+<button id="feetView" type="button">低头看校服</button><button id="front" hidden title="R">看正面</button><button id="leap"  type="button"><span>↑　跳跃</span><kbd>空格</kbd></button><button id="sit" hidden>坐下　E</button></section><div id="pad"><button>▲</button><button>◀</button><button>▼</button><button>▶</button></div>
 
 <div id="busy" role="status">正在打开校园…</div>
 <div class="hint">左键旋转　 ·　 右键平移　 ·　 滚轮缩放　 ·　 双击聚焦</div><nav class="panel"></nav>
@@ -113,6 +113,12 @@ nav.tucked{opacity:0;pointer-events:none}nav.tucked:focus-within{opacity:1;point
 </style><dialog id="studio" aria-labelledby="name11"><div><strong id="name11"></strong><button id="close11">关闭</button></div>
 <img id="shot11"><div><button id="prev11">上一张</button><button id="go11">进入漫游</button><button id="next11">下一张</button></div></dialog>
 <!-- Pages embeds our static collision cache and both game sources. Local copies load them from disk. -->
+<style>
+#feetView{margin-top:6px;padding:7px 10px;color:#165f50;background:#eff7f3;border-radius:9px;font-size:13px;width:100%}
+#trackStatus{position:fixed;z-index:20;top:5%;left:50%;transform:translateX(-50%);font-size:14px;border-radius:12px;padding:10px 16px;color:#134c41;background:#fffff8}
+@media(min-width:760px) and (min-height:600px){#closet{width:min(750px,89vw);grid-template-columns:52% 48%}#closet #mirror{height:min(680px,78dvh)}.chooseOutfit{align-self:center}}
+</style>
+<div id="trackStatus" role="status" hidden>正在加载男生运动服…</div>
 <script type="text/plain" id="campus-source">
 "use strict";
 {% include_relative scene-cache.js %}
