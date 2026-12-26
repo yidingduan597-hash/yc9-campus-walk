@@ -868,7 +868,7 @@ const Track36=(()=>{
   }
  }
  // Lossless transport. Same GPU buffers and same original JPEG after unpacking.
- const transport={"nv":246680,"ni":1331874,"parts":[["m36-f727b8a615fa.bin",786432],["m36-d81a63c069f9.bin",786432],["m36-512b5fd64448.bin",786432],["m36-8228dc8211d0.bin",786432],["m36-9de2c5b9599b.bin",786432],["m36-af4b5182a68e.bin",786432],["m36-3057e6264024.bin",786432],["m36-5c0cb5ffae23.bin",786432],["m36-b6fb93443ab3.bin",786432],["m36-bcdaf504d62a.bin",318573]],"mesh":"043d90a37a9a80529fcea376242702284c5cda575b179e071d306d2a8c97fe2b","jpg":"4dbaaa8a43631628484a667d7e7214c8dff3545f6b6f44b8ae7dd9d1c5839d29","jpgBytes":2241707}
+ const transport={"nv":246680,"ni":1331874,"parts":[["m36-f727b8a615fa.bin",786432,"f727b8a615fa5e31ec6cdac79b50579e94f0736e4fc3fddfc5615402a3174d41"],["m36-d81a63c069f9.bin",786432,"d81a63c069f9c371e6dbe424490df5e3b159f9022399874d683154ed9b5ff5b0"],["m36-512b5fd64448.bin",786432,"512b5fd6444814eb842fe514b3ec094c9bdc1186bd614783302dc540b050e618"],["m36-8228dc8211d0.bin",786432,"8228dc8211d066fc4493abad7dec7a8e89bdc14a70cbebb3775785d17186d1e1"],["m36-9de2c5b9599b.bin",786432,"9de2c5b9599b24843f81f76b3e7472d8bc14185fd45034c41d279296a3da70be"],["m36-af4b5182a68e.bin",786432,"af4b5182a68e8ec9918018b1cf55a377f873065a7524df4af7dfc497c3144767"],["m36-3057e6264024.bin",786432,"3057e62640244a57b5685618122d3015990edbb42546b13c57914776543fa2c2"],["m36-5c0cb5ffae23.bin",786432,"5c0cb5ffae2349c84b06355744488196d7e90fb2f6f4804cfa53500d996f75c5"],["m36-b6fb93443ab3.bin",786432,"b6fb93443ab3bba45d3336ba297efedfda708c8f953fe285a67088a9f7963adb"],["m36-bcdaf504d62a.bin",318573,"bcdaf504d62a2728a123f4c862170ef2e079eefcf617d4b260ee6fa639d1e9b9"]],"mesh":"043d90a37a9a80529fcea376242702284c5cda575b179e071d306d2a8c97fe2b","jpg":"4dbaaa8a43631628484a667d7e7214c8dff3545f6b6f44b8ae7dd9d1c5839d29","jpgBytes":2241707}
  async function verified(bytes,hash){
   if(globalThis.crypto?.subtle){
    const sum=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))
@@ -910,14 +910,31 @@ const Track36=(()=>{
    })])}finally{clearTimeout(timer)}
   }
   
+  // Public immutable copies only. Never send cookies or accept unverified bytes.
+  const ref='yidingduan597-hash/yc9-campus-walk',rev='4b70a6c506687dd0bb1a46fc28781043789dab9e'
+  const routes=globalThis.crypto?.subtle&&globalThis.location?.protocol==='https:'&&!globalThis.navigator?.connection?.saveData?
+   ['', 'https://cdn.jsdelivr.net/gh/'+ref+'@'+rev+'/', 'https://raw.githubusercontent.com/'+ref+'/'+rev+'/', 'https://fastly.jsdelivr.net/gh/'+ref+'@'+rev+'/']:['']
+  const unavailable=new Set()
   const network=async(url,opts,check,size)=>{
-   const controller=typeof AbortController==='function'?new AbortController():null
-   return bounded(fetch(url,{...opts,signal:controller?.signal}).then(check),
-    opts.cache==='only-if-cached'?800:size>3000000?150000:size>1000000?55000:24000,()=>controller?.abort())
+   const ctl=typeof AbortController==='function'?new AbortController():null
+   const stop=()=>ctl?.abort(),local=opts.cache==='only-if-cached'
+   const r=await bounded(fetch(url,{...opts,signal:ctl?.signal,credentials:'omit',referrerPolicy:'no-referrer'}),local?800:14000,stop)
+   if(local||!r.ok||!r.body?.getReader)return bounded(check(r),local?900:120000,stop)
+   const reader=r.body.getReader(),buf=new Uint8Array(size)
+   let pos=0
+   try{
+    while(true){
+     const {value,done}=await bounded(reader.read(),15000,stop)
+     if(done)break
+     buf.set(value,pos);pos+=value.length
+    }
+    if(pos!==size)throw Error('分片不完整')
+    return check(new Response(buf))
+   }finally{reader.releaseLock()}
   }
   try{cache=await bounded(caches.open('yc9-tracksuit-'+mesh.slice(0,12)),900)}catch{}
   const advance=n=>{loaded+=n;progress(Math.min(99,Math.floor(loaded*100/total)))}
-  async function asset(url,size,hash,cacheOnly=false){
+  async function asset(url,size,hash,cacheOnly=false,lane=0){
    const check=async r=>{
     if(!r?.ok)throw Error('资源不可用')
     const b=await r.arrayBuffer()
@@ -929,12 +946,20 @@ const Track36=(()=>{
     if(cold)return null
     try{return await network(url,{mode:'same-origin',cache:'only-if-cached'},check,size)}catch{return null}
    }
-   for(let i=0;i<2;i++){
+   const sources=routes.slice(lane).concat(routes.slice(0,lane))
+   if(sources.length===1||sources[sources.length-1]!=='')sources.push('')
+   for(let i=0;i<sources.length;i++){
+    const mirror=sources[i]
+    if(mirror&&unavailable.has(mirror))continue
     try{
-     const b=await network(url,{cache:i||cold?'reload':'force-cache',priority:'high'},check,size)
+     const target=mirror?mirror+url.slice(2).split('?')[0]:url
+     const b=await network(target,{cache:i||cold?'reload':'force-cache',priority:'high'},check,size)
      if(cache)try{cache.put(url,new Response(b)).catch(()=>{})}catch{}
      return b
-    }catch(e){if(i)throw e}
+    }catch(e){
+     if(mirror)unavailable.add(mirror)
+     if(i===sources.length-1)throw e
+    }
    }
   }
   async function geometry(){
@@ -944,18 +969,19 @@ const Track36=(()=>{
    if(typeof DecompressionStream==='function'){
     const buffers=[]
     let cursor=0
-    async function next(){
+    async function next(_,lane){
      while(cursor<parts.length){
-      const i=cursor++,[name,size]=parts[i]
-      buffers[i]=await asset('./'+name,size,name.slice(4,16))
+      const i=cursor++,[name,size,hash]=parts[i]
+      buffers[i]=await asset('./'+name,size,hash,false,lane%routes.length)
       advance(size)
      }
     }
     try{
-     const lanes=globalThis.navigator?.connection?.saveData?2:6
+     const lanes=globalThis.navigator?.connection?.saveData?2:4
      await Promise.all(Array.from({length:lanes},next))
-     return await unpack(buffers)
-    }catch(e){cursor=parts.length;console.warn('改用原版模型',e)}
+    }catch(e){cursor=parts.length;throw e}
+    try{return await unpack(buffers)}
+    catch(e){console.warn('解压失败，改用原版高清模型',e)}
    }
    return asset(raw,bytes,mesh)
   }
