@@ -671,7 +671,16 @@ function makeUniformDetails(rows,point,kit,girl,width,colors){
 // The 3.6 tracksuit uses a separate indexed stream and shares campus depth.
 const Track36=(()=>{
  let data,studio,mirror,failed=false
- const active=s=>!s.girl&&s.kit==='tracksuit'
+ const kits={"bh":{"nv":53920,"ni":297273,"parts":[["bh-ab0f2b2dbae4.bin",1572864,"ab0f2b2dbae473098eadfe62f701023af35c0f96fd22892a7ed29adf9de111ee"],["bh-85ffe642c615.bin",86291,"85ffe642c61528b72cc7d8975f9d18776ccf858cfde5b15428431b93847ca883"]],"mesh":"bade0256c99a12a836ea49c8ddb69dc5eef4623397595f685fe80b0462a8b350","jpg":"4dbaaa8a43631628484a667d7e7214c8dff3545f6b6f44b8ae7dd9d1c5839d29","jpgBytes":2241707,"file":"bh","image":"track36.jpg?v=36"},"gh":{"nv":126362,"ni":646656,"parts":[["gh-33f2a87345b2.bin",1572864,"33f2a87345b2cedddfc750801b6d9eb4858cd6c845a84d261f7762d9a33d2457"],["gh-7cd92866566e.bin",1572864,"7cd92866566eef43a571428577c54dfb91bc9fb416924ada5ad05ddd407f9f4d"],["gh-4225d242ae4f.bin",1157466,"4225d242ae4f32b1a5100ab629b6965eead4b4bbbbe4684992eea29263bc3d89"]],"mesh":"add60ac68cbd01cb564a940fc9d9378c41c423f9390efd35732aa452bb22608a","jpg":"a49c586aee4e89fbdb2a352115c181d148e1a9a41e5c01340f37e2a15f5e16ec","jpgBytes":3784990,"file":"gh","image":"gh-a49c586aee4e.jpg"},"bp":{"nv":187133,"ni":1001154,"parts":[["bp-f788b4fa6781.bin",1572864,"f788b4fa67810fa406657c60440c13ee5074ea29802401b3a75bd4544ff36c4b"],["bp-de25e3bffe35.bin",1572864,"de25e3bffe35854a6194af1e79e3f0426d56588cb995dd3d8dc405f852ef2dfb"],["bp-694c2aca97c0.bin",1572864,"694c2aca97c067bd87012fc0e0299994378741be72e54e7ea1c934ca8f442a5f"],["bp-1d67eada3900.bin",814439,"1d67eada3900eaed8f58dd01149805af3d0faa93be9eae853bbf6ef2f1fd3d5d"]],"mesh":"353558d763837e463d345dd2dd79c2f00d7b76dc47a006e6424911ad994de588","jpg":"dd11603077200be37aaa5fe8b561ed493ce79c4396c07507313b96533b5e3b89","jpgBytes":2354973,"file":"bp","image":"bp-dd1160307720.jpg"},"bf":{"nv":246114,"ni":1257414,"parts":[["bf-48b80300108f.bin",1572864,"48b80300108f215aa56f77172f6e24ba890d304c6e180f3f5902db332fe9f40c"],["bf-65aad56f1e02.bin",1572864,"65aad56f1e02c4f1e8c9a6b6bd280a22a1e32dff74ae03a1b5493d17cea45800"],["bf-2b84b397c59a.bin",1572864,"2b84b397c59a0007bb803f0518c309f795d008723c6474da93418ce774791589"],["bf-4908b6e4f954.bin",1572864,"4908b6e4f9543b8fb34c85ffba6a8a88179c3ab79036644539d94612eebe69ca"],["bf-888de6002a8b.bin",807520,"888de6002a8bed4ba6f1284b42e10586dde500539bff03c891d8ddb3011f29f7"]],"mesh":"f8f11c993feed724cbfdacf972c1446aeca160061211fcb981bbdaad770fc765","jpg":"2378b69f75fe77ce9776cb43b31318de7da1fe03a9685fbb45fb64d0cac1b69f","jpgBytes":2129534,"file":"bf","image":"bf-2378b69f75fe.jpg"},"gt":{"nv":188898,"ni":1008066,"parts":[["gt-8086103c9e86.bin",1572864,"8086103c9e867f36d7c3e27c78d9fee7211b542cc267979c2d9b0fa634fede93"],["gt-6b275d8e05c8.bin",1572864,"6b275d8e05c8451de03514cec15cc549fed0b67fa4d79c9a3b0e20db4f502b88"],["gt-59ba456ccb56.bin",1572864,"59ba456ccb56d8c12378a43a80eab76b10e5c3e5542afbe552cb134d464d1fc5"],["gt-5f808b4f7386.bin",899846,"5f808b4f73867b42d6a0f37371f50032531bec24c62349199873332887c61cba"]],"mesh":"06df34bb0a768286d9cf8d55ea7d959bdaa1c8f95ac121ffe0a5c2898cd9b97d","jpg":"8a4b6db74d431c67cd8cebf9f1bac2a4a1694dd27fa59f1a143c4041b1d68a00","jpgBytes":2441638,"file":"gt","image":"gt-8a4b6db74d43.jpg"},"gp":{"nv":179118,"ni":956811,"parts":[["gp-3be09b125edf.bin",1572864,"3be09b125edf1b5c6d922b97ef9b6e3c8d1e8e8db8de5ae8f1507df841cbafbf"],["gp-be3ef4072978.bin",1572864,"be3ef4072978a745c3f9187610bac63de9a3c6b1d02f43d58bfeb2cf821a2736"],["gp-335429b99cd8.bin",1572864,"335429b99cd87bd3f67f895362b7ba8d4e7422d3274d5915a535b2d30f7036da"],["gp-8508f87d41a2.bin",587131,"8508f87d41a2f73fee043df1d0e86a3e781717b8082e3699029e1196be28bd58"]],"mesh":"e979d7d0fd9f54ab575c307934818fe0e8ac24f57fae189d6b2e574549aa6680","jpg":"1ca5e9e94355351d23e8faf79e86eadc8fe03ad4e3662984b4f309ccfaee1edf","jpgBytes":2387887,"file":"gp","image":"gp-1ca5e9e94355.jpg"},"gf":{"nv":231071,"ni":1238859,"parts":[["gf-edf5ea891419.bin",1572864,"edf5ea891419ac6472117b0b628162f9f9f6042133af99c3cafd80c540988ede"],["gf-dc6b7f4e7b2c.bin",1572864,"dc6b7f4e7b2cdab8eff04e2eb8f232b04be5144d901f9498ba2a372542b19432"],["gf-1af32b26b10e.bin",1572864,"1af32b26b10edab21f233467239955f8779799e30c6fe8492a5acdc63bec9278"],["gf-9f8606107a8c.bin",1572864,"9f8606107a8c0cf293d268125127a9f770a6afebad82bac8507fcb9779a8f4e2"],["gf-e8c5136e1348.bin",489822,"e8c5136e13487389d2eb203d80517b40d6757fbbc154fb7d04c311afb13dec61"]],"mesh":"385587b16cc9190fb5e53de3dea9487b7f6a628604dcb0836d0feff11894d32a","jpg":"5f33e25e52d374fad42071a4caf08812a87588da6d257409c4f0a739ce1a60f3","jpgBytes":2257143,"file":"gf","image":"gf-5f33e25e52d3.jpg"}}
+ const key=s=>(s.girl?'g':'b')+s.kit[0]
+ const active=s=>key(s)==='bt'||!!kits[key(s)]
+ let selected='bt',generation=0
+ const pending=new Map();let lastHead
+ function select(s){
+  const next=key(s)
+  if(selected===next)return
+  selected=next;generation++;failed=false;data=null
+ }
  // Model axes: +Z forward, +X character left, Y measured from soles.
  // The shared rig runs once per pose. Both cameras, shadows and terrain use its footprints.
  const sat=t=>Math.max(0,Math.min(1,t))
@@ -714,7 +723,7 @@ const Track36=(()=>{
       if(Number.isFinite(y))support=Math.max(support,y-offset)
      }
     }
-    if(Number.isFinite(support))ground=support-s.base
+    if(Number.isFinite(support))ground=support-s.base+(s.girl&&s.kit!=='polo'&&s.stairs?.006:0)
    }
    const y=.22+.010+lift+(jump?Math.max(0,ground):ground)
    const shoulder=Math.cos(2*Math.PI*(t+.065))*s.forward
@@ -732,7 +741,7 @@ const Track36=(()=>{
  uniform vec4 camera,dir,proj,model,gait,action,stepH,leftFoot,rightFoot,anglePair;
  varying vec3 normal;
  varying vec2 st;
- varying float distanceZ,hideHead;
+ varying float distanceZ,hideHead,neckBlend; varying vec2 stitch;
  mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,s,-s,c);}
  void main(){
   vec3 v=pos,n=nor;hideHead=0.;
@@ -741,12 +750,38 @@ const Track36=(()=>{
   float phase=action.x;
   float shift=action.w;
   vec4 foot=side<0.?rightFoot:leftFoot;
+  if(stepH.y==5.&&h>1.68){
+   float w=smoothstep(-.18,.18,v.x);
+   foot.yz=mix(rightFoot.yz,leftFoot.yz,w);
+  }
   vec2 flex=side<0.?anglePair.zw:anglePair.xy;
   float wrist=1.-smoothstep(2.056,2.30,h);
   float arm=mix(smoothstep(.346,.413,ax),smoothstep(.378,.398,ax),wrist)
       *(1.-smoothstep(3.04,3.31,h))*smoothstep(1.66,1.693,h);
+  if(stepH.y>.5){
+   float boundary=mix(.438,.35,smoothstep(2.06,2.62,h));
+   float feather=mix(.004,.086,smoothstep(2.46,2.86,h));
+   if(stepH.y>1.5&&stepH.y<2.5)boundary=mix(.456,.351,clamp((h-1.94)*1.65,0.,1.));
+   if(stepH.y==3.){
+    boundary=mix(.444,.331,smoothstep(2.035,2.68,h));
+    feather=mix(.009,.071,smoothstep(2.17,2.47,h));
+   }
+   if(stepH.y==4.){
+    boundary=mix(.456,.293,smoothstep(2.16,2.68,h));
+    feather=mix(.006,.067,smoothstep(2.63,2.90,h));
+   }
+   if(stepH.y==5.){
+    boundary=clamp(.442-(h-2.15)*.302,.30,.514);
+    feather=mix(.003,.082,smoothstep(2.39,2.82,h));
+   }
+   arm=smoothstep(boundary-feather,boundary+feather,ax)*smoothstep(1.45,1.53,h)*(1.-smoothstep(2.96,3.26,h));
+  }
   float leg=(1.-smoothstep(1.67,2.00,h))*(1.-arm);
   if(camera.w<.5){
+   if(stepH.y==5.&&h>1.64&&ax<.512){
+    float skirt=smoothstep(1.64,1.74,h);
+    leg*=1.-skirt*(sit>0.?0.:.75);
+   }
    if(leg>0.){
     // Rotate each shoe in its own ankle space, keeping the original trouser seam.
     float cuff=1.-smoothstep(.235,.57,h);
@@ -766,6 +801,13 @@ const Track36=(()=>{
     vec2 axis=center+rot(a)*vec2(0.,v.z+.051*(1.-smoothstep(.4,1.3,h)));
     axis=mix(axis,ankle+rot(foot.w)*vec2(h-.22,v.z+.051),shoe);
     v.yz=mix(v.yz+vec2(shift,0.),axis,leg);
+    if(stepH.y==5.&&sit>0.&&h>1.61&&ax<.515){
+     float top=1.-smoothstep(1.725,2.23,h);
+     float drape=smoothstep(1.61,1.715,h);
+     vec2 cloth=vec2(1.98+shift+pos.z*.62+.016, .54*top+.26*pos.z);
+     v.yz=mix(v.yz,cloth,top*drape);
+    }
+    if(stepH.y==5.&&sit==0.&&ax<.50)v.z+=smoothstep(1.64,1.74,h)*(1.-smoothstep(1.74,2.,h))*(.14*jump+.05*run+stepH.x*.09);
     n.yz=rot(leg*mix(a,foot.w,shoe))*n.yz;
     v.x+=leg*(foot.x-pivot.x)*(1.-smoothstep(.32,1.86,h));
    }else v.y+=shift;
@@ -776,7 +818,7 @@ const Track36=(()=>{
     v.yz=elbow+rot(-f)*(v.yz-elbow);
     v.yz=shoulder+rot(-flex.x*arm)*(v.yz-shoulder);
     n.yz=rot(-flex.x*arm-f)*n.yz;
-    v.x+=arm*side*(.017*wrist-.155*float(sit>0.)*wrist+.019*walk+.048*jump+.025*run-.047*run*wrist);
+    v.x+=arm*side*(.017*wrist-float(sit>0.)*(stepH.y>.5?.142*(1.-smoothstep(1.96,2.64,h)):.155*wrist)+.019*walk+.048*jump+.025*run-.047*run*wrist);
    }
    float above=smoothstep(1.83,3.04,h);
    float twist=.071*walk*cos(phase+.28)*action.y*(1.-smoothstep(3.06,3.48,h));
@@ -793,6 +835,8 @@ const Track36=(()=>{
   }
   v.xz=rot(-model.w)*(-v.xz);
   n.xz=rot(-model.w)*(-n.xz);
+  stitch=(stepH.y==3.&&pos.z>.12)?vec2((pos.x+.317)/.279,(3.039-pos.y+.052*(-.18-pos.x))/.069):vec2(-1.);
+  neckBlend=step(.5,stepH.y)*(1.-smoothstep(.11,.15,abs(pos.x)))*(1.-smoothstep(.10,.139,abs(pos.z)))*smoothstep(3.307,3.388,h)*(1.-smoothstep(3.408,3.457,h));
   st=uv;
   if(camera.w>.5){
    normal=n;
@@ -807,18 +851,35 @@ const Track36=(()=>{
   }
  }`
  function renderer(gl,log){
+  const body=partRenderer(gl,log)
+  let head
+  return (s,cam,angles,projection,restore)=>{
+   body(data,s,cam,angles,projection,restore)
+   if(data.head&&projection[3]===0){
+    if(!head)head=partRenderer(gl,log)
+    head(data.head,s,cam,angles,projection,restore)
+   }
+  }
+ }
+ function partRenderer(gl,log){
   if(!gl||!gl.getExtension('OES_element_index_uint'))throw Error('设备不支持模型索引')
   const fs=(log?'#extension GL_EXT_frag_depth : enable\n':'')+`
   precision highp float;
-  varying vec3 normal; varying vec2 st; varying float distanceZ,hideHead;
-  uniform sampler2D cloth;
+  varying vec3 normal; varying vec2 st; varying float distanceZ,hideHead,neckBlend; varying vec2 stitch;
+  uniform sampler2D cloth,letters;
   void main(){
    if(hideHead>3.20)discard;vec3 N=normalize(normal);
    vec3 albedo=texture2D(cloth,st).rgb;
+   if(stitch.x>=0.&&stitch.y>=0.&&stitch.x<=1.&&stitch.y<=1.){
+    float ink=texture2D(letters,stitch).a;
+    albedo=mix(mix(vec3(.957,.951,.967),albedo,smoothstep(.72,.88,albedo.r)),vec3(.06,.342,.26),ink);
+   }
    float key=max(dot(N,normalize(vec3(.55,.69,.63))),0.);
    float fill=max(dot(N,normalize(vec3(-.76,.16,.5))),0.);
    float rim=pow(1.-abs(clamp(N.z,-1.,1.)),3.)*max(N.y+.35,0.);
    vec3 rgb=albedo*(vec3(.749,.762,.79)+vec3(.318,.291,.273)*key+.151*fill+.044*N.y)+.062*rim;
+   float skin=smoothstep(.02,.095,albedo.r-albedo.b)*smoothstep(.3,.58,albedo.r);
+   rgb=mix(rgb,vec3(.875,.69,.634)*(.93+.08*key),.79*neckBlend*skin);
    gl_FragColor=vec4(rgb,1.);
   `+(log?'gl_FragDepthEXT=min(.999998,log2(1.+max(distanceZ,.00001))/log2(8193.));':'')+'}'
   const pg=gl.createProgram()
@@ -832,25 +893,43 @@ const Track36=(()=>{
   if(!gl.getProgramParameter(pg,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(pg))
   const loc=Object.fromEntries(['camera','dir','proj','model','gait','action','stepH','leftFoot','rightFoot','anglePair','cloth'].map(k=>[k,gl.getUniformLocation(pg,k)]))
   const vertex=gl.createBuffer(),indices=gl.createBuffer(),texture=gl.createTexture()
-  let count=0
-  return function draw(s,cam,angles,projection,restore){
+  const letters=gl.createTexture(),print=gl.getUniformLocation(pg,'letters')
+  let stitched=false
+  let count=0,resident
+  function drawPart(data,s,cam,angles,projection,restore){
    gl.activeTexture(gl.TEXTURE0)
    const old=restore?gl.getParameter(gl.TEXTURE_BINDING_2D):null
    gl.bindTexture(gl.TEXTURE_2D,texture)
    gl.bindBuffer(gl.ARRAY_BUFFER,vertex);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,indices)
-   if(!count){
+   if(resident!==data){
     const [nv,ni]=new Uint32Array(data.bin,0,2)
     gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data.bin,8,nv*8),gl.STATIC_DRAW)
     gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(data.bin,8+nv*32,ni),gl.STATIC_DRAW)
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false)
     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,data.img)
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)
-    gl.generateMipmap(gl.TEXTURE_2D);count=ni
+    gl.generateMipmap(gl.TEXTURE_2D);count=ni;resident=data
    }
    gl.useProgram(pg);gl.enable(gl.DEPTH_TEST)
    for(let i=0;i<3;i++){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,i===2?2:3,gl.FLOAT,false,32,12*i)}
    const U=(k,...v)=>gl.uniform4f(loc[k],...v)
    gl.uniform1i(loc.cloth,0)
+   let foliage
+   if(selected==='gt'){
+    gl.activeTexture(gl.TEXTURE1)
+    foliage=gl.getParameter(gl.TEXTURE_BINDING_2D)
+    gl.bindTexture(gl.TEXTURE_2D,letters)
+    if(!stitched){
+     const patch=document.createElement('canvas')
+     patch.width=512;patch.height=128
+     const pen=patch.getContext('2d')
+     pen.fillStyle='white';pen.font='italic bold 80px Georgia,serif';pen.textAlign='center'
+     pen.fillText('Achieve excellence',256,90,477)
+     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,patch)
+     gl.generateMipmap(gl.TEXTURE_2D);stitched=true
+    }
+    gl.uniform1i(print,1);gl.activeTexture(gl.TEXTURE0)
+   }else gl.uniform1i(print,0)
    U('camera',...cam);U('proj',...projection);U('dir',...angles)
    U('model',s.x,s.base,s.z,s.yaw)
    U('gait',s.walk,s.run,s.jumping,s.seat)
@@ -859,16 +938,20 @@ const Track36=(()=>{
    U('leftFoot',L.x,L.y,L.z,L.toe)
    U('rightFoot',R.x,R.y,R.z,R.toe)
    U('anglePair',L.arm,L.elbow,R.arm,R.elbow)
-   U('stepH',s.crouch||0,0,s.breath||0,s.compensate||0)
+   U('stepH',s.crouch||0,({bp:1,bf:2,gt:3,gp:4,gf:5}[selected]||0),s.breath||0,s.compensate||0)
    gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_INT,0)
+   if(selected==='gt'){
+    gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,foliage);gl.activeTexture(gl.TEXTURE0)
+   }
    if(restore){
     gl.disableVertexAttribArray(1);gl.disableVertexAttribArray(2)
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,null);gl.bindTexture(gl.TEXTURE_2D,old);gl.useProgram(restore)
    }
   }
+  return drawPart
  }
  // Lossless transport. Same GPU buffers and same original JPEG after unpacking.
- const transport={"nv":246680,"ni":1331874,"parts":[["m36-f727b8a615fa.bin",786432,"f727b8a615fa5e31ec6cdac79b50579e94f0736e4fc3fddfc5615402a3174d41"],["m36-d81a63c069f9.bin",786432,"d81a63c069f9c371e6dbe424490df5e3b159f9022399874d683154ed9b5ff5b0"],["m36-512b5fd64448.bin",786432,"512b5fd6444814eb842fe514b3ec094c9bdc1186bd614783302dc540b050e618"],["m36-8228dc8211d0.bin",786432,"8228dc8211d066fc4493abad7dec7a8e89bdc14a70cbebb3775785d17186d1e1"],["m36-9de2c5b9599b.bin",786432,"9de2c5b9599b24843f81f76b3e7472d8bc14185fd45034c41d279296a3da70be"],["m36-af4b5182a68e.bin",786432,"af4b5182a68e8ec9918018b1cf55a377f873065a7524df4af7dfc497c3144767"],["m36-3057e6264024.bin",786432,"3057e62640244a57b5685618122d3015990edbb42546b13c57914776543fa2c2"],["m36-5c0cb5ffae23.bin",786432,"5c0cb5ffae2349c84b06355744488196d7e90fb2f6f4804cfa53500d996f75c5"],["m36-b6fb93443ab3.bin",786432,"b6fb93443ab3bba45d3336ba297efedfda708c8f953fe285a67088a9f7963adb"],["m36-bcdaf504d62a.bin",318573,"bcdaf504d62a2728a123f4c862170ef2e079eefcf617d4b260ee6fa639d1e9b9"]],"mesh":"043d90a37a9a80529fcea376242702284c5cda575b179e071d306d2a8c97fe2b","jpg":"4dbaaa8a43631628484a667d7e7214c8dff3545f6b6f44b8ae7dd9d1c5839d29","jpgBytes":2241707}
+ const original={"nv":246680,"ni":1331874,"parts":[["m36-f727b8a615fa.bin",786432,"f727b8a615fa5e31ec6cdac79b50579e94f0736e4fc3fddfc5615402a3174d41"],["m36-d81a63c069f9.bin",786432,"d81a63c069f9c371e6dbe424490df5e3b159f9022399874d683154ed9b5ff5b0"],["m36-512b5fd64448.bin",786432,"512b5fd6444814eb842fe514b3ec094c9bdc1186bd614783302dc540b050e618"],["m36-8228dc8211d0.bin",786432,"8228dc8211d066fc4493abad7dec7a8e89bdc14a70cbebb3775785d17186d1e1"],["m36-9de2c5b9599b.bin",786432,"9de2c5b9599b24843f81f76b3e7472d8bc14185fd45034c41d279296a3da70be"],["m36-af4b5182a68e.bin",786432,"af4b5182a68e8ec9918018b1cf55a377f873065a7524df4af7dfc497c3144767"],["m36-3057e6264024.bin",786432,"3057e62640244a57b5685618122d3015990edbb42546b13c57914776543fa2c2"],["m36-5c0cb5ffae23.bin",786432,"5c0cb5ffae2349c84b06355744488196d7e90fb2f6f4804cfa53500d996f75c5"],["m36-b6fb93443ab3.bin",786432,"b6fb93443ab3bba45d3336ba297efedfda708c8f953fe285a67088a9f7963adb"],["m36-bcdaf504d62a.bin",318573,"bcdaf504d62a2728a123f4c862170ef2e079eefcf617d4b260ee6fa639d1e9b9"]],"mesh":"043d90a37a9a80529fcea376242702284c5cda575b179e071d306d2a8c97fe2b","jpg":"4dbaaa8a43631628484a667d7e7214c8dff3545f6b6f44b8ae7dd9d1c5839d29","jpgBytes":2241707}
  async function verified(bytes,hash){
   if(globalThis.crypto?.subtle){
    const sum=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))
@@ -877,7 +960,7 @@ const Track36=(()=>{
   }
   return bytes
  }
- async function unpack(parts){
+ async function unpack(parts,transport){
   const {nv,ni}=transport
   const stream=new Blob(parts).stream().pipeThrough(new DecompressionStream('gzip'))
   const bytes=new Uint8Array(await new Response(stream).arrayBuffer())
@@ -898,7 +981,7 @@ const Track36=(()=>{
   plane(2+8*nv,1,ni)
   return verified(out.buffer,transport.mesh)
  }
- async function fetchModel(progress){
+ async function fetchModel(progress,transport=original){
   const {parts,nv,ni,mesh,jpg,jpgBytes}=transport
   const bytes=8+nv*32+ni*4,total=jpgBytes+parts.reduce((n,p)=>n+p[1],0)
   let cache,loaded=0
@@ -911,7 +994,7 @@ const Track36=(()=>{
   }
   
   // Public immutable copies only. Never send cookies or accept unverified bytes.
-  const ref='yidingduan597-hash/yc9-campus-walk',rev='4b70a6c506687dd0bb1a46fc28781043789dab9e'
+  const ref='yidingduan597-hash/yc9-campus-walk',rev=transport.file?'cab9c93ac5ab733ccc486061761653c0418b3bdb':'4b70a6c506687dd0bb1a46fc28781043789dab9e'
   const routes=globalThis.crypto?.subtle&&globalThis.location?.protocol==='https:'&&!globalThis.navigator?.connection?.saveData?
    ['', 'https://cdn.jsdelivr.net/gh/'+ref+'@'+rev+'/', 'https://raw.githubusercontent.com/'+ref+'/'+rev+'/', 'https://fastly.jsdelivr.net/gh/'+ref+'@'+rev+'/']:['']
   const unavailable=new Set()
@@ -964,7 +1047,7 @@ const Track36=(()=>{
   }
   async function geometry(){
    const raw='./track36.bin?v=36'
-   const old=await asset(raw,bytes,mesh,true)
+   const old=!transport.file&&await asset(raw,bytes,mesh,true)
    if(old){advance(total-jpgBytes);return old}
    if(typeof DecompressionStream==='function'){
     const buffers=[]
@@ -980,13 +1063,14 @@ const Track36=(()=>{
      const lanes=globalThis.navigator?.connection?.saveData?2:4
      await Promise.all(Array.from({length:lanes},next))
     }catch(e){cursor=parts.length;throw e}
-    try{return await unpack(buffers)}
-    catch(e){console.warn('解压失败，改用原版高清模型',e)}
+    try{return await unpack(buffers,transport)}
+    catch(e){if(transport.file)throw e;console.warn('解压失败，改用原版高清模型',e)}
    }
+   if(transport.file)throw Error('当前浏览器不支持解压，请更新浏览器')
    return asset(raw,bytes,mesh)
   }
   async function texture(){
-   const file=await asset('./track36.jpg?v=36',jpgBytes,jpg)
+   const file=await asset('./'+(transport.image||'track36.jpg?v=36'),jpgBytes,jpg)
    advance(jpgBytes)
    const img=new Image(),src=URL.createObjectURL(new Blob([file],{type:'image/jpeg'}))
    try{
@@ -1003,10 +1087,26 @@ const Track36=(()=>{
  }
  function load(done,progress=()=>{}){
   failed=false
-  fetchModel(progress).then(result=>{data=result;failed=false})
-   .catch(e=>{failed=true;console.warn(e)}).then(done)
+  const id=selected,ticket=++generation
+  const report=p=>{if(ticket===generation)progress(p)}
+  function get(k,callback){
+   if(k.endsWith('h')&&lastHead?.key===k)return lastHead.value
+   if(!pending.has(k)){
+    pending.set(k,fetchModel(callback,kits[k]||original).finally(()=>pending.delete(k)))
+   }
+   return pending.get(k)
+  }
+  const pair=async()=>{
+   if(id==='bt')return get(id,report)
+   let body=0,face=0
+   const update=()=>report(Math.floor(.64*body+.36*face))
+   const [b,head]=await Promise.all([get(id,p=>{body=p;update()}),get(id[0]+'h',p=>{face=p;update()})])
+   lastHead={key:id[0]+'h',value:head};return {...b,head}
+  }
+  pair().then(result=>{if(ticket===generation)data=result})
+    .catch(e=>{if(ticket===generation){failed=true;console.warn(e)}})
+    .then(()=>{if(ticket===generation)done()})
  }
-
  function fit(canvas,angle,portrait){
   if(!data)return false
   if(!studio){
@@ -1025,5 +1125,5 @@ const Track36=(()=>{
   studio({yaw:angle,x:0,z:0,base:0,walk:0,run:0,phase:0,side:0,forward:1,look:0,jumping:0,seat:0},[scale*canvas.height/canvas.width,scale,portrait?3.41:2,0])
   return true
  }
- return {motion,load,renderer,fit,active,get ready(){return !!data},get failed(){return failed}}
+ return {motion,load,renderer,select,fit,active,get ready(){return !!data},get failed(){return failed}}
 })()

@@ -3420,16 +3420,21 @@ function stamp38(key){
  times38[key]=(performance.now()/1000).toFixed(2)+'s'
  const el=$('#timing38')
  el.hidden=false
- el.textContent='v39 · '+Object.entries(times38).map(([k,v])=>k+' '+v).join(' · ')
+ el.textContent='v40 · '+Object.entries(times38).map(([k,v])=>k+' '+v).join(' · ')
 }
+let selectedKit=''
 function ensureTrack(retry=false){
+ const selection=student.kit+student.girl
+ if(selectedKit!==selection){
+  selectedKit=selection;loadingTrack=false;Track36.select(student)
+ }
  const status=$('#trackStatus')
  status.hidden=!Track36.active(student)||Track36.ready
  if(status.hidden||loadingTrack||typeof Image==='undefined')return
  if(!gpu||!trackDraw){status.textContent='高清人物需要 WebGL，请开启硬件加速';return}
  if(Track36.failed&&!retry)return
  loadingTrack=true
- status.textContent='正在加载高清运动服 · 可先走动'
+ status.textContent='正在加载高清校服 · 可先走动'
  Track36.load(()=>{
   loadingTrack=false
   status.hidden=!Track36.active(student)||Track36.ready
@@ -3437,7 +3442,7 @@ function ensureTrack(retry=false){
   else {stamp38('解码');startDemo?.()}
   refreshStudent();schedule()
  },percent=>{
-  status.textContent='正在加载高清运动服 · '+percent+'%'
+  status.textContent='正在加载高清校服 · '+percent+'%'
   if(outfitDialog.open&&Track36.active(student))fitting()
  })
 }
@@ -3630,6 +3635,8 @@ const trackLook=new URLSearchParams(window.location?.search||'').get('view')
 const previewTrack=['motion','bench','stairs','run','down','back','front','closet'].includes(trackLook)
 if(previewTrack)
 Object.assign(student,{girl:false,kit:'tracksuit',third:trackLook!=='down'})
+const previewKit=new URLSearchParams(window.location?.search||'').get('kit')
+if(previewTrack&&/^[bg][tpf]$/.test(previewKit))Object.assign(student,{girl:previewKit[0]==='g',kit:({t:'tracksuit',p:'polo',f:'formal'})[previewKit[1]]})
 frontView=previewTrack&&trackLook!=='back'
 walk(9)
 if(previewTrack)pitch=trackLook==='down'?Math.PI/2:0
