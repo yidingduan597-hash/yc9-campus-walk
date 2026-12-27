@@ -670,16 +670,20 @@ function makeUniformDetails(rows,point,kit,girl,width,colors){
 ;
 // The 3.6 tracksuit uses a separate indexed stream and shares campus depth.
 const Track36=(()=>{
- let data,studio,mirror,failed=false
- const kits={"gp":{"nv":201100,"ni":1020000,"mesh":"cfa4419001034c4b38c76d6932878490c8bc3747efaf0b6efae83ac7387bf507","negativeZero":[18964, 22627, 42827, 95435, 95667, 190555, 308875, 399210, 718794, 754578, 756298, 1043338, 1123386, 1143058, 1602645],"image":"gp-1ca5e9e94355.jpg","jpg":"1ca5e9e94355351d23e8faf79e86eadc8fe03ad4e3662984b4f309ccfaee1edf","jpgBytes":2387887,"parts":[["gp-cd686296b585.bin",1000000,"cd686296b58593a9c8a9f2cbc92b0c841d7c6d7cf78c5025757543db1b292f3f"],["gp-c65ba7052a7e.bin",1000000,"c65ba7052a7e0fb76ba66d6eda2751d306800ecd2580b173fd1c5ef39114281c"],["gp-3a2d2e405b2f.bin",1000000,"3a2d2e405b2f432c2e1ec7cafac35df52521b8e92514d15738e31d58be1c412c"],["gp-58140b64503e.bin",715433,"58140b64503e86563c75e920b9dd797782bea592b7c14f737bc33a9bab0abd44"]],"q16":true},"gf":{"nv":215411,"ni":1020000,"mesh":"f11e2bbc9a9719163a2a0e674d50198266edac17bc05d90344b235b9de7cce7a","negativeZero":[30805, 31651, 48132, 48148, 55971, 56637, 94226, 98570, 218994, 331554, 731866, 749938, 891667, 943747, 1041418, 1170570, 1170578, 1170594, 1182906, 1523396],"image":"gf-5f33e25e52d3.jpg","jpg":"5f33e25e52d374fad42071a4caf08812a87588da6d257409c4f0a739ce1a60f3","jpgBytes":2257143,"parts":[["gf-f7e5e9c99c05.bin",1000000,"f7e5e9c99c053ae3beb3575c3a853bc25f4a3f21b89fd9c525b9407a9eef4800"],["gf-32798d564fa1.bin",1000000,"32798d564fa1b01e4dc65d4b361c8653481857149a33827468db5d7b5f0f037e"],["gf-d70472dc2479.bin",1000000,"d70472dc24794c20e28efa3333433dbc8ff35f406354824916b933b993086ef8"],["gf-e97ea7f3e0d3.bin",938649,"e97ea7f3e0d39420274b25276f0b0f66a0aea01ac242141133268709ad76163e"]],"q16":true}}
- const key=s=>s.girl?(s.kit[0]==='f'?'gf':'gp'):'bt'
+ const limited43=typeof navigator!=="undefined"&&(navigator.maxTouchPoints>0||navigator.deviceMemory<=4)
+ let data,studio,mirror,failed=false,free43
+ function closeFit(){
+  if(limited43)free43?.()
+ }
+ const kits={"gp":{"nv":201100,"ni":1020000,"mesh":"cfa4419001034c4b38c76d6932878490c8bc3747efaf0b6efae83ac7387bf507","negativeZero":[18964,22627,42827,95435,95667,190555,308875,399210,718794,754578,756298,1043338,1123386,1143058,1602645],"image":"gp-1ca5e9e94355.jpg","jpg":"1ca5e9e94355351d23e8faf79e86eadc8fe03ad4e3662984b4f309ccfaee1edf","jpgBytes":2387887,"parts":[["gp-cd686296b585.bin",1000000,"cd686296b58593a9c8a9f2cbc92b0c841d7c6d7cf78c5025757543db1b292f3f"],["gp-c65ba7052a7e.bin",1000000,"c65ba7052a7e0fb76ba66d6eda2751d306800ecd2580b173fd1c5ef39114281c"],["gp-3a2d2e405b2f.bin",1000000,"3a2d2e405b2f432c2e1ec7cafac35df52521b8e92514d15738e31d58be1c412c"],["gp-58140b64503e.bin",715433,"58140b64503e86563c75e920b9dd797782bea592b7c14f737bc33a9bab0abd44"]],"q16":true},"gf":{"nv":215411,"ni":1020000,"mesh":"f11e2bbc9a9719163a2a0e674d50198266edac17bc05d90344b235b9de7cce7a","negativeZero":[30805,31651,48132,48148,55971,56637,94226,98570,218994,331554,731866,749938,891667,943747,1041418,1170570,1170578,1170594,1182906,1523396],"image":"gf-5f33e25e52d3.jpg","jpg":"5f33e25e52d374fad42071a4caf08812a87588da6d257409c4f0a739ce1a60f3","jpgBytes":2257143,"parts":[["gf-f7e5e9c99c05.bin",1000000,"f7e5e9c99c053ae3beb3575c3a853bc25f4a3f21b89fd9c525b9407a9eef4800"],["gf-32798d564fa1.bin",1000000,"32798d564fa1b01e4dc65d4b361c8653481857149a33827468db5d7b5f0f037e"],["gf-d70472dc2479.bin",1000000,"d70472dc24794c20e28efa3333433dbc8ff35f406354824916b933b993086ef8"],["gf-e97ea7f3e0d3.bin",938649,"e97ea7f3e0d39420274b25276f0b0f66a0aea01ac242141133268709ad76163e"]],"q16":true},"bp":{"nv":197792,"ni":1020000,"mesh":"b075dec708d2ee7e520da484234d56147a12f3c3e4ea061b169b06b2138c6174","image":"bp-dd1160307720.jpg","jpg":"dd11603077200be37aaa5fe8b561ed493ce79c4396c07507313b96533b5e3b89","jpgBytes":2354973,"parts":[["bp-d7b89736ec83.bin",1000000,"d7b89736ec830a8ed5da1e2aee03df13b761acdc58c54ee6526dfb6278aa15df"],["bp-22306fcd6f0d.bin",1000000,"22306fcd6f0d2119617474d88ccff430cc6968153dea66457662649fafc94165"],["bp-b2a1b609d38e.bin",1000000,"b2a1b609d38eec5f1e27e0a03b7bfa5cc5ebf28778a133f5ff851b70c4a24cc7"],["bp-67279f4bd893.bin",654327,"67279f4bd893c5b2b0bf47cbd8a0fdbec92b79e6cbe2580b4ebbd81bb6dd6058"]],"negativeZero":[22602,172426,220716,235772,235780,275221,278277,353179,373203,389187,404107,495922,502164,609000,614626,634064,748771,873232,905202,1079156],"q16":true},"bf":{"nv":218062,"ni":1020000,"mesh":"9499f256b1ca51e319c08e1713eb6667e7165bb36a0cb267fa1de3deb26ecd1e","image":"bf-2378b69f75fe.jpg","jpg":"2378b69f75fe77ce9776cb43b31318de7da1fe03a9685fbb45fb64d0cac1b69f","jpgBytes":2129534,"parts":[["bf-e1ad582a16f1.bin",1000000,"e1ad582a16f19539a77d7412beb2341b905de99f9a85512b6b6ea9b09eb82f0e"],["bf-a94654122438.bin",1000000,"a9465412243860d86c192e324a4c2808a87def8d6bdcd322f145809413a3662f"],["bf-7e7f0ec7bbf6.bin",1000000,"7e7f0ec7bbf652c69e0d1b01530b20745fef48d5d9c89b5f9bbe33c45528d490"],["bf-9dc24c280eab.bin",936311,"9dc24c280eab58352f98344d722cd0b3d0ba1dba8ba6a24241dfa7a7ea1844dd"]],"negativeZero":[2612,77290,98492,124226,161442,316812,431275,431347,442620,442716,937146,937370,1020650,1054498,1267810,1363683],"q16":true},"gt":{"nv":206356,"ni":1020000,"mesh":"953a2f644a445d6b0505742fd0ba6b048dc2cfab8e3a79205d8f9e90b3a190a2","image":"gt-8a4b6db74d43.jpg","jpg":"8a4b6db74d431c67cd8cebf9f1bac2a4a1694dd27fa59f1a143c4041b1d68a00","jpgBytes":2441638,"parts":[["gt-35f63ee3b516.bin",1000000,"35f63ee3b516f67cd8956c8fdf7123128996ca3312eef2715fe9303ccbfd687d"],["gt-235a1144cba4.bin",1000000,"235a1144cba4dcc072e4810c2f3d0de75d4973f8cf5c2b797817c5762f9b8ff4"],["gt-190d64a0f4e5.bin",1000000,"190d64a0f4e5dcdb86ca491c80eab5815801737383870537cdad59b057617f20"],["gt-89875a417c93.bin",823941,"89875a417c934cf423c1bfe35b8b98371c9865258f317d80be3dfc762ecdbd36"]],"negativeZero":[79572,223475,458653,458749,793320,1134234,1188370,1345440,1432024],"q16":true}}
+ const key=s=>(s.girl?'g':'b')+s.kit[0]
  const active=s=>key(s)==='bt'||!!kits[key(s)]
  let selected='bt',generation=0
  const pending=new Map();let lastHead
  function select(s){
   const next=key(s)
   if(selected===next)return
-  stop41(next);selected=next;generation++;failed=false;data=null
+  stop41(next);selected=next;generation++;failed=false;data=drafts.get(next)||null
  }
  // Model axes: +Z forward, +X character left, Y measured from soles.
  // The shared rig runs once per pose. Both cameras, shadows and terrain use its footprints.
@@ -741,10 +745,18 @@ const Track36=(()=>{
  uniform vec4 camera,dir,proj,model,gait,action,stepH,leftFoot,rightFoot,anglePair;
  varying vec3 normal;
  varying vec2 st;
- varying float distanceZ,hideHead,neckBlend; varying vec2 stitch;
+ varying float distanceZ,hideHead,neckBlend; varying vec2 stitch; varying vec4 anchor;
  mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,s,-s,c);}
  void main(){
   vec3 v=pos,n=nor;hideHead=0.;
+  if(stepH.y==3. && pos.y>3.40 && pos.z>.05){
+   float sx=abs(pos.x);
+   float face44=smoothstep(.055,.134,pos.z)*(1.-smoothstep(.143,.19,sx));
+   float eye44=face44*(1.-smoothstep(.024,.082,abs(pos.y-3.659)))*smoothstep(.017,.065,sx);
+   v.y-=eye44*(.003+.010*smoothstep(.074,.143,sx));
+   v.x+=sign(pos.x)*.004*face44*smoothstep(3.405,3.47,pos.y)*(1.-smoothstep(3.49,3.585,pos.y))*smoothstep(.015,.087,sx);
+  }
+
   float side=sign(v.x),ax=abs(v.x),h=v.y;
   float walk=gait.x,run=gait.y,jump=gait.z,sit=gait.w;
   float phase=action.x;
@@ -838,9 +850,9 @@ const Track36=(()=>{
   }
   v.xz=rot(-model.w)*(-v.xz);
   n.xz=rot(-model.w)*(-n.xz);
-  stitch=(stepH.y==3.&&pos.z>.12)?vec2((pos.x+.317)/.279,(3.039-pos.y+.052*(-.18-pos.x))/.069):vec2(-1.);
+  stitch=(stepH.y==3.)?vec2((pos.x+.317)/.279,(3.039-pos.y+.052*(-.18-pos.x))/.069):vec2(-1.);
   neckBlend=0.;
-  st=uv;
+  anchor=vec4(pos,stepH.y); st=uv;
   if(camera.w>.5){
    normal=n;
    gl_Position=vec4(v.x*proj.x,(v.y-proj.z)*proj.y,-v.z*.8,1.);
@@ -855,21 +867,74 @@ const Track36=(()=>{
  }`
  function renderer(gl,log){
   const body=partRenderer(gl,log)
-  return (s,cam,angles,projection,restore)=>body(data,s,cam,angles,projection,restore)
+  return Object.assign((s,cam,angles,projection,restore)=>body(data,s,cam,angles,projection,restore),{release:body.release})
  }
  function partRenderer(gl,log){
   const uintIndices=!!gl.getExtension('OES_element_index_uint')
   const fs=(log?'#extension GL_EXT_frag_depth : enable\n':'')+`
   precision highp float;
-  varying vec3 normal; varying vec2 st; varying float distanceZ,hideHead,neckBlend; varying vec2 stitch;
+  varying vec3 normal; varying vec2 st; varying float distanceZ,hideHead,neckBlend; varying vec2 stitch; varying vec4 anchor;
   uniform sampler2D cloth,letters;
   void main(){
    if(hideHead>3.20)discard;vec3 N=normalize(normal);
    vec3 albedo=texture2D(cloth,st).rgb;
-   if(stitch.x>=0.&&stitch.y>=0.&&stitch.x<=1.&&stitch.y<=1.){
+   if(anchor.w==3.&&anchor.z>.12&&anchor.y>2.94&&anchor.x>-.318&&stitch.x>=0.&&stitch.y>=0.&&stitch.x<=1.&&stitch.y<=1.){
     float ink=texture2D(letters,stitch).a;
     albedo=mix(mix(vec3(.957,.951,.967),albedo,smoothstep(.72,.88,albedo.r)),vec3(.06,.342,.26),ink);
    }
+   // Local rest-space material corrections. Keep mask fixed through animation.
+   if(anchor.w>3.5 && anchor.y>3.34 && anchor.y<3.68){
+    vec3 q=anchor.xyz;
+    float x=q.x, y=q.y, z=q.z;
+    if(anchor.w<4.5){
+     float line=smoothstep(.062,.088,x)*(1.-smoothstep(.115,.143,x))*(1.-smoothstep(-.005,.006,z))*smoothstep(3.35,3.39,y)*(1.-smoothstep(3.51,3.55,y));
+     albedo=mix(albedo,vec3(.161,.108,.105)+.028*albedo.r,line);
+    }else{
+     x=abs(x); float neck=smoothstep(.06,.09,x)*(1.-smoothstep(.117,.149,x))*(1.-smoothstep(.034,.061,z))*smoothstep(3.35,3.4,y)*(1.-smoothstep(3.497,3.535,y))*smoothstep(.28,.58,albedo.r);
+     albedo=mix(albedo,vec3(.928,.706,.664)-vec3(.10)*smoothstep(.0,.06,-z),neck);
+     float spot=1.-smoothstep(.55,1.,length((q-vec3(.13,3.495,.083))/vec3(.017,.021,.022)));
+     albedo=mix(albedo,vec3(.909,.697,.658),spot);
+     float ear=(1.-smoothstep(.69,1.,length((q-vec3(.163,3.602,.056))/vec3(.043,.06,.033))))*(1.-smoothstep(.21,.69,albedo.r));
+     albedo=mix(albedo,vec3(.69,.39,.32)+albedo*.20,ear);
+    }
+   }
+
+
+   if(anchor.w>.5 && anchor.w<3.5 && anchor.y>3.32){
+    vec3 q=anchor.xyz;
+    float redness=smoothstep(.22,.52,albedo.r-albedo.g)*smoothstep(.45,.87,albedo.r);
+    float eye=smoothstep(3.53,3.57,q.y)*(1.-smoothstep(3.68,3.72,q.y))*smoothstep(.08,.14,q.z);
+    albedo=mix(albedo,vec3(.685,.47,.424)+.23*albedo.g,redness*eye*.89);
+    if(anchor.w>2.5){
+     float band=smoothstep(.052,.089,abs(q.x))*(1.-smoothstep(.118,.15,abs(q.x)))*(1.-smoothstep(.018,.061,q.z))*smoothstep(3.34,3.40,q.y)*(1.-smoothstep(3.51,3.558,q.y))*smoothstep(.46,.75,albedo.r);
+     albedo=mix(albedo,vec3(.914,.712,.695)-vec3(.085)*smoothstep(.0,.065,-q.z),band);
+    }
+   }
+
+   if(anchor.w>2.5 && anchor.w<3.5 && anchor.y>3.40 && anchor.z>.06){
+    vec3 p=anchor.xyz;
+    float skin44=smoothstep(.08,.138,p.z)*smoothstep(.40,.83,albedo.r)*(1.-smoothstep(.06,.35,albedo.g-albedo.r));
+    albedo=mix(albedo,albedo*vec3(1.0,.985,.95),skin44*.82);
+    if(abs(p.y-3.659)<.08 && abs(p.x)<.164){
+     vec2 e=vec2(p.x-(p.x<0.?-.085:.080),p.y-3.660);
+     float eye=smoothstep(.084,.13,p.z)*(1.-smoothstep(.033,.06,abs(e.x)))*(1.-smoothstep(.017,.042,abs(e.y)));
+     float r=length(e);
+     float low=1.-smoothstep(-.022,-.008,e.y);
+     albedo=mix(albedo,vec3(.941,.745,.69),eye*low*smoothstep(.56,.84,albedo.r)*.62);
+     float limbus=(1.-smoothstep(.0172,.0193,r))*eye;
+     float shade=smoothstep(-.013,.002,e.y);
+     vec3 brown=mix(vec3(.42,.24,.144),vec3(.172,.09,.069),shade);
+     brown=mix(brown,vec3(.089,.054,.05),max(1.-smoothstep(.008,.011,r),smoothstep(.014,.017,r)));
+     float glint=1.-smoothstep(.0012,.0032,length(e-vec2(-.005,.0045)));
+     brown=mix(brown,vec3(.98,.94,.87),glint*.93);
+     albedo=mix(albedo,vec3(.89,.676,.615),eye*low*smoothstep(.38,.68,albedo.r)*.37);
+     albedo=mix(albedo,brown,limbus*.85*smoothstep(-.018,-.012,e.y)*(1.-smoothstep(.012,.019,e.y)));
+    }
+    float lip=1.-smoothstep(.65,1.,length(vec2(p.x/.069,(p.y-3.512)/.034)));
+    albedo=mix(albedo,vec3(.87,.477,.43),lip*smoothstep(.20,.54,albedo.r-albedo.g)*.56);
+   }
+
+
    float key=max(dot(N,normalize(vec3(.55,.69,.63))),0.);
    float fill=max(dot(N,normalize(vec3(-.76,.16,.5))),0.);
    float rim=pow(1.-abs(clamp(N.z,-1.,1.)),3.)*max(N.y+.35,0.);
@@ -898,6 +963,8 @@ const Track36=(()=>{
    gl.bindTexture(gl.TEXTURE_2D,texture)
    gl.bindBuffer(gl.ARRAY_BUFFER,vertex);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,indices)
    if(resident!==data){
+    for(let i=0;i<4&&gl.getError();i++){}
+
     const [nv,ni]=new Uint32Array(data.bin,0,2)
     const verts=new Float32Array(data.bin,8,nv*8),faces=new Uint32Array(data.bin,8+nv*32,ni)
     if(uintIndices){
@@ -912,16 +979,56 @@ const Track36=(()=>{
       gl.bufferSubData(gl.ARRAY_BUFFER,j*32,strip.subarray(0,len*8))
      }
     }
-    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false)
-    let image=data.img
+    if(gl.getError())throw Error("角色显存不足")
+    // Validate actual level zero on upload. Complete geometry can still sample black.
     const cap=gl.getParameter(gl.MAX_TEXTURE_SIZE)
-    if(image.width>cap||image.height>cap){
-     image=document.createElement('canvas');image.width=image.height=cap
-     image.getContext('2d').drawImage(data.img,0,0,cap,cap)
+    const img=data.img,w=img.naturalWidth||img.width,h=img.naturalHeight||img.height
+    const prev=gl.getParameter(gl.FRAMEBUFFER_BINDING)
+    let ok=false,err
+    for(const limit of [cap,Math.min(2048,cap),Math.min(1024,cap)]){
+     const fb=gl.createFramebuffer()
+     try{
+      if(gl.isContextLost()||!fb||!w||!h)throw Error('WebGL 纹理不可用')
+      const factor=Math.min(1,limit/Math.max(w,h)),W=Math.round(w*factor),H=Math.round(h*factor)
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false)
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false)
+      for(let t=0;t<4&&gl.getError();t++){}
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE)
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE)
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR)
+      if(!err&&factor===1)gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img)
+      else{
+       const tmp=document.createElement('canvas')
+       tmp.width=W;tmp.height=H
+       const ctx=tmp.getContext('2d',{willReadFrequently:true})
+       ctx.drawImage(img,0,0,W,H)
+       const buf=new Uint8Array(ctx.getImageData(0,0,W,H).data.buffer)
+       tmp.width=tmp.height=1
+       gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,W,H,0,gl.RGBA,gl.UNSIGNED_BYTE,buf)
+      }
+      if(gl.getError())throw Error('纹理上传失败')
+      gl.bindFramebuffer(gl.FRAMEBUFFER,fb)
+      gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,texture,0)
+      if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('纹理不完整')
+      const px=new Uint8Array(4)
+      let valid=false
+      for(const [x,y] of [[.5,.5],[.25,.25],[.75,.75],[.5,.25],[.25,.75],[.75,.25]]){
+       gl.readPixels(x*W|0,y*H|0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px)
+       if(px[0]+px[1]+px[2]>24){valid=true;break}
+      }
+      if(!valid||gl.getError())throw Error('纹理读回无颜色')
+      gl.bindFramebuffer(gl.FRAMEBUFFER,prev)
+      if(!err&&!(W&(W-1))&&!(H&(H-1))){
+       gl.generateMipmap(gl.TEXTURE_2D)
+       if(!gl.getError())gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)
+      }
+      ok=true;break
+     }catch(e){err=e;console.warn(e)}
+     finally{gl.bindFramebuffer(gl.FRAMEBUFFER,prev);gl.deleteFramebuffer(fb)}
     }
-    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,image)
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)
-    gl.generateMipmap(gl.TEXTURE_2D);count=ni;resident=data
+    if(!ok)throw err
+    count=ni;resident=data
+
    }
    gl.useProgram(pg);gl.enable(gl.DEPTH_TEST)
    for(let i=0;i<3;i++){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,i===2?2:3,gl.FLOAT,false,32,12*i)}
@@ -961,7 +1068,30 @@ const Track36=(()=>{
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,null);gl.bindTexture(gl.TEXTURE_2D,old);gl.useProgram(restore)
    }
   }
-  return drawPart
+  let blocked
+  function render43(...args){
+   if(!args[0]||blocked===args[0])return false
+   const previous=args[5]?gl.getParameter(gl.TEXTURE_BINDING_2D):null
+   try{drawPart(...args);return true}catch(e){
+    blocked=args[0];resident=null;console.warn(e)
+    gl.activeTexture(gl.TEXTURE0)
+    gl.disableVertexAttribArray(1);gl.disableVertexAttribArray(2)
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,null)
+    if(args[5]){gl.bindTexture(gl.TEXTURE_2D,previous);gl.useProgram(args[5])}
+    return false
+   }
+  }
+  render43.release=()=>{
+   resident=blocked=null
+   if(gl.isContextLost())return
+   gl.activeTexture(gl.TEXTURE0)
+   gl.bindTexture(gl.TEXTURE_2D,texture)
+   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,null)
+   for(const [type,buf] of [[gl.ARRAY_BUFFER,vertex],[gl.ELEMENT_ARRAY_BUFFER,indices]]){
+    gl.bindBuffer(type,buf);gl.bufferData(type,0,gl.STATIC_DRAW)
+   }
+  }
+  return render43
  }
  // Lossless transport. Same GPU buffers and same original JPEG after unpacking.
  const original={"nv":246680,"ni":1331874,"parts":[["m36-f727b8a615fa.bin",786432,"f727b8a615fa5e31ec6cdac79b50579e94f0736e4fc3fddfc5615402a3174d41"],["m36-d81a63c069f9.bin",786432,"d81a63c069f9c371e6dbe424490df5e3b159f9022399874d683154ed9b5ff5b0"],["m36-512b5fd64448.bin",786432,"512b5fd6444814eb842fe514b3ec094c9bdc1186bd614783302dc540b050e618"],["m36-8228dc8211d0.bin",786432,"8228dc8211d066fc4493abad7dec7a8e89bdc14a70cbebb3775785d17186d1e1"],["m36-9de2c5b9599b.bin",786432,"9de2c5b9599b24843f81f76b3e7472d8bc14185fd45034c41d279296a3da70be"],["m36-af4b5182a68e.bin",786432,"af4b5182a68e8ec9918018b1cf55a377f873065a7524df4af7dfc497c3144767"],["m36-3057e6264024.bin",786432,"3057e62640244a57b5685618122d3015990edbb42546b13c57914776543fa2c2"],["m36-5c0cb5ffae23.bin",786432,"5c0cb5ffae2349c84b06355744488196d7e90fb2f6f4804cfa53500d996f75c5"],["m36-b6fb93443ab3.bin",786432,"b6fb93443ab3bba45d3336ba297efedfda708c8f953fe285a67088a9f7963adb"],["m36-bcdaf504d62a.bin",318573,"bcdaf504d62a2728a123f4c862170ef2e079eefcf617d4b260ee6fa639d1e9b9"]],"mesh":"043d90a37a9a80529fcea376242702284c5cda575b179e071d306d2a8c97fe2b","jpg":"4dbaaa8a43631628484a667d7e7214c8dff3545f6b6f44b8ae7dd9d1c5839d29","jpgBytes":2241707}
@@ -1017,7 +1147,7 @@ const Track36=(()=>{
   plane(2+8*nv,1,ni)
   return verified(out.buffer,transport.mesh)
  }
- const stages={"bt":["bt-3e9a89e77d43.bin",739188,"3e9a89e77d437cb8ed4528dabcf81d73303a46418cce87f3526ba7a2e3d90443","bt-043d90a37a9a.raw"],"gp":["gp-f99f6357c063.bin",581423,"f99f6357c063490c62777128f1810ecab8d413c6d9ae91c547c049558402bac4","gp-cfa441900103.raw"],"gf":["gf-50315346518e.bin",587584,"50315346518e2dbab3aaabce9d04e25278ef8943ae48c7dc519947220f5cbea9","gf-f11e2bbc9a97.raw"]}
+ const stages={"bt":["bt-3e9a89e77d43.bin",739188,"3e9a89e77d437cb8ed4528dabcf81d73303a46418cce87f3526ba7a2e3d90443","bt-043d90a37a9a.raw"],"gp":["gp-f99f6357c063.bin",581423,"f99f6357c063490c62777128f1810ecab8d413c6d9ae91c547c049558402bac4","gp-cfa441900103.raw"],"gf":["gf-50315346518e.bin",587584,"50315346518e2dbab3aaabce9d04e25278ef8943ae48c7dc519947220f5cbea9","gf-f11e2bbc9a97.raw"],"bp":["bp-fd8690ddba12.bin",578406,"fd8690ddba12d7c279cb98008e1f0a7176e24f42a8c037317c07b6cbd2b5b6b8","bp-b075dec708d2.raw"],"bf":["bf-1a301378795f.bin",580067,"1a301378795f5d53525bfe3dadb18f7499d4e647befc5a6a46572655f9bad70d","bf-9499f256b1ca.raw"],"gt":["gt-b287eee5a158.bin",585853,"b287eee5a158ff255fc9fbb0ee3c0254e727c893feab9b3d8839343a4e145451","gt-953a2f644a44.raw"]}
  // Keep at most two active HTTP transfers across both halves and all selections.
  const resident41=new Map(), drafts=new Map(), jobs=new Map(), waiters=[]
  let busy=0
@@ -1035,6 +1165,12 @@ const Track36=(()=>{
  const cold41=typeof location!=='undefined'&&new URLSearchParams(location.search).get('timing')==='cold'
  async function read41(k,entry,signal,progress,raw=false){
   const [name,size,hash]=entry,url='./'+name
+  const pending=globalThis.early44
+  if(pending){
+   delete globalThis.early44
+   if(pending.url!==url)pending.ctl.abort()
+  }
+  const ahead=pending?.url===url?pending:null
   const cache=await store41(k)
   async function check(r){
    if(!r?.ok)throw Error(name)
@@ -1044,7 +1180,7 @@ const Track36=(()=>{
   }
   if(!cold41&&cache)try{
    const buf=await timeout41(cache.match(url).then(check),1000)
-   progress(size);return buf
+   ahead?.ctl.abort();progress(size);return buf
   }catch{}
   return scheduleIO(signal,async()=>{
    const ref='yidingduan597-hash/yc9-campus-walk',rev=k==='bt'?'4b70a6c506687dd0bb1a46fc28781043789dab9e':'1346419f022cd42ad7884fc5701caa264406cf6b'
@@ -1054,11 +1190,12 @@ const Track36=(()=>{
    routes.push(url)
    for(let i=0;i<routes.length;i++){
     if(signal.aborted)throw Error('已切换')
-    const ctl=new AbortController(),abort=()=>ctl.abort()
+    const ctl=(i===0&&ahead)?ahead.ctl:new AbortController(),abort=()=>ctl.abort()
     signal.addEventListener('abort',abort)
     try{
-     let r=await timeout41(fetch(routes[i],{cache:i||cold41?'reload':'force-cache',credentials:'omit',referrerPolicy:'no-referrer',signal:ctl.signal}),9000)
+     let r=await timeout41(i===0&&ahead?ahead.response:fetch(routes[i],{cache:i||cold41?'reload':'force-cache',credentials:'omit',referrerPolicy:'no-referrer',signal:ctl.signal}),9000)
      if(!r.ok)throw Error(name+' '+r.status)
+     let result44
      if(r.body?.getReader){
       const reader=r.body.getReader(),buf=new Uint8Array(size)
       let pos=0
@@ -1068,9 +1205,10 @@ const Track36=(()=>{
        buf.set(value,pos);pos+=value.length;progress(pos)
       }
       if(pos!==size)throw Error('资源不完整')
-      r=new Response(buf)
-     }
-     const buf=await timeout41(check(r),45000)
+      await timeout41(verified(buf.buffer,hash),45000)
+      result44=buf.buffer
+     }else result44=await timeout41(check(r),45000)
+     const buf=result44
      progress(size)
      if(cache)try{cache.put(url,new Response(buf)).catch(()=>{})}catch{}
      return buf
@@ -1103,7 +1241,7 @@ const Track36=(()=>{
  }
  async function first41(k,signal,progress){
   const e=stages[k],compressed=await read41(k,e,signal,n=>progress(n/e[1]),true)
-  const b=await new Response(new Blob([compressed]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
+  const b=await timeout41(new Response(new Blob([compressed]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(),12000)
   const [nv,ni]=new Uint32Array(b,0,2),end=8+16*nv+2*ni
   const q=new Int16Array(b,8,8*nv),bin=new ArrayBuffer(8+32*nv+4*ni)
   new Uint32Array(bin,0,2).set([nv,ni])
@@ -1118,7 +1256,7 @@ const Track36=(()=>{
   const advance=(i,n)=>{loaded[i]=n;progress(loaded.reduce((s,x)=>s+x,0)/total)}
   const raw=()=>read41(k,[k==='bt'?'track36.bin?v=36':stages[k][3],8+32*nv+4*ni,mesh],signal,n=>advance(0,n*(total-jpgBytes)/(8+32*nv+4*ni)),true)
   async function geometry(){
-   if(typeof DecompressionStream!=='function')return raw()
+   if(typeof DecompressionStream!=='function'||typeof Blob.prototype.stream!=='function')return raw()
    const buffers=[]
    // Keep the second slot productive after the texture finishes. The shared
    // scheduler caps all parts and garments together, including retries.
@@ -1130,7 +1268,7 @@ const Track36=(()=>{
     }
    }
    await Promise.all([lane(),lane()])
-   try{return await unpack(buffers,m)}catch(err){
+   try{return await timeout41(unpack(buffers,m),20000)}catch(err){
     if(signal.aborted)throw err
     loaded.fill(0,0,parts.length)
     return raw()
@@ -1153,7 +1291,7 @@ const Track36=(()=>{
   j.promise=(fast?first41:full41)(k,j.ctl.signal,n=>{j.n=n;j.cb(n)}).then(result=>{
    if(!j.ctl.signal.aborted){
     cache.set(k,result)
-    if(!fast&&cache.size>3)for(const old of cache.keys())if(!required41(selected).includes(old)){cache.delete(old);break}
+    if(!fast&&cache.size>(limited43?1:3))for(const old of cache.keys())if(!required41(selected).includes(old)){cache.delete(old);break}
    }
    return result
   }).catch(err=>{j.ctl.abort();throw err}).finally(()=>{if(jobs.get(tag)===j)jobs.delete(tag)})
@@ -1188,15 +1326,16 @@ const Track36=(()=>{
    const gl=mirror.getContext('webgl',{antialias:true,alpha:true})
    if(!gl)return false
    const draw=renderer(gl,false)
+   free43=draw.release
+   mirror.addEventListener("webglcontextlost",()=>{studio=free43=null})
    studio=(s,p)=>{
     gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
-    draw(s,[0,0,0,1],[1,0,0,1],p)
-    const g=canvas.getContext('2d');g.clearRect(0,0,canvas.width,canvas.height);g.drawImage(mirror,0,0)
+    if(!draw(s,[0,0,0,1],[1,0,0,1],p))return false
+    const g=canvas.getContext('2d');g.clearRect(0,0,canvas.width,canvas.height);g.drawImage(mirror,0,0);return true
    }
   }
   let scale=portrait?1.47:.463
-  studio({yaw:angle,x:0,z:0,base:0,walk:0,run:0,phase:0,side:0,forward:1,look:0,jumping:0,seat:0},[scale*canvas.height/canvas.width,scale,portrait?3.41:2,0])
-  return true
+  return studio({yaw:angle,x:0,z:0,base:0,walk:0,run:0,phase:0,side:0,forward:1,look:0,jumping:0,seat:0},[scale*canvas.height/canvas.width,scale,portrait?3.41:2,0])
  }
- return {motion,load,renderer,select,fit,active,get ready(){return !!data&&!data.draft},get visible(){return !!data},get failed(){return failed}}
+ return {motion,load,renderer,select,fit,closeFit,rebind(){if(data)data={...data}},active,get ready(){return !!data&&!data.draft},get visible(){return !!data},get failed(){return failed}}
 })()

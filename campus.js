@@ -1631,7 +1631,7 @@ let fade=clamp(1.28-dist*.011,0.0,1.0);
 let cell=fract(.1031*floor(wx*13.0)+.1879*floor(y*18.0)+.1531*floor(wz*16.0));
 let grain=0;
 let lightness=1.0;
-if(d<15.03&&y>=.22&&y<42.1&&u>=0.0&&wx<(m==870.0?691.0:m==986.0?763.0:m==1100.0?880.0:966.0)){
+if(d<15.03&&y>=.22&&y<42.09&&u>=-.005&&wx-.005<(m==870.0?691.0:m==986.0?763.0:m==1100.0?880.0:966.0)){
  let floorY=Math.max(0.0,h);
  if(Math.abs(h)<.018){
   const gap=Math.min(Math.abs(fract(u/1.8+.5)-.5),Math.abs(fract((v+15)/1.8+.5)-.5))
@@ -1658,7 +1658,7 @@ if(d<15.03&&y>=.22&&y<42.1&&u>=0.0&&wx<(m==870.0?691.0:m==986.0?763.0:m==1100.0?
  }else{
   lightness-=.109*clamp(1.0-floorY*.62,0.0,1.0);
   lightness+=.052*falloff+.032*ceiling;
-  if(h>7.35&&a>142.0&&a<163.0&&c>140.0)lightness+=.52;
+  if(a>142.25&&a<162.75&&c>140.25)lightness+=.52*smoothstep(7.29,7.39,h);
   if(h>1.0&&h<3.0&&a>b*1.12&&b>91.0&&u>45.0&&u<73.0){
    lightness+=.026*sin((wx+sin(wz*2.1)*.014)*77.0)+.023*sin(wz*13.8+wx*7.0);
   }
@@ -1993,7 +1993,8 @@ function withCamera(draw){
   const amount=lean?clamp(cameraHit(cx,eye,cz,dx,0,dz,lean+.37)-.37,0,lean):0
   cx+=dx*amount;cz+=dz*amount
   trackPose.compensate=lean-amount
-  eye+=trackPose.base-level-feet
+  const enter=clamp((pitch-.12)/.20,0,1)
+  eye+=(trackPose.base-level-feet)*(air||seated||lift>.01?1:enter*enter*(3-2*enter))
   if(air)eye+=level+feet-smoothY
  }
  try{
@@ -2282,6 +2283,9 @@ void main(){
  #ifdef HD_FOOTPRINT
   vec3 footprint=fwidth(world);
   vec3 ns=cross(dFdx(world),dFdy(world));
+  // Suppress roundoff in derivatives of distant planar faces.
+  vec3 mag=abs(ns);
+  ns*=step(vec3(max(mag.x,max(mag.y,mag.z))*.008),mag);
   float normalSq=dot(ns,ns);
   vec3 normal=(normalSq>1.e-18&&normalSq<1.e+20)?
     ns*inversesqrt(normalSq):vec3(0.,1.,0.);
@@ -2312,10 +2316,11 @@ vec2 st=vec2(wx+.613*y,wz-.826*y);
  float mottling=textureField.r-.5;
  float diffuse=textureField.g-.5;
  float amount=1.-smoothstep(30.,108.,dist);
- bool interior=d<15.03&&y>=.22&&y<42.1&&u>=0.0&&wx<(m==870.0?691.0:m==986.0?763.0:m==1100.0?880.0:966.0);
+ bool interior=d<15.03&&y>=.22&&y<42.09&&u>=-.005&&wx-.005<(m==870.0?691.0:m==986.0?763.0:m==1100.0?880.0:966.0);
  bool dining=wx>355.4&&wx<418.6&&wz>527.3&&wz<544.6&&y>1.3&&y<28.55;
 
 
+float stripe43=0.;
 float lightness=1.0;
 if(interior){
  float floorY=max(0.0,h);
@@ -2332,6 +2337,14 @@ if(interior){
  if(h<.07){
   lightness-=.075*rim;
   if(abs(h)<.018&&abs(normal.y)>.97){
+   float stripeWidth=.006;
+   #ifdef HD_FOOTPRINT
+    stripeWidth=clamp(.5*footprint.z,.004,1.8);
+   #else
+    stripeWidth=clamp(dist*.001,.006,.7);
+   #endif
+   float sd=min(abs(v-5.93),abs(v-13.92));
+   stripe43=clamp((min(sd+stripeWidth,.09)-max(sd-stripeWidth,-.09))/(2.*stripeWidth),0.,1.);
    vec2 tileCoord=vec2(u,v+15.)/1.8;
    vec2 seam=abs(fract(tileCoord+.5)-.5);
    float gap=min(seam.x,seam.y);
@@ -2364,7 +2377,7 @@ if(interior){
  }else{
   lightness-=.109*clamp(1.0-floorY*.62,0.0,1.0);
   lightness+=.032*falloff+.032*ceiling;
-  if(h>7.35&&a>142.0&&a<163.0&&c>140.0)lightness+=.52;
+  if(a>142.25&&a<162.75&&c>140.25)lightness+=.52*smoothstep(7.29,7.39,h);
   if(h>1.0&&h<3.0&&a>b*1.12&&b>91.0&&u>45.0&&u<73.0){
    lightness+=.022*diffuse+.023*mottling;
   }
@@ -2466,7 +2479,7 @@ if(y>=1.88&&y<39.72&&radius<67.5&&radius>54.0&&c>b*1.05&&b>a*1.04){
  b=b*(1.0-blend)+blend*(39.0+150.0*up*up+32.0*lobe);
  c=c*(1.0-blend)+blend*(47.0+168.0*up*up+36.0*lobe);
  grade*=.87+.21*lobe+.072*bounce;
- grade*=1.+.14*(1.-smoothstep(.006,.032,band))*wallDetail;
+ grade*=1.+.14*(1.-smoothstep(.006,.032,band))*wallDetail*wallDetail;
  float skyBand=smoothstep(.16,.82,up+.1*mottling);
  float glint=pow(max(0.,.5+.5*cos((wx-wz)*.068)),7.)*skyBand*(.35+.65*wallDetail);
  a+=glint*29.;b+=glint*25.;c+=glint*19.;
@@ -2491,7 +2504,7 @@ if(y<.45&&wz>451.0&&wz<733.0&&wx>544.0&&wx<988.0){
 a=a*grade;b=b*grade;c=c*grade;
 
 
- vec3 color=vec3(a,b,c)/255.;
+ vec3 color=mix(vec3(a,b,c)/255.,vec3(.459,.553,.525)*lightness,stripe43);
  if(!interior&&!dining){
   color*=vec3(1.037,1.009,.969);
   if(y<.2&&b>a*1.11&&b>c*1.16)color=mix(color,vec3(.52,.473,.32),clamp(.19-.52*mottling,0.,.5));
@@ -2524,7 +2537,11 @@ a=a*grade;b=b*grade;c=c*grade;
     vec2 edge=fract(uv);
     vec2 bevel=min(edge,1.-edge)*size;
     float gap=min(bevel.x,bevel.y);
-    float grout=1.-smoothstep(.001,.019,gap);
+    float width43=.01;
+    #ifdef HD_FOOTPRINT
+     width43=clamp(max(footprint.x,footprint.z)*.48,.006,.08);
+    #endif
+    float grout=(1.-smoothstep(.001,.013+width43,gap))*min(1.,.018/width43);
     float rim=smoothstep(.004,.019,gap)*(1.-smoothstep(.019,.039,gap));
     float tile=hashCell(floor(uv))-.5;
     color*=vec3(.856,.85,.842)*(1.+.133*coarse+.16*mottling+.066*diffuse+.073*fleck+.041*(detail.a-.5));
@@ -2665,6 +2682,18 @@ a=a*grade;b=b*grade;c=c*grade;
    triangle+=Math.floor(code/32)
    const flags=code%32,axis=Math.floor(flags/10),layer=flags%10-5
    for(let p=triangle*12+axis,end=p+24;p<end;p+=4)geo[p]+=.0016*layer
+  }
+ }
+ // Replace both long raised corridor stripes with filtered markings on the slab.
+ for(let j=0;j<geo.length;j+=12){
+  const y=V[j+1],z=V[j+2]
+  if(y<.23||y>42.1||z<850||z>1230||V[j+5]!==y||V[j+9]!==y)continue
+  if(V[j+3]===0x868d75&&floors.some(f=>Math.abs(y-f-.017)<.0002)){
+   for(let t=0;t<3;t++)geo[j+4+t]=geo[j+8+t]=geo[j+t]
+  }
+  // Separate soffits from the slab above even at grazing angles.
+  if(floors.some((f,i)=>i&&Math.abs(y-f+.646)<.0002)){
+   for(let t=1;t<12;t+=4)geo[j+t]-=.021
   }
  }
  for(let i=3;i<geo.length;i+=4)if(geo[i]<0){let t=texFaces[-geo[i]],uv=t[1][((i-3)/4)%3];geo[i]=-16-Math.round(uv[0])-Math.round(uv[1])*2048}
@@ -2823,8 +2852,9 @@ gl.activeTexture(gl.TEXTURE0)
   gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.vertexAttribPointer(a,4,gl.FLOAT,false,0,0)
  for(let [start,end] of ranges)gl.drawArrays(gl.TRIANGLES,start/4,(end-start)/4)
  if(walking&&trackPose){
-  trackDraw(trackPose,[cx,eye,cz,0],[cos(angle),sin(angle),sin(pitch),cos(pitch)],[2*f/w,2*f/h,.33,trackPose.full?0:1],program)
+  if(trackDraw(trackPose,[cx,eye,cz,0],[cos(angle),sin(angle),sin(pitch),cos(pitch)],[2*f/w,2*f/h,.33,trackPose.full?0:1],program))
    stamp38(Track36.ready?'高清绘制':'首显')
+  else if(Track36.ready)textureIssue43()
   gl.enableVertexAttribArray(a)
  }
  if(walking&&renderedBody){
@@ -2851,7 +2881,7 @@ try{
  const gl=canvas.getContext('webgl',{antialias:!window.yc9SafeMode,alpha:false,preserveDrawingBuffer:false,powerPreference:window.yc9SafeMode?'default':'high-performance'})||canvas.getContext('webgl',{antialias:false,alpha:false})
  if(gl){
  gpu=gpuStart(gl)
- canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fallback();schedule()})
+ canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();trackDraw=null;fallback();schedule();ensureTrack()})
  }
 }catch(e){console.warn(e)}
 function fallback(){
@@ -3440,14 +3470,19 @@ function fitting(){
  }catch(e){console.warn(e)}
  g.clearRect(0,0,W,H)
  g.fillStyle='#21564c';g.textAlign='center';g.font='22px sans-serif'
- g.fillText('预览需要 WebGL，请开启硬件加速',W/2,H/2)
+ textureIssue43();g.fillText('预览未显示，请点击重试',W/2,H/2)
 
+}
+function textureIssue43(){
+ for(const id of ['#wardrobeStatus','#trackStatus']){
+  const e=$(id);e.hidden=false;e.textContent='角色纹理未显示 · 点击重试'
+ }
 }
 let loadingTrack=false
 const times38={}
 let switchClock=0
 function allowed41(){
- student.kit=student.girl?(student.kit==='formal'?'formal':'polo'):'tracksuit'
+ if(!swatches.includes(student.kit))student.kit='tracksuit'
 }
 allowed41()
 function stamp38(key){
@@ -3455,7 +3490,7 @@ function stamp38(key){
  times38[key]=((performance.now()-switchClock)/1000).toFixed(2)+'s'
  const el=$('#timing38')
  el.hidden=false
- el.textContent='v42 '+(student.girl?(student.kit==='formal'?'gf':'gp'):'bt')+(switchClock?' 换装':'')+' · '+Object.entries(times38).map(([k,v])=>k+' '+v).join(' · ')
+ el.textContent='v44 '+((student.girl?'g':'b')+student.kit[0])+(switchClock?' 换装':'')+' · '+Object.entries(times38).map(([k,v])=>k+' '+v).join(' · ')
 }
 let selectedKit=''
 function ensureTrack(retry=false){
@@ -3469,7 +3504,7 @@ function ensureTrack(retry=false){
   selectedKit=selection;loadingTrack=false;Track36.select(student)
  }
  const status=$('#trackStatus')
- status.hidden=!Track36.active(student)||Track36.ready
+ status.hidden=!Track36.active(student)||(Track36.ready&&!!trackDraw&&!!gpu)
  if(status.hidden||loadingTrack||typeof Image==='undefined')return
  if(!gpu||!trackDraw){status.textContent='WebGL 不可用 · 点此尝试兼容模式';return}
  if(Track36.failed&&!retry)return
@@ -3477,27 +3512,30 @@ function ensureTrack(retry=false){
  status.textContent='正在加载高清校服 · 可先走动'
  Track36.load(()=>{
   loadingTrack=false
-  status.hidden=!Track36.active(student)||Track36.ready
+  status.hidden=!Track36.active(student)||(Track36.ready&&!!trackDraw&&!!gpu)
   if(Track36.failed)status.textContent='高清人物加载失败 · 点击重试'
   else {stamp38('解码');startDemo?.()}
   refreshStudent();schedule()
  },(percent,fast)=>{
-  status.textContent=(fast?'正在载入角色':'正在加载高清校服')+' · '+percent+'%'
+  status.textContent=(fast?'载入校服':Track36.visible?'可先走动 · 高清':'载入高清校服')+' '+percent+'%'
+  status.style.setProperty('--progress',percent+'%')
   if(percent===0&&!fast&&Track36.visible){schedule();if(outfitDialog.open)fitting()}
-  if(!Track36.visible&&outfitDialog.open&&percent%5===0)fitting()
+  if(!Track36.visible&&outfitDialog.open&&percent===0)fitting()
   $('#wardrobeStatus').textContent=status.textContent
  })
 }
 $('#wardrobeStatus').onclick=$('#trackStatus').onclick=()=>{
  if(!gpu||!trackDraw){const u=new URL(location.href);u.searchParams.set('safe','1');u.searchParams.set('yc9rev',Date.now());location.replace(u.href);return}
+ if(Track36.ready){Track36.rebind();$('#trackStatus').hidden=$('#wardrobeStatus').hidden=true;schedule();if(outfitDialog.open)fitting();return}
  if(Track36.failed)ensureTrack(true)
 }
 window.addEventListener?.('online',()=>{
  if(!gpu||!trackDraw){const u=new URL(location.href);u.searchParams.set('safe','1');u.searchParams.set('yc9rev',Date.now());location.replace(u.href);return}
+ if(Track36.ready){Track36.rebind();$('#trackStatus').hidden=$('#wardrobeStatus').hidden=true;schedule();if(outfitDialog.open)fitting();return}
  if(Track36.failed)ensureTrack(true)
 })
 function refreshStudent(){
- for(const k of swatches)$('#'+k).hidden=student.girl?k==='tracksuit':k!=='tracksuit'
+ for(const k of swatches)$('#'+k).hidden=false
  $('#front').hidden=!student.third
  $('#duck').hidden=!Track36.active(student)
  $('#feetView').hidden=!Track36.active(student)
@@ -3528,6 +3566,7 @@ function showOutfit(){
  fittingAngle=Math.PI;outfitDialog.showModal();ensureTrack();refreshStudent()
 }
 $('#switchView').onclick=switchView
+outfitDialog.onclose=Track36.closeFit
 $('#dress').onclick=showOutfit
 $('#outfitDone').onclick=()=>{outfitDialog.close();window.yc9Check?.()}
 $('#boy').onclick=()=>changeStudent({girl:false})
