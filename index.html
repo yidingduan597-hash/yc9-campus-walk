@@ -66,6 +66,26 @@ nav.panel{flex-wrap:nowrap;justify-content:flex-start;max-width:94vw}nav button{
 #front{margin-top:5px;width:100%;background:#e2efe9;color:#19584c;padding:6px;border-radius:8px;font-size:12px}
 nav.tucked{opacity:0;pointer-events:none}nav.tucked:focus-within{opacity:1;pointer-events:auto}
 @media(max-height:420px){#front{position:fixed;top:54px;left:176px;width:88px}}
+</style><script>
+(()=>{try{
+ if(typeof DecompressionStream!=='function'||typeof Blob.prototype.stream!=='function')return
+ const q=new URLSearchParams(location.search),view=q.get('view'),names={"bt": "bt-3e9a89e77d43.bin", "gp": "gp-f99f6357c063.bin", "gf": "gf-50315346518e.bin", "bp": "bp-fd8690ddba12.bin", "bf": "bf-1a301378795f.bin", "gt": "gt-b287eee5a158.bin"}
+ let id=q.get('kit')
+ if(!Object.hasOwnProperty.call(names,id)){
+  let p={}
+  try{p=JSON.parse(localStorage.getItem('yc9.student.v1'))||{}}catch{}
+  id=['motion','bench','stairs','run','down','back','front','closet'].includes(view)?'bt':(p.girl?'g':'b')+({formal:'f',polo:'p'}[p.kit]||'t')
+ }
+ const url='./'+names[id],ctl=new AbortController()
+ const response=fetch(url,{signal:ctl.signal,cache:q.get('timing')==='cold'?'reload':'force-cache',credentials:'omit',referrerPolicy:'no-referrer',priority:'low'}).catch(()=>null)
+ window.early44={url,ctl,response}
+}catch{}})()
+</script><style>
+#trackStatus{font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;background:#fffefaee;box-shadow:0 3px 16px #102a2921}
+#trackStatus:after{content:"";display:block;position:absolute;left:0;bottom:0;height:3px;width:var(--progress,0%);background:#11765f;transition:width .2s}
+#closet button:focus-visible{outline:3px solid #d89146;outline-offset:2px}
+@media(max-width:680px){#trackStatus{top:auto;bottom:calc(11rem + env(safe-area-inset-bottom,0px));font-size:12px;padding:7px 11px;max-width:92vw}#closet .uniforms button{min-height:38px}#closet .chooseOutfit{max-height:86dvh;overflow:auto}}
+@media(max-height:480px){#trackStatus{bottom:58px;top:auto;font-size:11px;padding:6px 10px}}
 </style></head><body>
 <div id="scene"><canvas></canvas><div id="labels"></div></div>
 <header><small>YINCHUAN  /  NO. 9 HIGH SCHOOL</small><h1>银川九中<i>本部</i></h1><div id="sub"></div></header>
@@ -80,7 +100,7 @@ nav.tucked{opacity:0;pointer-events:none}nav.tucked:focus-within{opacity:1;point
 
 <output id="revNotice" hidden style="position:fixed;top:14%;left:50%;transform:translateX(-50%);background:white;color:#184838;padding:6px;z-index:60;pointer-events:none"></output><div id="busy" role="status">正在打开校园…</div>
 <div class="hint">左键旋转　 ·　 右键平移　 ·　 滚轮缩放　 ·　 双击聚焦</div><nav class="panel"></nav>
-<dialog><h2>银川九中 · 校园漫游</h2><p>依据校园平面图、照片和回忆制作的非官方三维漫游。可以走进教室、登上看台，也可以鸟瞰全校。</p><p>从东门沿林荫道走到钟楼，或用底部地点栏直达教学楼、操场和体育馆。点「换装」可选男生运动服、女生夏季短袖或女生西装，拖动预览能看正背面。两套女生校服各自使用完整模型。角色先显示同款预览，高清纹理加载时可以继续走动。离线后恢复网络可点重试。</p><p>部分空间根据照片推测建模。若感到不适，请先停止体验。</p><p>四栋教学楼均可走到五楼。进楼后，沿左侧楼梯走到半层平台，向右转身，走另一跑回到走廊。二楼可走连廊。</p><p>食堂有三层。从正门进去右转，沿窗走到底，从左侧梯段上楼，半层折返。体育馆南门可以进球场，东侧有室内外看台。按 V 低头看脚步，再按一次平视，走上台阶时按住 Shift 可加速，空格可跳上台阶。</p><p>WASD 移动，鼠标拖动或方向键转头，按住移动键和 Shift 助跑，再按空格能跳得更高。手机上可一指按住方向，另一指点跳跃，加快移动速度可助跑。用滑块或 [ ] 调速，B 切换步伐起伏。按 C 切换第一、第三人称，第三人称按 R 看正面，U 选择角色和校服。走近课椅、餐凳、琴凳或长椅，按 E 坐下或起身。贴近桌椅后按住前进并跳跃，可以跳上桌面或座面。手机可同时按方向和跳跃。</p><p>按 G 打开 Blender 取景集。右上角「画质与减晕」可调视野与转头灵敏度。平稳模式下可用左右方向键分段转身。默认关闭步伐起伏，转头时若有卡顿，可以选择流畅。</p><p>底栏可横向滚动切换地点。F 切换鸟瞰，Esc 返回全景。鸟瞰时左键旋转、右键平移、滚轮缩放。</p><button class="on" id="close">继续浏览</button></dialog>
+<dialog><h2>银川九中 · 校园漫游</h2><p>依据校园平面图、照片和回忆制作的非官方三维漫游。可以走进教室、登上看台，也可以鸟瞰全校。</p><p>从东门沿林荫道走到钟楼，或用底部地点栏直达教学楼、操场和体育馆。点「换装」可选男女生各三套校服，包括运动服、夏季短袖和西装制服，拖动预览能看正背面。六套校服各自使用完整模型。角色先显示同款预览，高清纹理加载时可以继续走动。离线后恢复网络可点重试。</p><p>部分空间根据照片推测建模。若感到不适，请先停止体验。</p><p>四栋教学楼均可走到五楼。进楼后，沿左侧楼梯走到半层平台，向右转身，走另一跑回到走廊。二楼可走连廊。</p><p>食堂有三层。从正门进去右转，沿窗走到底，从左侧梯段上楼，半层折返。体育馆南门可以进球场，东侧有室内外看台。按 V 低头看脚步，再按一次平视，走上台阶时按住 Shift 可加速，空格可跳上台阶。</p><p>WASD 移动，鼠标拖动或方向键转头，按住移动键和 Shift 助跑，再按空格能跳得更高。手机上可一指按住方向，另一指点跳跃，加快移动速度可助跑。用滑块或 [ ] 调速，B 切换步伐起伏。按 C 切换第一、第三人称，第三人称按 R 看正面，U 选择角色和校服。走近课椅、餐凳、琴凳或长椅，按 E 坐下或起身。贴近桌椅后按住前进并跳跃，可以跳上桌面或座面。手机可同时按方向和跳跃。</p><p>按 G 打开 Blender 取景集。右上角「画质与减晕」可调视野与转头灵敏度。平稳模式下可用左右方向键分段转身。默认关闭步伐起伏，转头时若有卡顿，可以选择流畅。</p><p>底栏可横向滚动切换地点。F 切换鸟瞰，Esc 返回全景。鸟瞰时左键旋转、右键平移、滚轮缩放。</p><button class="on" id="close">继续浏览</button></dialog>
 <div id="aim" hidden></div>
 <dialog id="options" aria-labelledby="displayTitle">
 <h2 id="displayTitle">画质与减晕</h2>
@@ -100,7 +120,7 @@ nav.tucked{opacity:0;pointer-events:none}nav.tucked:focus-within{opacity:1;point
 </dialog>
 <dialog id="closet" aria-labelledby="closetTitle">
 <div class="fitting"><canvas id="mirror" width="420" height="840" aria-label="校服预览，左右拖动可旋转"></canvas><div><button id="reverse">↻ 翻面</button><button id="detail">近看</button></div></div>
-<div class="chooseOutfit"><small>银川九中　/　校园漫游 · V42</small><h2 id="closetTitle">我的校服</h2>
+<div class="chooseOutfit"><small>银川九中　/　校园漫游 · V44</small><h2 id="closetTitle">我的校服</h2>
 <div class="pair"><button id="boy">男生</button><button id="girl">女生</button></div>
 <button id="wardrobeStatus" type="button" hidden></button><div class="uniforms"><button id="tracksuit">日常运动服</button><button id="polo" hidden>夏季短袖</button><button id="formal" hidden>西装制服</button></div>
 <button id="outfitDone">回到校园</button></div></dialog>
