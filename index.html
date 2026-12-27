@@ -80,7 +80,7 @@ nav.tucked{opacity:0;pointer-events:none}nav.tucked:focus-within{opacity:1;point
 
 <div id="busy" role="status">正在打开校园…</div>
 <div class="hint">左键旋转　 ·　 右键平移　 ·　 滚轮缩放　 ·　 双击聚焦</div><nav class="panel"></nav>
-<dialog><h2>银川九中 · 校园漫游</h2><p>非官方校园复原。部分空间根据照片推测建模。若感到不适，请先停止体验。</p><p>四栋教学楼均可走到五楼。进楼后，沿左侧楼梯走到半层平台，向右转身，走另一跑回到走廊。二楼可走连廊。</p><p>食堂有三层。从正门进去右转，沿窗走到底，从左侧梯段上楼，半层折返。体育馆南门可以进球场，东侧有室内外看台。按 V 低头看脚步，再按一次平视，走上台阶时按住 Shift 可加速，空格可跳上台阶。</p><p>WASD 移动，鼠标拖动或方向键转头，按住移动键和 Shift 助跑，再按空格能跳得更高。手机上可一指按住方向，另一指点跳跃，加快移动速度可助跑。用滑块或 [ ] 调速，B 切换步伐起伏。按 C 切换第一、第三人称，第三人称按 R 看正面，U 选择角色和校服。走近课椅、餐凳、琴凳或长椅，按 E 坐下或起身。贴近桌椅后按住前进并跳跃，可以跳上桌面或座面。手机可同时按方向和跳跃。</p><p>按 G 打开 Blender 取景集。右上角「画质与减晕」可调视野与转头灵敏度。平稳模式下可用左右方向键分段转身。默认关闭步伐起伏，转头时若有卡顿，可以选择流畅。</p><p>底栏可横向滚动切换地点。F 切换鸟瞰，Esc 返回全景。鸟瞰时左键旋转、右键平移、滚轮缩放。</p><button class="on" id="close">继续浏览</button></dialog>
+<dialog><h2>银川九中 · 校园漫游</h2><p>非官方校园复原。</p><p>从东门沿林荫道走到钟楼，或用底部地点栏直达教学楼、操场和体育馆。点「换装」可选男生运动服、女生夏季短袖或女生西装，拖动预览能看正背面。角色先显示同款预览，高清纹理加载时可以继续走动。离线后恢复网络可点重试。</p><p>部分空间根据照片推测建模。若感到不适，请先停止体验。</p><p>四栋教学楼均可走到五楼。进楼后，沿左侧楼梯走到半层平台，向右转身，走另一跑回到走廊。二楼可走连廊。</p><p>食堂有三层。从正门进去右转，沿窗走到底，从左侧梯段上楼，半层折返。体育馆南门可以进球场，东侧有室内外看台。按 V 低头看脚步，再按一次平视，走上台阶时按住 Shift 可加速，空格可跳上台阶。</p><p>WASD 移动，鼠标拖动或方向键转头，按住移动键和 Shift 助跑，再按空格能跳得更高。手机上可一指按住方向，另一指点跳跃，加快移动速度可助跑。用滑块或 [ ] 调速，B 切换步伐起伏。按 C 切换第一、第三人称，第三人称按 R 看正面，U 选择角色和校服。走近课椅、餐凳、琴凳或长椅，按 E 坐下或起身。贴近桌椅后按住前进并跳跃，可以跳上桌面或座面。手机可同时按方向和跳跃。</p><p>按 G 打开 Blender 取景集。右上角「画质与减晕」可调视野与转头灵敏度。平稳模式下可用左右方向键分段转身。默认关闭步伐起伏，转头时若有卡顿，可以选择流畅。</p><p>底栏可横向滚动切换地点。F 切换鸟瞰，Esc 返回全景。鸟瞰时左键旋转、右键平移、滚轮缩放。</p><button class="on" id="close">继续浏览</button></dialog>
 <div id="aim" hidden></div>
 <dialog id="options" aria-labelledby="displayTitle">
 <h2 id="displayTitle">画质与减晕</h2>
@@ -102,7 +102,7 @@ nav.tucked{opacity:0;pointer-events:none}nav.tucked:focus-within{opacity:1;point
 <div class="fitting"><canvas id="mirror" width="420" height="840" aria-label="校服预览，左右拖动可旋转"></canvas><div><button id="reverse">↻ 翻面</button><button id="detail">近看</button></div></div>
 <div class="chooseOutfit"><small>银川九中　/　校园漫游</small><h2 id="closetTitle">我的校服</h2>
 <div class="pair"><button id="boy">男生</button><button id="girl">女生</button></div>
-<div class="uniforms"><button id="tracksuit">日常运动服</button><button id="polo">夏季短袖</button><button id="formal">西装制服</button></div>
+<button id="wardrobeStatus" type="button" hidden></button><div class="uniforms"><button id="tracksuit">日常运动服</button><button id="polo">夏季短袖</button><button id="formal">西装制服</button></div>
 <button id="outfitDone">回到校园</button></div></dialog>
 
 <style>
@@ -115,10 +115,10 @@ nav.tucked{opacity:0;pointer-events:none}nav.tucked:focus-within{opacity:1;point
 <!-- Pages embeds our static collision cache and both game sources. Local copies load them from disk. -->
 <style>
 #duck,#feetView{margin-top:6px;padding:7px 10px;color:#165f50;background:#eff7f3;border-radius:9px;font-size:13px;width:100%}
-#trackStatus{position:fixed;z-index:20;top:5%;left:50%;transform:translateX(-50%);font-size:14px;border-radius:12px;padding:10px 16px;color:#134c41;background:#fffff8}
+.uniforms button[hidden],#wardrobeStatus[hidden]{display:none!important}#wardrobeStatus{font-size:12px;padding:5px;color:#17604e}#trackStatus{position:fixed;z-index:20;top:5%;left:50%;transform:translateX(-50%);font-size:14px;border-radius:12px;padding:10px 16px;color:#134c41;background:#fffff8}
 @media(min-width:760px) and (min-height:600px){#closet{width:min(750px,89vw);grid-template-columns:52% 48%}#closet #mirror{height:min(680px,78dvh)}.chooseOutfit{align-self:center}}
 </style>
-<output id="timing38" hidden style="position:fixed;z-index:40;top:16%;left:1%;background:white;color:#134c41;font:12px sans-serif;padding:5px;pointer-events:none"></output><button id="trackStatus" type="button" hidden>正在加载男生运动服…</button>
+<output id="timing38" hidden style="position:fixed;z-index:40;top:16%;left:1%;background:white;color:#134c41;font:12px sans-serif;padding:5px;pointer-events:none"></output><button id="trackStatus" type="button" hidden>正在载入角色…</button>
 <script type="text/plain" id="campus-source">
 "use strict";
 {% include_relative scene-cache.js %}
