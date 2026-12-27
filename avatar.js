@@ -1084,7 +1084,16 @@ const Track36=(()=>{
   async function geometry(){
    if(typeof DecompressionStream!=='function')return raw()
    const buffers=[]
-   for(let i=0;i<parts.length;i++)buffers.push(await read41(k,parts[i],signal,n=>advance(i,n)))
+   // Keep the second slot productive after the texture finishes. The shared
+   // scheduler caps all parts and garments together, including retries.
+   let next=0
+   async function lane(){
+    while(next<parts.length){
+     const i=next++
+     buffers[i]=await read41(k,parts[i],signal,n=>advance(i,n))
+    }
+   }
+   await Promise.all([lane(),lane()])
    try{return await unpack(buffers,m)}catch(err){
     if(signal.aborted)throw err
     loaded.fill(0,0,parts.length)
@@ -1100,7 +1109,7 @@ const Track36=(()=>{
  }
  function request41(k,fast,cb){
   const cache=fast?drafts:resident41,tag=(fast?'L':'H')+k
-  if(cache.has(k)){cb(1);return Promise.resolve(cache.get(k))}
+  if(cache.has(k)&&!(fast&&resident41.has(k))){cb(1);return Promise.resolve(cache.get(k))}
   if(fast&&resident41.has(k)){cb(1);return Promise.resolve(resident41.get(k))}
   if(jobs.has(tag)){const j=jobs.get(tag);j.cb=cb;cb(j.n);return j.promise}
   const j={ctl:new AbortController(),cb,n:0}
@@ -1120,11 +1129,24 @@ const Track36=(()=>{
   async function pair(fast){
    let last=-1
    const amounts=keys.map(()=>0)
-   const [body,head]=await Promise.all(keys.map((k,i)=>request41(k,fast,n=>{
+   // Load the shared face first in the scheduling queue. Always present
+   // the chosen garment with its own head, even during a rapid switch.
+   const pending=[]
+   for(let i=keys.length-1;i>=0;i--){
+    const k=keys[i]
+    pending[i]=request41(k,fast,n=>{
     amounts[i]=n
     const p=Math.min(99,Math.floor(100*amounts.reduce((x,y)=>x+y)/keys.length))
     if(ticket===generation&&p!==last){last=p;progress(p,fast)}
-   })))
+    }).then(part=>{
+     if(!fast&&ticket===generation&&keys.length===2&&data?.draft){
+      if(i===1&&part!==data.head)data={...data,head:part}
+      if(i===0&&part.bin!==data.bin)data={...part,head:data.head,draft:true}
+     }
+     return part
+    })
+   }
+   const [body,head]=await Promise.all(pending)
    if(ticket!==generation)return
    data=head?{...body,head,draft:fast}:body
    if(fast)progress(0,false)
