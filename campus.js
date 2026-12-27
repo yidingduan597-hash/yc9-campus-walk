@@ -2140,7 +2140,7 @@ float lid=-f-1.; photo=f< -8.?vec3((vec2(mod(-f-16.,2048.),floor((-f-16.)/2048.)
  varying float haze;
  varying highp float eyeDepth;
 float tap(vec2 uv,vec4 decode,float ref){
- return smoothstep(-.22,.22,dot(texture2D(lightMap,uv),decode)-ref);
+ return smoothstep(-.27,.27,dot(texture2D(lightMap,uv),decode)-ref);
 }
 // B-spline weights keep the shadow continuous when crossing a shadow texel.
 float filteredVisibility(vec2 uv,vec4 key,float ref){
@@ -2278,7 +2278,7 @@ void main(){
  if(leafUV.z>.5){
   coverage=smoothstep(.17,.74,sampleLeaf.a);
   if(coverage<(viewMode.x>.5?.018:.45))discard;
- } float s=visibility();if(drawingStudent){gl_FragColor=vec4(rgb*(1.-.32*s)+.018*s,1.);return;}vec3 sourceColor=leafUV.z>.5?sampleLeaf.rgb/max(sampleLeaf.a,.01):rgb; vec3 texel=texture2D(atlas,photo.xy).rgb;float shadow=s;if(photo.z>.5){sourceColor=texel;shadow*=.32;}float X=world.x-620.;float Z=world.z-680.;float y=world.y;float dist=proj.z>0.?max(.01,eyeDepth):250.;float a=sourceColor.r*255.;float b=sourceColor.g*255.;float c=sourceColor.b*255.;
+ } float s=visibility();if(drawingStudent){gl_FragColor=vec4(rgb*(1.-.32*s)+.018*s,1.);return;}vec3 sourceColor=leafUV.z>.5?sampleLeaf.rgb/max(sampleLeaf.a,.01):rgb; vec3 texel=texture2D(atlas,photo.xy).rgb;float shadow=s*mix(1.,.76,smoothstep(70.,220.,eyeDepth));if(photo.z>.5){sourceColor=texel;shadow*=.32;}float X=world.x-620.;float Z=world.z-680.;float y=world.y;float dist=proj.z>0.?max(.01,eyeDepth):250.;float a=sourceColor.r*255.;float b=sourceColor.g*255.;float c=sourceColor.b*255.;
  #ifdef HD_FOOTPRINT
   vec3 footprint=fwidth(world);
   vec3 ns=cross(dFdx(world),dFdy(world));
@@ -2289,8 +2289,8 @@ void main(){
   vec2 fieldOffset=max(abs(world.xz-vec2(819.,344.))-vec2(0.,92.),vec2(0.));
   if((world.y<.39&&dot(fieldOffset,fieldOffset)<16129.)||
      (world.y<.26&&abs(normal.y)>.96))normal=vec3(0.,1.,0.);
-  float pavingDetail=1.-smoothstep(.022,.18,max(footprint.x,footprint.z));
-  float wallDetail=1.-smoothstep(.011,.095,max(footprint.y,.46*(footprint.x+footprint.z)));
+  float pavingDetail=1.-smoothstep(.016,.095,max(footprint.x,footprint.z));
+  float wallDetail=1.-smoothstep(.009,.062,max(footprint.y,.46*(footprint.x+footprint.z)));
  #else
  vec3 normal=vec3(0.,1.,0.);  float pavingDetail=1.-smoothstep(17.,68.,dist);
   float wallDetail=1.-smoothstep(13.,56.,dist);
@@ -2311,7 +2311,7 @@ vec2 st=vec2(wx+.613*y,wz-.826*y);
  float grain=(detail.a-.5)*.115*fade;
  float mottling=textureField.r-.5;
  float diffuse=textureField.g-.5;
- float amount=1.-smoothstep(38.,130.,dist);
+ float amount=1.-smoothstep(30.,108.,dist);
  bool interior=d<15.03&&y>=.22&&y<42.1&&u>=0.0&&wx<(m==870.0?691.0:m==986.0?763.0:m==1100.0?880.0:966.0);
  bool dining=wx>355.4&&wx<418.6&&wz>527.3&&wz<544.6&&y>1.3&&y<28.55;
 
@@ -2468,7 +2468,7 @@ if(y>=1.88&&y<39.72&&radius<67.5&&radius>54.0&&c>b*1.05&&b>a*1.04){
  grade*=.87+.21*lobe+.072*bounce;
  grade*=1.+.14*(1.-smoothstep(.006,.032,band))*wallDetail;
  float skyBand=smoothstep(.16,.82,up+.1*mottling);
- float glint=pow(max(0.,.5+.5*cos((wx-wz)*.068)),7.)*skyBand;
+ float glint=pow(max(0.,.5+.5*cos((wx-wz)*.068)),7.)*skyBand*(.35+.65*wallDetail);
  a+=glint*29.;b+=glint*25.;c+=glint*19.;
  if(y<10.5)grade*=.68+.03*y;
 }
@@ -2547,15 +2547,15 @@ a=a*grade;b=b*grade;c=c*grade;
     vec3 gn=normalize(vec3(wx-310.,(y-1.)*.65,wz-741.));
     vec3 r=reflect(look,gn);
     float pane=hashCell(vec2(floor(atan(gn.z,gn.x)*17.825),floor((y-1.89)/10.35)));
-    r.y+=(pane-.5)*.047;
+    pane=mix(.5,pane,1.-smoothstep(60.,180.,dist));r.y+=(pane-.5)*.038;
     vec3 env=skylight(r);
-    env=mix(vec3(.115,.164,.183)+.071*diffuse,env,smoothstep(.056,.092,r.y+.017*diffuse));
+    env=mix(vec3(.115,.164,.183)+.071*diffuse,env,smoothstep(.023,.132,r.y+.017*diffuse));
     vec3 glazing=color*vec3(.695,.769,.841);
     color=mix(glazing,env*vec3(.77,.866,.943),.24+.117*pane+.13*pow(1.-abs(dot(gn,look)),3.));
-    color+=.11*pow(max(dot(r,sun),0.),52.);
+    color+=.09*pow(max(dot(r,sun),0.),42.)*(.28+.72*wallDetail);
     color*=.9+.15*smoothstep(1.95,12.,y);
   }else if(!(wx>637.9&&wx<695.1&&abs(wz-347.)<77.2&&y<14.6)&&y>1.&&rgb.b>rgb.r*1.18&&rgb.g>rgb.r*1.09&&rgb.r<.48&&photo.z<.5&&!green){
-    color=mix(color,skylight(reflection)*vec3(.54,.64,.73),.17+.34*smoothstep(-.02,.22,reflection.y));
+    color=mix(color,skylight(reflection)*vec3(.54,.64,.73),.16+(.16+.15*wallDetail)*smoothstep(-.09,.29,reflection.y));
   }
   if(y>.29&&y<14.&&rgb.r>.37&&rgb.r<.51&&rgb.r>rgb.g*1.12&&abs(normal.y)<.62){
    float trunk=texture2D(material,vec2(wx+wz,y*.165)*.49).g-.5;
@@ -2848,7 +2848,7 @@ gl.activeTexture(gl.TEXTURE0)
 const $=s=>document.querySelector(s),scene=$('#scene'),nav=$('nav'),labels=$('#labels')
 let canvas=$('canvas'),gpu,ctx
 try{
- const gl=window.yc9SafeMode?null:canvas.getContext('webgl',{antialias:true,alpha:false,preserveDrawingBuffer:false,powerPreference:'high-performance'})
+ const gl=canvas.getContext('webgl',{antialias:!window.yc9SafeMode,alpha:false,preserveDrawingBuffer:false,powerPreference:window.yc9SafeMode?'default':'high-performance'})||canvas.getContext('webgl',{antialias:false,alpha:false})
  if(gl){
  gpu=gpuStart(gl)
  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fallback();schedule()})
@@ -3426,7 +3426,7 @@ function tick(t){
 $('#walk').onclick=()=>walking?choose(active):walk(spot)
 // Orthographic fitting room, with its own depth buffer even on software devices.
 const outfitDialog=$('#closet'),swatches=['tracksuit','polo','formal']
-let fittingAngle=Math.PI-.12,portrait=false
+let fittingAngle=Math.PI,portrait=false
 function fitting(){
  const canvas=$('#mirror'),g=canvas.getContext('2d'),W=canvas.width,H=canvas.height
  if(!g?.putImageData)return
@@ -3435,29 +3435,13 @@ function fitting(){
   g.fillText($('#trackStatus').textContent,W/2,H/2)
   return
  }
- if(Track36.active(student)&&Track36.fit(canvas,fittingAngle,portrait)){stamp38(Track36.ready?'高清绘制':'首显');return}
- const mesh=buildStudent({...student,full:true,base:0,x:0,z:0,yaw:fittingAngle,walk:0,phase:0,run:0,side:0,forward:1,jumping:0,seat:0})
- const pic=g.createImageData(W,H),px=new Uint32Array(pic.data.buffer),depth=new Float32Array(W*H).fill(-10)
- const scale=portrait?.756:.226
- for(let i=0;i<mesh.length;i+=4){mesh[i]=W/2+mesh[i]*H*scale;mesh[i+1]=H*(.042+(4.05-mesh[i+1])*scale)}
- for(let i=0;i<mesh.length;i+=12){
-  const x=mesh[i],y=mesh[i+1],X=mesh[i+4],Y=mesh[i+5],U=mesh[i+8],T=mesh[i+9]
-  const d=(X-x)*(T-y)-(U-x)*(Y-y)
-  if(Math.abs(d)<.001)continue
-  const l=Math.max(0,Math.ceil(Math.min(x,X,U))),r=Math.min(W-1,Math.max(x,X,U))
-  const bottom=Math.min(H-1,Math.max(y,Y,T))
-  for(let j=Math.max(0,Math.ceil(Math.min(y,Y,T)));j<=bottom;j++)for(let k=l;k<=r;k++){
-   const a=((k-x)*(T-y)-(j-y)*(U-x))/d,b=((j-y)*(X-x)-(k-x)*(Y-y))/d,c=1-a-b
-   if(a<0||b<0||c<0)continue
-   const index=j*W+k,z=mesh[i+2]*c+mesh[i+6]*a+mesh[i+10]*b
-   if(z<=depth[index])continue
-   depth[index]=z
-   const p=mesh[i+3],q=mesh[i+7],r=mesh[i+11]
-   const blend=shift=>Math.round(((p>>shift)&255)*c+((q>>shift)&255)*a+((r>>shift)&255)*b)
-   px[index]=blend(0)|(blend(8)<<8)|(blend(16)<<16)|0xff000000
-  }
- }
- g.putImageData(pic,0,0)
+ try{
+  if(Track36.fit(canvas,fittingAngle,portrait)){stamp38(Track36.ready?'高清绘制':'首显');return}
+ }catch(e){console.warn(e)}
+ g.clearRect(0,0,W,H)
+ g.fillStyle='#21564c';g.textAlign='center';g.font='22px sans-serif'
+ g.fillText('预览需要 WebGL，请开启硬件加速',W/2,H/2)
+
 }
 let loadingTrack=false
 const times38={}
@@ -3471,7 +3455,7 @@ function stamp38(key){
  times38[key]=((performance.now()-switchClock)/1000).toFixed(2)+'s'
  const el=$('#timing38')
  el.hidden=false
- el.textContent='v41 '+(student.girl?(student.kit==='formal'?'gf':'gp'):'bt')+(switchClock?' 换装':'')+' · '+Object.entries(times38).map(([k,v])=>k+' '+v).join(' · ')
+ el.textContent='v42 '+(student.girl?(student.kit==='formal'?'gf':'gp'):'bt')+(switchClock?' 换装':'')+' · '+Object.entries(times38).map(([k,v])=>k+' '+v).join(' · ')
 }
 let selectedKit=''
 function ensureTrack(retry=false){
@@ -3487,7 +3471,7 @@ function ensureTrack(retry=false){
  const status=$('#trackStatus')
  status.hidden=!Track36.active(student)||Track36.ready
  if(status.hidden||loadingTrack||typeof Image==='undefined')return
- if(!gpu||!trackDraw){status.textContent='高清人物需要 WebGL，请开启硬件加速';return}
+ if(!gpu||!trackDraw){status.textContent='WebGL 不可用 · 点此尝试兼容模式';return}
  if(Track36.failed&&!retry)return
  loadingTrack=true
  status.textContent='正在加载高清校服 · 可先走动'
@@ -3504,8 +3488,14 @@ function ensureTrack(retry=false){
   $('#wardrobeStatus').textContent=status.textContent
  })
 }
-$('#wardrobeStatus').onclick=$('#trackStatus').onclick=()=>{if(Track36.failed)ensureTrack(true)}
-window.addEventListener?.('online',()=>{if(Track36.failed)ensureTrack(true)})
+$('#wardrobeStatus').onclick=$('#trackStatus').onclick=()=>{
+ if(!gpu||!trackDraw){const u=new URL(location.href);u.searchParams.set('safe','1');u.searchParams.set('yc9rev',Date.now());location.replace(u.href);return}
+ if(Track36.failed)ensureTrack(true)
+}
+window.addEventListener?.('online',()=>{
+ if(!gpu||!trackDraw){const u=new URL(location.href);u.searchParams.set('safe','1');u.searchParams.set('yc9rev',Date.now());location.replace(u.href);return}
+ if(Track36.failed)ensureTrack(true)
+})
 function refreshStudent(){
  for(const k of swatches)$('#'+k).hidden=student.girl?k==='tracksuit':k!=='tracksuit'
  $('#front').hidden=!student.third
@@ -3533,12 +3523,13 @@ function faceView(){stopLook();boom=0;pitch=0;frontView=!frontView;refreshStuden
 $('#front').onclick=faceView
 $('#detail').onclick=()=>{portrait=!portrait;$('#detail').textContent=portrait?'全身':'近看';fitting()}
 function showOutfit(){
+ window.yc9Check?.()
  stopLook();pts.clear();clearInput();held=false;speed=runMix=0;lift=0
- fittingAngle=Math.PI-.12;outfitDialog.showModal();refreshStudent()
+ fittingAngle=Math.PI;outfitDialog.showModal();ensureTrack();refreshStudent()
 }
 $('#switchView').onclick=switchView
 $('#dress').onclick=showOutfit
-$('#outfitDone').onclick=()=>outfitDialog.close()
+$('#outfitDone').onclick=()=>{outfitDialog.close();window.yc9Check?.()}
 $('#boy').onclick=()=>changeStudent({girl:false})
 $('#girl').onclick=()=>changeStudent({girl:true})
 for(const k of swatches)$('#'+k).onclick=()=>changeStudent({kit:k})
@@ -3624,7 +3615,7 @@ function renderScale(save=false){
  let long=Math.max(innerWidth,innerHeight,1),d=Math.max(1,devicePixelRatio||1)
  if(save)return (gpu?3840:2048)/long
  const q=picture.quality
- if(!gpu&&window.yc9SafeMode)return Math.min(1,640/long)
+ if(window.yc9SafeMode)return Math.min(1,960/long)
  if(!gpu)return Math.min(Math.max(d,q==="fine"?1.5:1),(q==='smooth'?850:q==='hd'?1280:1640)/long)
  const cap=q==='smooth'?1920:q==='hd'?2880:3840
  const rate=q==='smooth'?1:q==='hd'?Math.min(2,Math.max(1.2,d)):Math.min(2.5,Math.max(1.7,d*1.32))
@@ -3697,7 +3688,7 @@ const previewTrack=['motion','bench','stairs','run','down','back','front','close
 if(previewTrack)
 Object.assign(student,{girl:false,kit:'tracksuit',third:trackLook!=='down'})
 const previewKit=new URLSearchParams(window.location?.search||'').get('kit')
-if(previewTrack&&/^[bg][tpf]$/.test(previewKit))Object.assign(student,{girl:previewKit[0]==='g',kit:({t:'tracksuit',p:'polo',f:'formal'})[previewKit[1]]})
+if(/^[bg][tpf]$/.test(previewKit))Object.assign(student,{girl:previewKit[0]==='g',kit:({t:'tracksuit',p:'polo',f:'formal'})[previewKit[1]]})
 allowed41()
 frontView=previewTrack&&trackLook!=='back'
 walk(9)

@@ -78,9 +78,9 @@ nav.tucked{opacity:0;pointer-events:none}nav.tucked:focus-within{opacity:1;point
 <div class="playerActions"><button id="switchView" title="C">切到第三人称</button><button id="dress" title="U" aria-haspopup="dialog">换装</button></div>
 <button type="button" id="duck" title="X">蹲下</button><button id="feetView" type="button">低头看校服</button><button id="front" hidden title="R">看正面</button><button id="leap"  type="button"><span>↑　跳跃</span><kbd>空格</kbd></button><button id="sit" hidden>坐下　E</button></section><div id="pad"><button>▲</button><button>◀</button><button>▼</button><button>▶</button></div>
 
-<div id="busy" role="status">正在打开校园…</div>
+<output id="revNotice" hidden style="position:fixed;top:14%;left:50%;transform:translateX(-50%);background:white;color:#184838;padding:6px;z-index:60;pointer-events:none"></output><div id="busy" role="status">正在打开校园…</div>
 <div class="hint">左键旋转　 ·　 右键平移　 ·　 滚轮缩放　 ·　 双击聚焦</div><nav class="panel"></nav>
-<dialog><h2>银川九中 · 校园漫游</h2><p>非官方校园复原。</p><p>从东门沿林荫道走到钟楼，或用底部地点栏直达教学楼、操场和体育馆。点「换装」可选男生运动服、女生夏季短袖或女生西装，拖动预览能看正背面。角色先显示同款预览，高清纹理加载时可以继续走动。离线后恢复网络可点重试。</p><p>部分空间根据照片推测建模。若感到不适，请先停止体验。</p><p>四栋教学楼均可走到五楼。进楼后，沿左侧楼梯走到半层平台，向右转身，走另一跑回到走廊。二楼可走连廊。</p><p>食堂有三层。从正门进去右转，沿窗走到底，从左侧梯段上楼，半层折返。体育馆南门可以进球场，东侧有室内外看台。按 V 低头看脚步，再按一次平视，走上台阶时按住 Shift 可加速，空格可跳上台阶。</p><p>WASD 移动，鼠标拖动或方向键转头，按住移动键和 Shift 助跑，再按空格能跳得更高。手机上可一指按住方向，另一指点跳跃，加快移动速度可助跑。用滑块或 [ ] 调速，B 切换步伐起伏。按 C 切换第一、第三人称，第三人称按 R 看正面，U 选择角色和校服。走近课椅、餐凳、琴凳或长椅，按 E 坐下或起身。贴近桌椅后按住前进并跳跃，可以跳上桌面或座面。手机可同时按方向和跳跃。</p><p>按 G 打开 Blender 取景集。右上角「画质与减晕」可调视野与转头灵敏度。平稳模式下可用左右方向键分段转身。默认关闭步伐起伏，转头时若有卡顿，可以选择流畅。</p><p>底栏可横向滚动切换地点。F 切换鸟瞰，Esc 返回全景。鸟瞰时左键旋转、右键平移、滚轮缩放。</p><button class="on" id="close">继续浏览</button></dialog>
+<dialog><h2>银川九中 · 校园漫游</h2><p>依据校园平面图、照片和回忆制作的非官方三维漫游。可以走进教室、登上看台，也可以鸟瞰全校。</p><p>从东门沿林荫道走到钟楼，或用底部地点栏直达教学楼、操场和体育馆。点「换装」可选男生运动服、女生夏季短袖或女生西装，拖动预览能看正背面。两套女生校服各自使用完整模型。角色先显示同款预览，高清纹理加载时可以继续走动。离线后恢复网络可点重试。</p><p>部分空间根据照片推测建模。若感到不适，请先停止体验。</p><p>四栋教学楼均可走到五楼。进楼后，沿左侧楼梯走到半层平台，向右转身，走另一跑回到走廊。二楼可走连廊。</p><p>食堂有三层。从正门进去右转，沿窗走到底，从左侧梯段上楼，半层折返。体育馆南门可以进球场，东侧有室内外看台。按 V 低头看脚步，再按一次平视，走上台阶时按住 Shift 可加速，空格可跳上台阶。</p><p>WASD 移动，鼠标拖动或方向键转头，按住移动键和 Shift 助跑，再按空格能跳得更高。手机上可一指按住方向，另一指点跳跃，加快移动速度可助跑。用滑块或 [ ] 调速，B 切换步伐起伏。按 C 切换第一、第三人称，第三人称按 R 看正面，U 选择角色和校服。走近课椅、餐凳、琴凳或长椅，按 E 坐下或起身。贴近桌椅后按住前进并跳跃，可以跳上桌面或座面。手机可同时按方向和跳跃。</p><p>按 G 打开 Blender 取景集。右上角「画质与减晕」可调视野与转头灵敏度。平稳模式下可用左右方向键分段转身。默认关闭步伐起伏，转头时若有卡顿，可以选择流畅。</p><p>底栏可横向滚动切换地点。F 切换鸟瞰，Esc 返回全景。鸟瞰时左键旋转、右键平移、滚轮缩放。</p><button class="on" id="close">继续浏览</button></dialog>
 <div id="aim" hidden></div>
 <dialog id="options" aria-labelledby="displayTitle">
 <h2 id="displayTitle">画质与减晕</h2>
@@ -100,9 +100,9 @@ nav.tucked{opacity:0;pointer-events:none}nav.tucked:focus-within{opacity:1;point
 </dialog>
 <dialog id="closet" aria-labelledby="closetTitle">
 <div class="fitting"><canvas id="mirror" width="420" height="840" aria-label="校服预览，左右拖动可旋转"></canvas><div><button id="reverse">↻ 翻面</button><button id="detail">近看</button></div></div>
-<div class="chooseOutfit"><small>银川九中　/　校园漫游</small><h2 id="closetTitle">我的校服</h2>
+<div class="chooseOutfit"><small>银川九中　/　校园漫游 · V42</small><h2 id="closetTitle">我的校服</h2>
 <div class="pair"><button id="boy">男生</button><button id="girl">女生</button></div>
-<button id="wardrobeStatus" type="button" hidden></button><div class="uniforms"><button id="tracksuit">日常运动服</button><button id="polo">夏季短袖</button><button id="formal">西装制服</button></div>
+<button id="wardrobeStatus" type="button" hidden></button><div class="uniforms"><button id="tracksuit">日常运动服</button><button id="polo" hidden>夏季短袖</button><button id="formal" hidden>西装制服</button></div>
 <button id="outfitDone">回到校园</button></div></dialog>
 
 <style>
@@ -204,7 +204,10 @@ nav.tucked{opacity:0;pointer-events:none}nav.tucked:focus-within{opacity:1;point
       setInterval(check,60000);
       document.addEventListener('visibilitychange',check);
       addEventListener('online',check);
-      setTimeout(check,4500);
+      window.yc9Check=check;
+      addEventListener('pageshow',check);
+      addEventListener('focus',check);
+      setTimeout(check,850);
     }
   };
   function start(){
@@ -230,7 +233,7 @@ nav.tucked{opacity:0;pointer-events:none}nav.tucked:focus-within{opacity:1;point
   }
   // Paint a status before starting the CPU work. No version or image requests on this path.
   requestAnimationFrame(()=>requestAnimationFrame(start));
-  let checking=false, pending='', quietSince=Date.now(), retry;
+  let checking=false, pending='', quietSince=Date.now(), retry, lastCheck=0;
   for(const e of ['keydown','pointerdown','pointermove','wheel','input']){
     addEventListener(e,()=>{quietSince=Date.now();},{passive:true});
   }
@@ -241,19 +244,28 @@ nav.tucked{opacity:0;pointer-events:none}nav.tucked:focus-within{opacity:1;point
       retry=setTimeout(apply,1000);
       return;
     }
+    try{
+      const guard='yc9.pending.'+pending;
+      if(Date.now()-Number(sessionStorage.getItem(guard)||0)<45000){pending='';return;}
+      sessionStorage.setItem(guard,String(Date.now()));
+    }catch{}
     url.searchParams.set('yc9rev',pending);
     location.replace(url.href);
   }
   async function check(){
     if(checking || document.hidden) return;
     if(pending){apply();return;}
+    if(lastCheck&&Date.now()-lastCheck<4500&&typeof history!=='undefined')return;
+    lastCheck=Date.now();
     checking=true;
     const next=await revision();
     checking=false;
-    if(!next) return;
+    if(!next){lastCheck=0;return;}
     if(!current){current=next;return;}
     if(next===current) return;
     pending=next;
+    const badge=document.querySelector('#revNotice');
+    if(badge){badge.hidden=false;badge.textContent='校园已更新，关闭面板并停步后自动载入';}
     apply();
   }
 })();
