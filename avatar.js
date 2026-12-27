@@ -671,7 +671,7 @@ function makeUniformDetails(rows,point,kit,girl,width,colors){
 // The 3.6 tracksuit uses a separate indexed stream and shares campus depth.
 const Track36=(()=>{
  let data,studio,mirror,failed=false
- const kits={"gh":{"nv":126362,"ni":646656,"parts":[["gh-33f2a87345b2.bin",1572864,"33f2a87345b2cedddfc750801b6d9eb4858cd6c845a84d261f7762d9a33d2457"],["gh-7cd92866566e.bin",1572864,"7cd92866566eef43a571428577c54dfb91bc9fb416924ada5ad05ddd407f9f4d"],["gh-4225d242ae4f.bin",1157466,"4225d242ae4f32b1a5100ab629b6965eead4b4bbbbe4684992eea29263bc3d89"]],"mesh":"add60ac68cbd01cb564a940fc9d9378c41c423f9390efd35732aa452bb22608a","jpg":"a49c586aee4e89fbdb2a352115c181d148e1a9a41e5c01340f37e2a15f5e16ec","jpgBytes":3784990,"file":"gh","image":"gh-a49c586aee4e.jpg"},"gp":{"nv":179118,"ni":956811,"parts":[["gp-3be09b125edf.bin",1572864,"3be09b125edf1b5c6d922b97ef9b6e3c8d1e8e8db8de5ae8f1507df841cbafbf"],["gp-be3ef4072978.bin",1572864,"be3ef4072978a745c3f9187610bac63de9a3c6b1d02f43d58bfeb2cf821a2736"],["gp-335429b99cd8.bin",1572864,"335429b99cd87bd3f67f895362b7ba8d4e7422d3274d5915a535b2d30f7036da"],["gp-8508f87d41a2.bin",587131,"8508f87d41a2f73fee043df1d0e86a3e781717b8082e3699029e1196be28bd58"]],"mesh":"e979d7d0fd9f54ab575c307934818fe0e8ac24f57fae189d6b2e574549aa6680","jpg":"1ca5e9e94355351d23e8faf79e86eadc8fe03ad4e3662984b4f309ccfaee1edf","jpgBytes":2387887,"file":"gp","image":"gp-1ca5e9e94355.jpg"},"gf":{"nv":231071,"ni":1238859,"parts":[["gf-edf5ea891419.bin",1572864,"edf5ea891419ac6472117b0b628162f9f9f6042133af99c3cafd80c540988ede"],["gf-dc6b7f4e7b2c.bin",1572864,"dc6b7f4e7b2cdab8eff04e2eb8f232b04be5144d901f9498ba2a372542b19432"],["gf-1af32b26b10e.bin",1572864,"1af32b26b10edab21f233467239955f8779799e30c6fe8492a5acdc63bec9278"],["gf-9f8606107a8c.bin",1572864,"9f8606107a8c0cf293d268125127a9f770a6afebad82bac8507fcb9779a8f4e2"],["gf-e8c5136e1348.bin",489822,"e8c5136e13487389d2eb203d80517b40d6757fbbc154fb7d04c311afb13dec61"]],"mesh":"385587b16cc9190fb5e53de3dea9487b7f6a628604dcb0836d0feff11894d32a","jpg":"5f33e25e52d374fad42071a4caf08812a87588da6d257409c4f0a739ce1a60f3","jpgBytes":2257143,"file":"gf","image":"gf-5f33e25e52d3.jpg"}}
+ const kits={"gp":{"nv":201100,"ni":1020000,"mesh":"cfa4419001034c4b38c76d6932878490c8bc3747efaf0b6efae83ac7387bf507","image":"gp-1ca5e9e94355.jpg","jpg":"1ca5e9e94355351d23e8faf79e86eadc8fe03ad4e3662984b4f309ccfaee1edf","jpgBytes":2387887,"parts":[["gp-cd686296b585.bin",1000000,"cd686296b58593a9c8a9f2cbc92b0c841d7c6d7cf78c5025757543db1b292f3f"],["gp-c65ba7052a7e.bin",1000000,"c65ba7052a7e0fb76ba66d6eda2751d306800ecd2580b173fd1c5ef39114281c"],["gp-3a2d2e405b2f.bin",1000000,"3a2d2e405b2f432c2e1ec7cafac35df52521b8e92514d15738e31d58be1c412c"],["gp-58140b64503e.bin",715433,"58140b64503e86563c75e920b9dd797782bea592b7c14f737bc33a9bab0abd44"]],"q16":true},"gf":{"nv":215411,"ni":1020000,"mesh":"f11e2bbc9a9719163a2a0e674d50198266edac17bc05d90344b235b9de7cce7a","image":"gf-5f33e25e52d3.jpg","jpg":"5f33e25e52d374fad42071a4caf08812a87588da6d257409c4f0a739ce1a60f3","jpgBytes":2257143,"parts":[["gf-f7e5e9c99c05.bin",1000000,"f7e5e9c99c053ae3beb3575c3a853bc25f4a3f21b89fd9c525b9407a9eef4800"],["gf-32798d564fa1.bin",1000000,"32798d564fa1b01e4dc65d4b361c8653481857149a33827468db5d7b5f0f037e"],["gf-d70472dc2479.bin",1000000,"d70472dc24794c20e28efa3333433dbc8ff35f406354824916b933b993086ef8"],["gf-e97ea7f3e0d3.bin",938649,"e97ea7f3e0d39420274b25276f0b0f66a0aea01ac242141133268709ad76163e"]],"q16":true}}
  const key=s=>s.girl?(s.kit[0]==='f'?'gf':'gp'):'bt'
  const active=s=>key(s)==='bt'||!!kits[key(s)]
  let selected='bt',generation=0
@@ -704,7 +704,7 @@ const Track36=(()=>{
    const dz=drive*s.forward*stride+jump*(.10+.18*side)
    const drift=-s.side*drive*.18
    // Widen the leading foot for a side-step without crossing ankles.
-   const x=side*(.248-.046*walk-.015*run+.137*Math.abs(s.side)*walk)+drift
+   const x=side*((selected[0]==="g"?.196:selected==="bt"?.248:.233)-.046*walk-.015*run+.137*Math.abs(s.side)*walk)+drift
    const z=sit?(s.bench?1.127:.903):-.051+dz
    const toe=(walk*.14+run*.62)*k*(1-u)-.115*walk*Math.sin(Math.PI*u**3)
    const lift=walk*k*(.152+(s.stairs?.19:0))+.45*run*k*(1.36-u)+flight+jump*(.28+.13*side)
@@ -780,14 +780,17 @@ const Track36=(()=>{
   if(camera.w<.5){
    if(stepH.y==5.&&h>1.64&&ax<.512){
     float skirt=smoothstep(1.64,1.74,h);
-    leg*=1.-skirt*(sit>0.?0.:.75);
+    // During a crouch carry the hem through the thigh rotation.
+     // Blend toward the waist above the pleats, not across the leg opening.
+     float bend=stepH.x*(1.-smoothstep(.43,.50,ax));
+     leg=mix(leg*(1.-skirt*(sit>0.?0.:.75)),(1.-arm)*(1.-smoothstep(1.74,2.03,h)),sit>0.?0.:bend);
    }
    if(leg>0.){
     // Rotate each shoe in its own ankle space, keeping the original trouser seam.
     float cuff=1.-smoothstep(.235,.57,h);
-    vec2 pivot=vec2(side*.248,-.051);
-    v.xz=pivot+rot(side*.158*cuff)*(v.xz-pivot);
-    n.xz=rot(side*.158*cuff)*n.xz;
+    vec2 pivot=vec2(side*(stepH.y>=3.?.196:stepH.y>0.?.233:.248),-.051);
+    v.xz=pivot+rot(side*(stepH.y==0.?.158:0.)*cuff)*(v.xz-pivot);
+    n.xz=rot(side*(stepH.y==0.?.158:0.)*cuff)*n.xz;
     vec2 ankle=foot.yz,hip=vec2(1.98+shift,0.);
     vec2 d=hip-ankle;
     vec2 knee=(hip+ankle)*.5+normalize(vec2(-d.y,d.x))*sqrt(max(.0001,.88*.88-dot(d,d)*.25));
@@ -807,7 +810,7 @@ const Track36=(()=>{
      vec2 cloth=vec2(1.98+shift+pos.z*.62+.016, .54*top+.26*pos.z);
      v.yz=mix(v.yz,cloth,top*drape);
     }
-    if(stepH.y==5.&&sit==0.&&ax<.50)v.z+=smoothstep(1.64,1.74,h)*(1.-smoothstep(1.74,2.,h))*(.14*jump+.05*run+stepH.x*.09);
+    if(stepH.y==5.&&sit==0.&&ax<.50)v.z+=smoothstep(1.64,1.74,h)*(1.-smoothstep(1.74,2.,h))*(.14*jump+.05*run+stepH.x*.018);
     n.yz=rot(leg*mix(a,foot.w,shoe))*n.yz;
     v.x+=leg*(foot.x-pivot.x)*(1.-smoothstep(.32,1.86,h));
    }else v.y+=shift;
@@ -836,7 +839,7 @@ const Track36=(()=>{
   v.xz=rot(-model.w)*(-v.xz);
   n.xz=rot(-model.w)*(-n.xz);
   stitch=(stepH.y==3.&&pos.z>.12)?vec2((pos.x+.317)/.279,(3.039-pos.y+.052*(-.18-pos.x))/.069):vec2(-1.);
-  neckBlend=step(.5,stepH.y)*(1.-smoothstep(.11,.15,abs(pos.x)))*(1.-smoothstep(.10,.139,abs(pos.z)))*smoothstep(3.307,3.388,h)*(1.-smoothstep(3.408,3.457,h));
+  neckBlend=0.;
   st=uv;
   if(camera.w>.5){
    normal=n;
@@ -852,17 +855,10 @@ const Track36=(()=>{
  }`
  function renderer(gl,log){
   const body=partRenderer(gl,log)
-  let head
-  return (s,cam,angles,projection,restore)=>{
-   body(data,s,cam,angles,projection,restore)
-   if(data.head&&projection[3]===0){
-    if(!head)head=partRenderer(gl,log)
-    head(data.head,s,cam,angles,projection,restore)
-   }
-  }
+  return (s,cam,angles,projection,restore)=>body(data,s,cam,angles,projection,restore)
  }
  function partRenderer(gl,log){
-  if(!gl||!gl.getExtension('OES_element_index_uint'))throw Error('设备不支持模型索引')
+  const uintIndices=!!gl.getExtension('OES_element_index_uint')
   const fs=(log?'#extension GL_EXT_frag_depth : enable\n':'')+`
   precision highp float;
   varying vec3 normal; varying vec2 st; varying float distanceZ,hideHead,neckBlend; varying vec2 stitch;
@@ -903,10 +899,27 @@ const Track36=(()=>{
    gl.bindBuffer(gl.ARRAY_BUFFER,vertex);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,indices)
    if(resident!==data){
     const [nv,ni]=new Uint32Array(data.bin,0,2)
-    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data.bin,8,nv*8),gl.STATIC_DRAW)
-    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(data.bin,8+nv*32,ni),gl.STATIC_DRAW)
+    const verts=new Float32Array(data.bin,8,nv*8),faces=new Uint32Array(data.bin,8+nv*32,ni)
+    if(uintIndices){
+     gl.bufferData(gl.ARRAY_BUFFER,verts,gl.STATIC_DRAW)
+     gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,faces,gl.STATIC_DRAW)
+    }else{
+     gl.bufferData(gl.ARRAY_BUFFER,ni*32,gl.STATIC_DRAW)
+     const strip=new Float32Array(8192*8)
+     for(let j=0;j<ni;j+=8192){
+      const len=Math.min(8192,ni-j)
+      for(let i=0;i<len;i++)for(let c=0;c<8;c++)strip[i*8+c]=verts[faces[j+i]*8+c]
+      gl.bufferSubData(gl.ARRAY_BUFFER,j*32,strip.subarray(0,len*8))
+     }
+    }
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false)
-    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,data.img)
+    let image=data.img
+    const cap=gl.getParameter(gl.MAX_TEXTURE_SIZE)
+    if(image.width>cap||image.height>cap){
+     image=document.createElement('canvas');image.width=image.height=cap
+     image.getContext('2d').drawImage(data.img,0,0,cap,cap)
+    }
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,image)
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)
     gl.generateMipmap(gl.TEXTURE_2D);count=ni;resident=data
    }
@@ -939,7 +952,7 @@ const Track36=(()=>{
    U('rightFoot',R.x,R.y,R.z,R.toe)
    U('anglePair',L.arm,L.elbow,R.arm,R.elbow)
    U('stepH',s.crouch||0,({bp:1,bf:2,gt:3,gp:4,gf:5}[selected]||0),s.breath||0,s.compensate||0)
-   gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_INT,0)
+   if(uintIndices)gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_INT,0);else gl.drawArrays(gl.TRIANGLES,0,count)
    if(selected==='gt'){
     gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,foliage);gl.activeTexture(gl.TEXTURE0)
    }
@@ -964,6 +977,27 @@ const Track36=(()=>{
   const {nv,ni}=transport
   const stream=new Blob(parts).stream().pipeThrough(new DecompressionStream('gzip'))
   const bytes=new Uint8Array(await new Response(stream).arrayBuffer())
+  if(transport.q16){
+   if(bytes.length!==16*nv+4*ni)throw Error('角色分片不完整')
+   const bin=new ArrayBuffer(8+nv*32+ni*4)
+   new Uint32Array(bin,0,2).set([nv,ni])
+   const vertices=new Float32Array(bin,8,8*nv),indices=new Uint32Array(bin,8+nv*32,ni)
+   const scale=[44000,16000,44000,32767,32767,32767,65535,65535]
+   for(let c=0;c<8;c++){
+    const p=c*2*nv,signed=c!==1&&c<6
+    for(let i=0,v=0;i<nv;i++){
+     v=(v+bytes[p+i]+(bytes[p+nv+i]<<8))&65535
+     vertices[8*i+c]=(signed?v<<16>>16:v)/scale[c]
+    }
+   }
+   const p=16*nv
+   for(let i=0,v=0;i<ni;i++){
+    v=(v+bytes[p+i]+(bytes[p+ni+i]<<8)+(bytes[p+ni*2+i]<<16)+(bytes[p+ni*3+i]<<24))>>>0
+    if(v>=nv)throw Error('网格索引错误')
+    indices[i]=v
+   }
+   return verified(bin,transport.mesh)
+  }
   if(bytes.length!==32*nv+4*ni)throw Error('模型数据不完整')
   const out=new Uint32Array(2+8*nv+ni)
   out[0]=nv;out[1]=ni
@@ -981,7 +1015,7 @@ const Track36=(()=>{
   plane(2+8*nv,1,ni)
   return verified(out.buffer,transport.mesh)
  }
- const stages={"bt": ["bt-3e9a89e77d43.bin", 739188, "3e9a89e77d437cb8ed4528dabcf81d73303a46418cce87f3526ba7a2e3d90443", "bt-043d90a37a9a.raw"], "gh": ["gh-95cd9852fc2c.bin", 874165, "95cd9852fc2ce1a64bc9290d8b2ed0c8a4815cf51432883cc0da41a7a9db9b6c", "gh-add60ac68cbd.raw"], "gp": ["gp-083b94c23d91.bin", 329048, "083b94c23d919289503adff090b20f8c59141ac2615536e4684a39d33f339c08", "gp-e979d7d0fd9f.raw"], "gf": ["gf-496fc8b4190a.bin", 445016, "496fc8b4190aa63c9fe00f0f453d72c201318c31126e0f4cb6038ebe8bbb1c60", "gf-385587b16cc9.raw"]}
+ const stages={"bt":["bt-3e9a89e77d43.bin",739188,"3e9a89e77d437cb8ed4528dabcf81d73303a46418cce87f3526ba7a2e3d90443","bt-043d90a37a9a.raw"],"gp":["gp-f99f6357c063.bin",581423,"f99f6357c063490c62777128f1810ecab8d413c6d9ae91c547c049558402bac4","gp-cfa441900103.raw"],"gf":["gf-50315346518e.bin",587584,"50315346518e2dbab3aaabce9d04e25278ef8943ae48c7dc519947220f5cbea9","gf-f11e2bbc9a97.raw"]}
  // Keep at most two active HTTP transfers across both halves and all selections.
  const resident41=new Map(), drafts=new Map(), jobs=new Map(), waiters=[]
  let busy=0
@@ -1013,7 +1047,7 @@ const Track36=(()=>{
   return scheduleIO(signal,async()=>{
    const ref='yidingduan597-hash/yc9-campus-walk',rev=k==='bt'?'4b70a6c506687dd0bb1a46fc28781043789dab9e':'1346419f022cd42ad7884fc5701caa264406cf6b'
    const routes=[url]
-   if(!raw&&globalThis.crypto?.subtle&&globalThis.location?.protocol==='https:'&&!globalThis.navigator?.connection?.saveData)
+   if(k==='bt'&&!raw&&globalThis.crypto?.subtle&&globalThis.location?.protocol==='https:'&&!globalThis.navigator?.connection?.saveData)
     routes.push('https://cdn.jsdelivr.net/gh/'+ref+'@'+rev+'/'+name.split('?')[0],'https://raw.githubusercontent.com/'+ref+'/'+rev+'/'+name.split('?')[0])
    routes.push(url)
    for(let i=0;i<routes.length;i++){
@@ -1103,7 +1137,7 @@ const Track36=(()=>{
   const [bin,img]=await Promise.all([geometry(),read41(k,[m.image||'track36.jpg?v=36',jpgBytes,jpg],signal,n=>advance(parts.length,n)).then(image41)])
   return {bin,img}
  }
- function required41(id){return id==='bt'?[id]:[id,id[0]+'h']}
+ function required41(id){return [id]}
  function stop41(id){
   for(const [key,j] of jobs)if(!required41(id).includes(key.slice(1))){jobs.delete(key);j.ctl.abort()}
  }
@@ -1128,27 +1162,12 @@ const Track36=(()=>{
   const ticket=++generation,keys=required41(selected)
   async function pair(fast){
    let last=-1
-   const amounts=keys.map(()=>0)
-   // Load the shared face first in the scheduling queue. Always present
-   // the chosen garment with its own head, even during a rapid switch.
-   const pending=[]
-   for(let i=keys.length-1;i>=0;i--){
-    const k=keys[i]
-    pending[i]=request41(k,fast,n=>{
-    amounts[i]=n
-    const p=Math.min(99,Math.floor(100*amounts.reduce((x,y)=>x+y)/keys.length))
+   const body=await request41(selected,fast,n=>{
+    const p=Math.min(99,Math.floor(100*n))
     if(ticket===generation&&p!==last){last=p;progress(p,fast)}
-    }).then(part=>{
-     if(!fast&&ticket===generation&&keys.length===2&&data?.draft){
-      if(i===1&&part!==data.head)data={...data,head:part}
-      if(i===0&&part.bin!==data.bin)data={...part,head:data.head,draft:true}
-     }
-     return part
-    })
-   }
-   const [body,head]=await Promise.all(pending)
+   })
    if(ticket!==generation)return
-   data=head?{...body,head,draft:fast}:body
+   data=body
    if(fast)progress(0,false)
   }
   if(typeof DecompressionStream==='function'&&keys.every(k=>stages[k])&&!keys.every(k=>resident41.has(k))&&!data){
