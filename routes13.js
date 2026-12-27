@@ -259,7 +259,28 @@ console.log('leg poses pass')
  }
  walk(9);pitch=.16;student.third=true
  const initial=[cx,cz,eye,pitch]
+ // In the software harness all six HD outfits wait for WebGL without drawing a placeholder.
+ for(const girl of [false,true])for(const kit of swatches){
+  const prev={...student}
+  Object.assign(student,{girl,kit})
+  assert(Track36.active(student)&&awaitingTrack())
+  withCamera(()=>assert(!renderedBody&&!trackPose))
+  const ready=Object.getOwnPropertyDescriptor(Track36,'ready')
+  const beforeGPU=gpu, beforeDraw=trackDraw
+  Object.defineProperty(Track36,'ready',{value:true,configurable:true})
+  gpu=true;trackDraw=()=>{}
+  withCamera(()=>assert(trackPose.full&&trackPose.motion&&Math.hypot(cx-initial[0],cz-initial[1])>4))
+  student.third=false;pitch=Math.PI/2
+  withCamera(()=>assert(!trackPose.full&&trackPose.motion&&!renderedBody))
+  pitch=initial[3];gpu=beforeGPU;trackDraw=beforeDraw
+  Object.defineProperty(Track36,'ready',ready)
+  Object.assign(student,prev)
+ }
+ // Exercise the original procedural camera path independently.
+ const activeHD=Track36.active
+ Track36.active=()=>false
  withCamera(()=>{assert(renderedBody&&Math.hypot(cx-initial[0],cz-initial[1])>4)})
+ Track36.active=activeHD
  assert.deepEqual(initial,[cx,cz,eye,pitch])
  assert(cameraHit(663,8,347,1,0,0,12)<5.1)
  assert(terrain(330,547)<0&&terrain(668,347)<0)
