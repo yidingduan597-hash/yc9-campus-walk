@@ -671,15 +671,15 @@ function makeUniformDetails(rows,point,kit,girl,width,colors){
 // The 3.6 tracksuit uses a separate indexed stream and shares campus depth.
 const Track36=(()=>{
  let data,studio,mirror,failed=false
- const kits={"bh":{"nv":53920,"ni":297273,"parts":[["bh-ab0f2b2dbae4.bin",1572864,"ab0f2b2dbae473098eadfe62f701023af35c0f96fd22892a7ed29adf9de111ee"],["bh-85ffe642c615.bin",86291,"85ffe642c61528b72cc7d8975f9d18776ccf858cfde5b15428431b93847ca883"]],"mesh":"bade0256c99a12a836ea49c8ddb69dc5eef4623397595f685fe80b0462a8b350","jpg":"4dbaaa8a43631628484a667d7e7214c8dff3545f6b6f44b8ae7dd9d1c5839d29","jpgBytes":2241707,"file":"bh","image":"track36.jpg?v=36"},"gh":{"nv":126362,"ni":646656,"parts":[["gh-33f2a87345b2.bin",1572864,"33f2a87345b2cedddfc750801b6d9eb4858cd6c845a84d261f7762d9a33d2457"],["gh-7cd92866566e.bin",1572864,"7cd92866566eef43a571428577c54dfb91bc9fb416924ada5ad05ddd407f9f4d"],["gh-4225d242ae4f.bin",1157466,"4225d242ae4f32b1a5100ab629b6965eead4b4bbbbe4684992eea29263bc3d89"]],"mesh":"add60ac68cbd01cb564a940fc9d9378c41c423f9390efd35732aa452bb22608a","jpg":"a49c586aee4e89fbdb2a352115c181d148e1a9a41e5c01340f37e2a15f5e16ec","jpgBytes":3784990,"file":"gh","image":"gh-a49c586aee4e.jpg"},"bp":{"nv":187133,"ni":1001154,"parts":[["bp-f788b4fa6781.bin",1572864,"f788b4fa67810fa406657c60440c13ee5074ea29802401b3a75bd4544ff36c4b"],["bp-de25e3bffe35.bin",1572864,"de25e3bffe35854a6194af1e79e3f0426d56588cb995dd3d8dc405f852ef2dfb"],["bp-694c2aca97c0.bin",1572864,"694c2aca97c067bd87012fc0e0299994378741be72e54e7ea1c934ca8f442a5f"],["bp-1d67eada3900.bin",814439,"1d67eada3900eaed8f58dd01149805af3d0faa93be9eae853bbf6ef2f1fd3d5d"]],"mesh":"353558d763837e463d345dd2dd79c2f00d7b76dc47a006e6424911ad994de588","jpg":"dd11603077200be37aaa5fe8b561ed493ce79c4396c07507313b96533b5e3b89","jpgBytes":2354973,"file":"bp","image":"bp-dd1160307720.jpg"},"bf":{"nv":246114,"ni":1257414,"parts":[["bf-48b80300108f.bin",1572864,"48b80300108f215aa56f77172f6e24ba890d304c6e180f3f5902db332fe9f40c"],["bf-65aad56f1e02.bin",1572864,"65aad56f1e02c4f1e8c9a6b6bd280a22a1e32dff74ae03a1b5493d17cea45800"],["bf-2b84b397c59a.bin",1572864,"2b84b397c59a0007bb803f0518c309f795d008723c6474da93418ce774791589"],["bf-4908b6e4f954.bin",1572864,"4908b6e4f9543b8fb34c85ffba6a8a88179c3ab79036644539d94612eebe69ca"],["bf-888de6002a8b.bin",807520,"888de6002a8bed4ba6f1284b42e10586dde500539bff03c891d8ddb3011f29f7"]],"mesh":"f8f11c993feed724cbfdacf972c1446aeca160061211fcb981bbdaad770fc765","jpg":"2378b69f75fe77ce9776cb43b31318de7da1fe03a9685fbb45fb64d0cac1b69f","jpgBytes":2129534,"file":"bf","image":"bf-2378b69f75fe.jpg"},"gt":{"nv":188898,"ni":1008066,"parts":[["gt-8086103c9e86.bin",1572864,"8086103c9e867f36d7c3e27c78d9fee7211b542cc267979c2d9b0fa634fede93"],["gt-6b275d8e05c8.bin",1572864,"6b275d8e05c8451de03514cec15cc549fed0b67fa4d79c9a3b0e20db4f502b88"],["gt-59ba456ccb56.bin",1572864,"59ba456ccb56d8c12378a43a80eab76b10e5c3e5542afbe552cb134d464d1fc5"],["gt-5f808b4f7386.bin",899846,"5f808b4f73867b42d6a0f37371f50032531bec24c62349199873332887c61cba"]],"mesh":"06df34bb0a768286d9cf8d55ea7d959bdaa1c8f95ac121ffe0a5c2898cd9b97d","jpg":"8a4b6db74d431c67cd8cebf9f1bac2a4a1694dd27fa59f1a143c4041b1d68a00","jpgBytes":2441638,"file":"gt","image":"gt-8a4b6db74d43.jpg"},"gp":{"nv":179118,"ni":956811,"parts":[["gp-3be09b125edf.bin",1572864,"3be09b125edf1b5c6d922b97ef9b6e3c8d1e8e8db8de5ae8f1507df841cbafbf"],["gp-be3ef4072978.bin",1572864,"be3ef4072978a745c3f9187610bac63de9a3c6b1d02f43d58bfeb2cf821a2736"],["gp-335429b99cd8.bin",1572864,"335429b99cd87bd3f67f895362b7ba8d4e7422d3274d5915a535b2d30f7036da"],["gp-8508f87d41a2.bin",587131,"8508f87d41a2f73fee043df1d0e86a3e781717b8082e3699029e1196be28bd58"]],"mesh":"e979d7d0fd9f54ab575c307934818fe0e8ac24f57fae189d6b2e574549aa6680","jpg":"1ca5e9e94355351d23e8faf79e86eadc8fe03ad4e3662984b4f309ccfaee1edf","jpgBytes":2387887,"file":"gp","image":"gp-1ca5e9e94355.jpg"},"gf":{"nv":231071,"ni":1238859,"parts":[["gf-edf5ea891419.bin",1572864,"edf5ea891419ac6472117b0b628162f9f9f6042133af99c3cafd80c540988ede"],["gf-dc6b7f4e7b2c.bin",1572864,"dc6b7f4e7b2cdab8eff04e2eb8f232b04be5144d901f9498ba2a372542b19432"],["gf-1af32b26b10e.bin",1572864,"1af32b26b10edab21f233467239955f8779799e30c6fe8492a5acdc63bec9278"],["gf-9f8606107a8c.bin",1572864,"9f8606107a8c0cf293d268125127a9f770a6afebad82bac8507fcb9779a8f4e2"],["gf-e8c5136e1348.bin",489822,"e8c5136e13487389d2eb203d80517b40d6757fbbc154fb7d04c311afb13dec61"]],"mesh":"385587b16cc9190fb5e53de3dea9487b7f6a628604dcb0836d0feff11894d32a","jpg":"5f33e25e52d374fad42071a4caf08812a87588da6d257409c4f0a739ce1a60f3","jpgBytes":2257143,"file":"gf","image":"gf-5f33e25e52d3.jpg"}}
- const key=s=>(s.girl?'g':'b')+s.kit[0]
+ const kits={"gh":{"nv":126362,"ni":646656,"parts":[["gh-33f2a87345b2.bin",1572864,"33f2a87345b2cedddfc750801b6d9eb4858cd6c845a84d261f7762d9a33d2457"],["gh-7cd92866566e.bin",1572864,"7cd92866566eef43a571428577c54dfb91bc9fb416924ada5ad05ddd407f9f4d"],["gh-4225d242ae4f.bin",1157466,"4225d242ae4f32b1a5100ab629b6965eead4b4bbbbe4684992eea29263bc3d89"]],"mesh":"add60ac68cbd01cb564a940fc9d9378c41c423f9390efd35732aa452bb22608a","jpg":"a49c586aee4e89fbdb2a352115c181d148e1a9a41e5c01340f37e2a15f5e16ec","jpgBytes":3784990,"file":"gh","image":"gh-a49c586aee4e.jpg"},"gp":{"nv":179118,"ni":956811,"parts":[["gp-3be09b125edf.bin",1572864,"3be09b125edf1b5c6d922b97ef9b6e3c8d1e8e8db8de5ae8f1507df841cbafbf"],["gp-be3ef4072978.bin",1572864,"be3ef4072978a745c3f9187610bac63de9a3c6b1d02f43d58bfeb2cf821a2736"],["gp-335429b99cd8.bin",1572864,"335429b99cd87bd3f67f895362b7ba8d4e7422d3274d5915a535b2d30f7036da"],["gp-8508f87d41a2.bin",587131,"8508f87d41a2f73fee043df1d0e86a3e781717b8082e3699029e1196be28bd58"]],"mesh":"e979d7d0fd9f54ab575c307934818fe0e8ac24f57fae189d6b2e574549aa6680","jpg":"1ca5e9e94355351d23e8faf79e86eadc8fe03ad4e3662984b4f309ccfaee1edf","jpgBytes":2387887,"file":"gp","image":"gp-1ca5e9e94355.jpg"},"gf":{"nv":231071,"ni":1238859,"parts":[["gf-edf5ea891419.bin",1572864,"edf5ea891419ac6472117b0b628162f9f9f6042133af99c3cafd80c540988ede"],["gf-dc6b7f4e7b2c.bin",1572864,"dc6b7f4e7b2cdab8eff04e2eb8f232b04be5144d901f9498ba2a372542b19432"],["gf-1af32b26b10e.bin",1572864,"1af32b26b10edab21f233467239955f8779799e30c6fe8492a5acdc63bec9278"],["gf-9f8606107a8c.bin",1572864,"9f8606107a8c0cf293d268125127a9f770a6afebad82bac8507fcb9779a8f4e2"],["gf-e8c5136e1348.bin",489822,"e8c5136e13487389d2eb203d80517b40d6757fbbc154fb7d04c311afb13dec61"]],"mesh":"385587b16cc9190fb5e53de3dea9487b7f6a628604dcb0836d0feff11894d32a","jpg":"5f33e25e52d374fad42071a4caf08812a87588da6d257409c4f0a739ce1a60f3","jpgBytes":2257143,"file":"gf","image":"gf-5f33e25e52d3.jpg"}}
+ const key=s=>s.girl?(s.kit[0]==='f'?'gf':'gp'):'bt'
  const active=s=>key(s)==='bt'||!!kits[key(s)]
  let selected='bt',generation=0
  const pending=new Map();let lastHead
  function select(s){
   const next=key(s)
   if(selected===next)return
-  selected=next;generation++;failed=false;data=null
+  stop41(next);selected=next;generation++;failed=false;data=null
  }
  // Model axes: +Z forward, +X character left, Y measured from soles.
  // The shared rig runs once per pose. Both cameras, shadows and terrain use its footprints.
@@ -981,132 +981,162 @@ const Track36=(()=>{
   plane(2+8*nv,1,ni)
   return verified(out.buffer,transport.mesh)
  }
- async function fetchModel(progress,transport=original){
-  const {parts,nv,ni,mesh,jpg,jpgBytes}=transport
-  const bytes=8+nv*32+ni*4,total=jpgBytes+parts.reduce((n,p)=>n+p[1],0)
-  let cache,loaded=0
-  const cold=typeof location!=='undefined'&&new URLSearchParams(location.search).get('timing')==='cold'
-  async function bounded(p,ms,onTimeout){
-   let timer
-   try{return await Promise.race([p,new Promise((_,reject)=>{
-    timer=setTimeout(()=>{onTimeout?.();reject(Error('读取超时'))},ms)
-   })])}finally{clearTimeout(timer)}
+ const stages={"bt": ["bt-3e9a89e77d43.bin", 739188, "3e9a89e77d437cb8ed4528dabcf81d73303a46418cce87f3526ba7a2e3d90443", "bt-043d90a37a9a.raw"], "gh": ["gh-95cd9852fc2c.bin", 874165, "95cd9852fc2ce1a64bc9290d8b2ed0c8a4815cf51432883cc0da41a7a9db9b6c", "gh-add60ac68cbd.raw"], "gp": ["gp-083b94c23d91.bin", 329048, "083b94c23d919289503adff090b20f8c59141ac2615536e4684a39d33f339c08", "gp-e979d7d0fd9f.raw"], "gf": ["gf-496fc8b4190a.bin", 445016, "496fc8b4190aa63c9fe00f0f453d72c201318c31126e0f4cb6038ebe8bbb1c60", "gf-385587b16cc9.raw"]}
+ // Keep at most two active HTTP transfers across both halves and all selections.
+ const resident41=new Map(), drafts=new Map(), jobs=new Map(), waiters=[]
+ let busy=0
+ function pump(){
+  while(busy<2&&waiters.length){
+   const j=waiters.shift()
+   if(j.signal.aborted){j.reject(Error('已切换'));continue}
+   busy++
+   j.fn().then(j.resolve,j.reject).finally(()=>{busy--;pump()})
   }
-  
-  // Public immutable copies only. Never send cookies or accept unverified bytes.
-  const ref='yidingduan597-hash/yc9-campus-walk',rev=transport.file?'cab9c93ac5ab733ccc486061761653c0418b3bdb':'4b70a6c506687dd0bb1a46fc28781043789dab9e'
-  const routes=globalThis.crypto?.subtle&&globalThis.location?.protocol==='https:'&&!globalThis.navigator?.connection?.saveData?
-   ['', 'https://cdn.jsdelivr.net/gh/'+ref+'@'+rev+'/', 'https://raw.githubusercontent.com/'+ref+'/'+rev+'/', 'https://fastly.jsdelivr.net/gh/'+ref+'@'+rev+'/']:['']
-  const unavailable=new Set()
-  const network=async(url,opts,check,size)=>{
-   const ctl=typeof AbortController==='function'?new AbortController():null
-   const stop=()=>ctl?.abort(),local=opts.cache==='only-if-cached'
-   const r=await bounded(fetch(url,{...opts,signal:ctl?.signal,credentials:'omit',referrerPolicy:'no-referrer'}),local?800:14000,stop)
-   if(local||!r.ok||!r.body?.getReader)return bounded(check(r),local?900:120000,stop)
-   const reader=r.body.getReader(),buf=new Uint8Array(size)
-   let pos=0
-   try{
-    while(true){
-     const {value,done}=await bounded(reader.read(),15000,stop)
-     if(done)break
-     buf.set(value,pos);pos+=value.length
-    }
-    if(pos!==size)throw Error('分片不完整')
-    return check(new Response(buf))
-   }finally{reader.releaseLock()}
+ }
+ function scheduleIO(signal,fn){
+  return new Promise((resolve,reject)=>{waiters.push({signal,fn,resolve,reject});pump()})
+ }
+ const cold41=typeof location!=='undefined'&&new URLSearchParams(location.search).get('timing')==='cold'
+ async function read41(k,entry,signal,progress,raw=false){
+  const [name,size,hash]=entry,url='./'+name
+  const cache=await store41(k)
+  async function check(r){
+   if(!r?.ok)throw Error(name)
+   const buf=await r.arrayBuffer()
+   if(buf.byteLength!==size)throw Error('资源长度错误')
+   return verified(buf,hash)
   }
-  try{cache=await bounded(caches.open('yc9-tracksuit-'+mesh.slice(0,12)),900)}catch{}
-  const advance=n=>{loaded+=n;progress(Math.min(99,Math.floor(loaded*100/total)))}
-  async function asset(url,size,hash,cacheOnly=false,lane=0){
-   const check=async r=>{
-    if(!r?.ok)throw Error('资源不可用')
-    const b=await r.arrayBuffer()
-    if(b.byteLength!==size)throw Error('资源长度不符')
-    return verified(b,hash)
-   }
-   if(!cold&&cache)try{return await bounded(cache.match(url).then(check),950)}catch{}
-   if(cacheOnly){
-    if(cold)return null
-    try{return await network(url,{mode:'same-origin',cache:'only-if-cached'},check,size)}catch{return null}
-   }
-   const sources=routes.slice(lane).concat(routes.slice(0,lane))
-   if(sources.length===1||sources[sources.length-1]!=='')sources.push('')
-   for(let i=0;i<sources.length;i++){
-    const mirror=sources[i]
-    if(mirror&&unavailable.has(mirror))continue
+  if(!cold41&&cache)try{
+   const buf=await timeout41(cache.match(url).then(check),1000)
+   progress(size);return buf
+  }catch{}
+  return scheduleIO(signal,async()=>{
+   const ref='yidingduan597-hash/yc9-campus-walk',rev=k==='bt'?'4b70a6c506687dd0bb1a46fc28781043789dab9e':'1346419f022cd42ad7884fc5701caa264406cf6b'
+   const routes=[url]
+   if(!raw&&globalThis.crypto?.subtle&&globalThis.location?.protocol==='https:'&&!globalThis.navigator?.connection?.saveData)
+    routes.push('https://cdn.jsdelivr.net/gh/'+ref+'@'+rev+'/'+name.split('?')[0],'https://raw.githubusercontent.com/'+ref+'/'+rev+'/'+name.split('?')[0])
+   routes.push(url)
+   for(let i=0;i<routes.length;i++){
+    if(signal.aborted)throw Error('已切换')
+    const ctl=new AbortController(),abort=()=>ctl.abort()
+    signal.addEventListener('abort',abort)
     try{
-     const target=mirror?mirror+url.slice(2).split('?')[0]:url
-     const b=await network(target,{cache:i||cold?'reload':'force-cache',priority:'high'},check,size)
-     if(cache)try{cache.put(url,new Response(b)).catch(()=>{})}catch{}
-     return b
-    }catch(e){
-     if(mirror)unavailable.add(mirror)
-     if(i===sources.length-1)throw e
-    }
-   }
-  }
-  async function geometry(){
-   const raw='./track36.bin?v=36'
-   const old=!transport.file&&await asset(raw,bytes,mesh,true)
-   if(old){advance(total-jpgBytes);return old}
-   if(typeof DecompressionStream==='function'){
-    const buffers=[]
-    let cursor=0
-    async function next(_,lane){
-     while(cursor<parts.length){
-      const i=cursor++,[name,size,hash]=parts[i]
-      buffers[i]=await asset('./'+name,size,hash,false,lane%routes.length)
-      advance(size)
+     let r=await timeout41(fetch(routes[i],{cache:i||cold41?'reload':'force-cache',credentials:'omit',referrerPolicy:'no-referrer',signal:ctl.signal}),9000)
+     if(!r.ok)throw Error(name+' '+r.status)
+     if(r.body?.getReader){
+      const reader=r.body.getReader(),buf=new Uint8Array(size)
+      let pos=0
+      while(true){
+       const {value,done}=await timeout41(reader.read(),14000)
+       if(done)break
+       buf.set(value,pos);pos+=value.length;progress(pos)
+      }
+      if(pos!==size)throw Error('资源不完整')
+      r=new Response(buf)
      }
-    }
-    try{
-     const lanes=globalThis.navigator?.connection?.saveData?2:4
-     await Promise.all(Array.from({length:lanes},next))
-    }catch(e){cursor=parts.length;throw e}
-    try{return await unpack(buffers,transport)}
-    catch(e){if(transport.file)throw e;console.warn('解压失败，改用原版高清模型',e)}
+     const buf=await timeout41(check(r),45000)
+     progress(size)
+     if(cache)try{cache.put(url,new Response(buf)).catch(()=>{})}catch{}
+     return buf
+    }catch(e){
+     abort()
+     if(signal.aborted||i===routes.length-1)throw e
+    }finally{signal.removeEventListener('abort',abort)}
    }
-   if(transport.file)throw Error('当前浏览器不支持解压，请更新浏览器')
-   return asset(raw,bytes,mesh)
-  }
-  async function texture(){
-   const file=await asset('./'+(transport.image||'track36.jpg?v=36'),jpgBytes,jpg)
-   advance(jpgBytes)
-   const img=new Image(),src=URL.createObjectURL(new Blob([file],{type:'image/jpeg'}))
-   try{
-    await bounded(new Promise((resolve,reject)=>{
-     img.onload=resolve;img.onerror=()=>reject(Error('纹理解码失败'));img.src=src
-     if(img.decode)img.decode().then(resolve,()=>{if(img.complete)img.naturalWidth?resolve():reject(Error('纹理解码失败'))})
-    }),15000)
-    return img
+  })
+ }
+ async function timeout41(p,ms){
+  let timer
+  try{return await Promise.race([p,new Promise((_,no)=>{timer=setTimeout(()=>no(Error('下载超时')),ms)})])}
+  finally{clearTimeout(timer)}
+ }
+ const stores=new Map()
+ function store41(k){
+  if(!stores.has(k))stores.set(k,(async()=>{try{return await timeout41(caches.open('yc9-tracksuit-'+(kits[k]||original).mesh.slice(0,12)),850)}catch{}})())
+  return stores.get(k)
+ }
+ async function image41(file){
+  const img=new Image(),src=URL.createObjectURL(new Blob([file],{type:'image/jpeg'}))
+  try{
+   await timeout41(new Promise((ok,no)=>{
+    img.onload=()=>ok();img.onerror=()=>no(Error('纹理错误'));img.src=src
+    if(img.decode)img.decode().then(ok,()=>{})
+   }),15000)
+   return img
+  }finally{URL.revokeObjectURL(src)}
+ }
+ async function first41(k,signal,progress){
+  const e=stages[k],compressed=await read41(k,e,signal,n=>progress(n/e[1]),true)
+  const b=await new Response(new Blob([compressed]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
+  const [nv,ni]=new Uint32Array(b,0,2),end=8+16*nv+2*ni
+  const q=new Int16Array(b,8,8*nv),bin=new ArrayBuffer(8+32*nv+4*ni)
+  new Uint32Array(bin,0,2).set([nv,ni])
+  const v=new Float32Array(bin,8,8*nv)
+  for(let i=0;i<v.length;i++)v[i]=q[i]/((i%8)<3?7000:(i%8)<6?32767:30000)
+  new Uint32Array(bin,8+32*nv).set(new Uint16Array(b,8+16*nv,ni))
+  return {bin,img:await image41(b.slice(end)),draft:true}
+ }
+ async function full41(k,signal,progress){
+  const m=kits[k]||original,{parts,nv,ni,jpgBytes,jpg,mesh}=m
+  const total=parts.reduce((s,p)=>s+p[1],jpgBytes),loaded=[]
+  const advance=(i,n)=>{loaded[i]=n;progress(loaded.reduce((s,x)=>s+x,0)/total)}
+  const raw=()=>read41(k,[k==='bt'?'track36.bin?v=36':stages[k][3],8+32*nv+4*ni,mesh],signal,n=>advance(0,n*(total-jpgBytes)/(8+32*nv+4*ni)),true)
+  async function geometry(){
+   if(typeof DecompressionStream!=='function')return raw()
+   const buffers=[]
+   for(let i=0;i<parts.length;i++)buffers.push(await read41(k,parts[i],signal,n=>advance(i,n)))
+   try{return await unpack(buffers,m)}catch(err){
+    if(signal.aborted)throw err
+    loaded.fill(0,0,parts.length)
+    return raw()
    }
-   finally{URL.revokeObjectURL(src)}
   }
-  const [bin,img]=await Promise.all([geometry(),texture()])
+  const [bin,img]=await Promise.all([geometry(),read41(k,[m.image||'track36.jpg?v=36',jpgBytes,jpg],signal,n=>advance(parts.length,n)).then(image41)])
   return {bin,img}
  }
- function load(done,progress=()=>{}){
-  failed=false
-  const id=selected,ticket=++generation
-  const report=p=>{if(ticket===generation)progress(p)}
-  function get(k,callback){
-   if(k.endsWith('h')&&lastHead?.key===k)return lastHead.value
-   if(!pending.has(k)){
-    pending.set(k,fetchModel(callback,kits[k]||original).finally(()=>pending.delete(k)))
-   }
-   return pending.get(k)
-  }
-  const pair=async()=>{
-   if(id==='bt')return get(id,report)
-   let body=0,face=0
-   const update=()=>report(Math.floor(.64*body+.36*face))
-   const [b,head]=await Promise.all([get(id,p=>{body=p;update()}),get(id[0]+'h',p=>{face=p;update()})])
-   lastHead={key:id[0]+'h',value:head};return {...b,head}
-  }
-  pair().then(result=>{if(ticket===generation)data=result})
-    .catch(e=>{if(ticket===generation){failed=true;console.warn(e)}})
-    .then(()=>{if(ticket===generation)done()})
+ function required41(id){return id==='bt'?[id]:[id,id[0]+'h']}
+ function stop41(id){
+  for(const [key,j] of jobs)if(!required41(id).includes(key.slice(1))){jobs.delete(key);j.ctl.abort()}
  }
+ function request41(k,fast,cb){
+  const cache=fast?drafts:resident41,tag=(fast?'L':'H')+k
+  if(cache.has(k)){cb(1);return Promise.resolve(cache.get(k))}
+  if(fast&&resident41.has(k)){cb(1);return Promise.resolve(resident41.get(k))}
+  if(jobs.has(tag)){const j=jobs.get(tag);j.cb=cb;cb(j.n);return j.promise}
+  const j={ctl:new AbortController(),cb,n:0}
+  jobs.set(tag,j)
+  j.promise=(fast?first41:full41)(k,j.ctl.signal,n=>{j.n=n;j.cb(n)}).then(result=>{
+   if(!j.ctl.signal.aborted){
+    cache.set(k,result)
+    if(!fast&&cache.size>3)for(const old of cache.keys())if(!required41(selected).includes(old)){cache.delete(old);break}
+   }
+   return result
+  }).catch(err=>{j.ctl.abort();throw err}).finally(()=>{if(jobs.get(tag)===j)jobs.delete(tag)})
+  return j.promise
+ }
+ async function load(done,progress=()=>{}){
+  failed=false
+  const ticket=++generation,keys=required41(selected)
+  async function pair(fast){
+   let last=-1
+   const amounts=keys.map(()=>0)
+   const [body,head]=await Promise.all(keys.map((k,i)=>request41(k,fast,n=>{
+    amounts[i]=n
+    const p=Math.min(99,Math.floor(100*amounts.reduce((x,y)=>x+y)/keys.length))
+    if(ticket===generation&&p!==last){last=p;progress(p,fast)}
+   })))
+   if(ticket!==generation)return
+   data=head?{...body,head,draft:fast}:body
+   if(fast)progress(0,false)
+  }
+  if(typeof DecompressionStream==='function'&&keys.every(k=>stages[k])&&!keys.every(k=>resident41.has(k))&&!data){
+   try{await pair(true)}catch{}
+  }
+  if(ticket!==generation)return
+  try{await pair(false)}catch(e){if(ticket===generation){failed=true;console.warn(e)}}
+  if(ticket===generation)done()
+ }
+
  function fit(canvas,angle,portrait){
   if(!data)return false
   if(!studio){
@@ -1125,5 +1155,5 @@ const Track36=(()=>{
   studio({yaw:angle,x:0,z:0,base:0,walk:0,run:0,phase:0,side:0,forward:1,look:0,jumping:0,seat:0},[scale*canvas.height/canvas.width,scale,portrait?3.41:2,0])
   return true
  }
- return {motion,load,renderer,select,fit,active,get ready(){return !!data},get failed(){return failed}}
+ return {motion,load,renderer,select,fit,active,get ready(){return !!data&&!data.draft},get visible(){return !!data},get failed(){return failed}}
 })()
