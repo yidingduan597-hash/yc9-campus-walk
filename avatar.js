@@ -675,7 +675,7 @@ const Track36=(()=>{
  function closeFit(){
   if(limited43)free43?.()
  }
- const kits={"gp":{"nv":201100,"ni":1020000,"mesh":"cfa4419001034c4b38c76d6932878490c8bc3747efaf0b6efae83ac7387bf507","negativeZero":[18964,22627,42827,95435,95667,190555,308875,399210,718794,754578,756298,1043338,1123386,1143058,1602645],"image":"gp-1ca5e9e94355.jpg","jpg":"1ca5e9e94355351d23e8faf79e86eadc8fe03ad4e3662984b4f309ccfaee1edf","jpgBytes":2387887,"parts":[["gp-cd686296b585.bin",1000000,"cd686296b58593a9c8a9f2cbc92b0c841d7c6d7cf78c5025757543db1b292f3f"],["gp-c65ba7052a7e.bin",1000000,"c65ba7052a7e0fb76ba66d6eda2751d306800ecd2580b173fd1c5ef39114281c"],["gp-3a2d2e405b2f.bin",1000000,"3a2d2e405b2f432c2e1ec7cafac35df52521b8e92514d15738e31d58be1c412c"],["gp-58140b64503e.bin",715433,"58140b64503e86563c75e920b9dd797782bea592b7c14f737bc33a9bab0abd44"]],"q16":true},"gf":{"nv":215411,"ni":1020000,"mesh":"f11e2bbc9a9719163a2a0e674d50198266edac17bc05d90344b235b9de7cce7a","negativeZero":[30805,31651,48132,48148,55971,56637,94226,98570,218994,331554,731866,749938,891667,943747,1041418,1170570,1170578,1170594,1182906,1523396],"image":"gf-5f33e25e52d3.jpg","jpg":"5f33e25e52d374fad42071a4caf08812a87588da6d257409c4f0a739ce1a60f3","jpgBytes":2257143,"parts":[["gf-f7e5e9c99c05.bin",1000000,"f7e5e9c99c053ae3beb3575c3a853bc25f4a3f21b89fd9c525b9407a9eef4800"],["gf-32798d564fa1.bin",1000000,"32798d564fa1b01e4dc65d4b361c8653481857149a33827468db5d7b5f0f037e"],["gf-d70472dc2479.bin",1000000,"d70472dc24794c20e28efa3333433dbc8ff35f406354824916b933b993086ef8"],["gf-e97ea7f3e0d3.bin",938649,"e97ea7f3e0d39420274b25276f0b0f66a0aea01ac242141133268709ad76163e"]],"q16":true},"bp":{"nv":197792,"ni":1020000,"mesh":"b075dec708d2ee7e520da484234d56147a12f3c3e4ea061b169b06b2138c6174","image":"bp-dd1160307720.jpg","jpg":"dd11603077200be37aaa5fe8b561ed493ce79c4396c07507313b96533b5e3b89","jpgBytes":2354973,"parts":[["bp-d7b89736ec83.bin",1000000,"d7b89736ec830a8ed5da1e2aee03df13b761acdc58c54ee6526dfb6278aa15df"],["bp-22306fcd6f0d.bin",1000000,"22306fcd6f0d2119617474d88ccff430cc6968153dea66457662649fafc94165"],["bp-b2a1b609d38e.bin",1000000,"b2a1b609d38eec5f1e27e0a03b7bfa5cc5ebf28778a133f5ff851b70c4a24cc7"],["bp-67279f4bd893.bin",654327,"67279f4bd893c5b2b0bf47cbd8a0fdbec92b79e6cbe2580b4ebbd81bb6dd6058"]],"negativeZero":[22602,172426,220716,235772,235780,275221,278277,353179,373203,389187,404107,495922,502164,609000,614626,634064,748771,873232,905202,1079156],"q16":true},"bf":{"nv":218062,"ni":1020000,"mesh":"e9e1b95c85523e3ecc6d3f8395fd544b0deee07ac3d8134b5cdd0cb0e0a7f854","image":"bf-6f07d87f527b.jpg","jpg":"6f07d87f527bc51f4c850fb750c95be7b71561dc8d83b6587fba91238369e347","jpgBytes":2556863,"parts":[["bf-79dd54c7fd3f.bin",1000000,"79dd54c7fd3f2ef91aae1e232b862a36929e9969116d3b40b8e328841a260b76"],["bf-00e597cec74d.bin",1000000,"00e597cec74d80961ea818680dfad367358c9578e9fc55fe6e07b120637d9e94"],["bf-8283b6c66dc5.bin",1000000,"8283b6c66dc5aa212dc88c525eb588f56fb01590ef29a05446826fd6871b68cb"],["bf-e4b847f32c3d.bin",941334,"e4b847f32c3db83897efc224526fedda1250b6e901658b2ba82aa8e2d16be1a5"]],"negativeZero":[68770,112050,145666,159957,160021,286324,407140,407236,828220,828484,940883,988402,1024802],"q16":true},"gt":{"nv":206455,"ni":1020000,"mesh":"32b3560c8c51d60e61e259ea03c5cb1c4457c18d5a8338ae66f72dfec1c03950","image":"gt-f13c502bd121.jpg","jpg":"f13c502bd121548814d1f95f0eaa4ddd5d493a808f3fed87d0fad337daed374a","jpgBytes":2999349,"parts":[["gt-68c61f53afab.bin",1000000,"68c61f53afaba0cb75a73d812181e4eab7c0413b160e9d45788d06de06c8b9ff"],["gt-d099fc392cec.bin",1000000,"d099fc392cecdba034aa1734770191515630bb8e072c8a23bc382afc7f31d149"],["gt-dc894cec424c.bin",1000000,"dc894cec424ce115c4a8f4fa2fbb586bdfb0f17177aca6a9dbbdbbc4878ebe02"],["gt-f82ed396144b.bin",818606,"f82ed396144bd6a4c8f5c57a82fb6a5f3eb6fbb63174aac366e8a75bfc6cfde7"]],"negativeZero":[12977,24291,253619,431800,472500,472580,479160,815373,1037573,1043788,1078002,1373464],"q16":true}}
+ const kits={"gp":{"nv":201100,"ni":1020000,"mesh":"cfa4419001034c4b38c76d6932878490c8bc3747efaf0b6efae83ac7387bf507","negativeZero":[18964,22627,42827,95435,95667,190555,308875,399210,718794,754578,756298,1043338,1123386,1143058,1602645],"image":"gp-1ca5e9e94355.jpg","jpg":"1ca5e9e94355351d23e8faf79e86eadc8fe03ad4e3662984b4f309ccfaee1edf","jpgBytes":2387887,"parts":[["gp-cd686296b585.bin",1000000,"cd686296b58593a9c8a9f2cbc92b0c841d7c6d7cf78c5025757543db1b292f3f"],["gp-c65ba7052a7e.bin",1000000,"c65ba7052a7e0fb76ba66d6eda2751d306800ecd2580b173fd1c5ef39114281c"],["gp-3a2d2e405b2f.bin",1000000,"3a2d2e405b2f432c2e1ec7cafac35df52521b8e92514d15738e31d58be1c412c"],["gp-58140b64503e.bin",715433,"58140b64503e86563c75e920b9dd797782bea592b7c14f737bc33a9bab0abd44"]],"q16":true},"gf":{"nv":215411,"ni":1020000,"mesh":"f11e2bbc9a9719163a2a0e674d50198266edac17bc05d90344b235b9de7cce7a","negativeZero":[30805,31651,48132,48148,55971,56637,94226,98570,218994,331554,731866,749938,891667,943747,1041418,1170570,1170578,1170594,1182906,1523396],"image":"gf-5f33e25e52d3.jpg","jpg":"5f33e25e52d374fad42071a4caf08812a87588da6d257409c4f0a739ce1a60f3","jpgBytes":2257143,"parts":[["gf-f7e5e9c99c05.bin",1000000,"f7e5e9c99c053ae3beb3575c3a853bc25f4a3f21b89fd9c525b9407a9eef4800"],["gf-32798d564fa1.bin",1000000,"32798d564fa1b01e4dc65d4b361c8653481857149a33827468db5d7b5f0f037e"],["gf-d70472dc2479.bin",1000000,"d70472dc24794c20e28efa3333433dbc8ff35f406354824916b933b993086ef8"],["gf-e97ea7f3e0d3.bin",938649,"e97ea7f3e0d39420274b25276f0b0f66a0aea01ac242141133268709ad76163e"]],"q16":true},"bp":{"nv":197792,"ni":1020000,"mesh":"b075dec708d2ee7e520da484234d56147a12f3c3e4ea061b169b06b2138c6174","image":"bp-dd1160307720.jpg","jpg":"dd11603077200be37aaa5fe8b561ed493ce79c4396c07507313b96533b5e3b89","jpgBytes":2354973,"parts":[["bp-d7b89736ec83.bin",1000000,"d7b89736ec830a8ed5da1e2aee03df13b761acdc58c54ee6526dfb6278aa15df"],["bp-22306fcd6f0d.bin",1000000,"22306fcd6f0d2119617474d88ccff430cc6968153dea66457662649fafc94165"],["bp-b2a1b609d38e.bin",1000000,"b2a1b609d38eec5f1e27e0a03b7bfa5cc5ebf28778a133f5ff851b70c4a24cc7"],["bp-67279f4bd893.bin",654327,"67279f4bd893c5b2b0bf47cbd8a0fdbec92b79e6cbe2580b4ebbd81bb6dd6058"]],"negativeZero":[22602,172426,220716,235772,235780,275221,278277,353179,373203,389187,404107,495922,502164,609000,614626,634064,748771,873232,905202,1079156],"q16":true},"bf":{"face":["bf-c28ac07ccfa4.jpg",2614705,"c28ac07ccfa43d5121abdc2299546cf8e10581fa88a97307ed92ceb537b449bb"],"nv":472003,"ni":2118261,"mesh":"21a221486c2df461e23adfacd9af174c9cb9d7c7a97fa8c4ab73bc8dbd9eb80b","image":"bf-6f07d87f527b.jpg","jpg":"6f07d87f527bc51f4c850fb750c95be7b71561dc8d83b6587fba91238369e347","jpgBytes":2556863,"parts":[["bf-c095c650c951.bin",1000000,"c095c650c951d3471c9ad27cbc806c9a09ff299a7a75ea70b7f0db74908b2c47"],["bf-dd59b2fd6e1b.bin",1000000,"dd59b2fd6e1b9629586ab90dcc219d71fc57be4871730664d56cefdcf319de6a"],["bf-26433a7fe1cc.bin",1000000,"26433a7fe1cc53c24555c5a292d696350e26cf39cb34fbcc2e1a945008fa7ec9"],["bf-58d594064e4c.bin",1000000,"58d594064e4c2df58b1a21a2f6bbd8428204a4cdde9757d1deadf8039c3d6d7f"],["bf-1e4fa058971c.bin",1000000,"1e4fa058971c3d6145a6fa19742476a2f59e72a86111ce84e438da03cd35629b"],["bf-e8326bfed4da.bin",1000000,"e8326bfed4dac0c9dc5e2811a0a95286a9104a8a4fc91944062ff7df2ab376d7"],["bf-fe3d9e3618ed.bin",1000000,"fe3d9e3618ed36350ff7e50ccac4a4df341035e303269c81e43b35850f78a80d"],["bf-d5422d01986d.bin",1000000,"d5422d01986ddfc19d19a9b49fd921de071010aed05899b569bfd1fc33de2f8b"],["bf-175a33654e9c.bin",426456,"175a33654e9c15354366f77a8e4dbb352ed414c06ad9dc09ef11b47a5de7fc2c"]],"negativeZero":[68770,112050,145658,159957,160021,887488,890544,890632,949373,1195402,1655605,1752675,1942765,2032099,2300034,2315620,2410856,2446965,2484604,2518416,2611148,2639355,2835972,2933176,2943884,2953832,2958136,3104675,3496476,3613323],"q16":true},"gt":{"nv":206455,"ni":1020000,"mesh":"32b3560c8c51d60e61e259ea03c5cb1c4457c18d5a8338ae66f72dfec1c03950","image":"gt-f13c502bd121.jpg","jpg":"f13c502bd121548814d1f95f0eaa4ddd5d493a808f3fed87d0fad337daed374a","jpgBytes":2999349,"parts":[["gt-68c61f53afab.bin",1000000,"68c61f53afaba0cb75a73d812181e4eab7c0413b160e9d45788d06de06c8b9ff"],["gt-d099fc392cec.bin",1000000,"d099fc392cecdba034aa1734770191515630bb8e072c8a23bc382afc7f31d149"],["gt-dc894cec424c.bin",1000000,"dc894cec424ce115c4a8f4fa2fbb586bdfb0f17177aca6a9dbbdbbc4878ebe02"],["gt-f82ed396144b.bin",818606,"f82ed396144bd6a4c8f5c57a82fb6a5f3eb6fbb63174aac366e8a75bfc6cfde7"]],"negativeZero":[12977,24291,253619,431800,472500,472580,479160,815373,1037573,1043788,1078002,1373464],"q16":true}}
  const key=s=>(s.girl?'g':'b')+s.kit[0]
  const active=s=>key(s)==='bt'||!!kits[key(s)]
  let selected='bt',generation=0
@@ -889,10 +889,11 @@ const Track36=(()=>{
   const fs=(log?'#extension GL_EXT_frag_depth : enable\n':'')+`
   precision highp float;
   varying vec3 normal; varying vec2 st; varying float distanceZ,hideHead,neckBlend; varying vec2 stitch; varying vec4 anchor;
-  uniform sampler2D cloth,letters;
+  uniform sampler2D cloth,letters; uniform bool separateFace;
   void main(){
    if(hideHead>3.20)discard;vec3 N=normalize(normal);
-   vec3 albedo=texture2D(cloth,st).rgb;
+   vec3 albedo=texture2D(cloth,separateFace?vec2(st.x*2.,st.y):st).rgb;
+   if(separateFace && st.x>.5)albedo=texture2D(letters,vec2(st.x*2.-1.,st.y),-2.35).rgb;
    if(anchor.w==3.){
     float y=anchor.y,x=abs(anchor.x),z=anchor.z;
     float tissue=smoothstep(.40,.78,albedo.r)*smoothstep(.05,.16,albedo.r-albedo.b);
@@ -940,6 +941,58 @@ const Track36=(()=>{
    
 
 
+   if(abs(anchor.w-2.)<.25){
+    float x=abs(anchor.x),y=anchor.y;
+    float bare=max(smoothstep(3.25,3.37,y),smoothstep(.34,.41,x)*smoothstep(1.38,1.51,y)*(1.-smoothstep(1.88,2.04,y)));
+    float skin59=bare*smoothstep(.40,.72,albedo.r)*smoothstep(.06,.17,albedo.r-albedo.b);
+    albedo+=skin59*vec3(.008,.018,.019);
+    float mouth=length(vec2(x/.062,(y-3.502)/.015));
+    albedo+=vec3(.004,-.022,-.017)*(1.-smoothstep(.65,1.14,mouth))*smoothstep(.16,.21,anchor.z);
+   }
+   if(abs(anchor.w-4.)<.25){
+    vec3 q=anchor.xyz;
+    float e=length((vec2(abs(q.x),q.y)-vec2(.083,3.649))/vec2(.068,.044));
+    float weight=(1.-smoothstep(.8,1.24,e))*smoothstep(.083,.146,q.z);
+    float red=smoothstep(.112,.39,albedo.r-albedo.g)*smoothstep(.25,.57,albedo.r);
+    albedo=mix(albedo,vec3(.73,.518,.475)+vec3(.17,.29,.28)*albedo.g,weight*red*.80);
+   
+    float iris=length((vec2(abs(q.x),q.y)-vec2(.081,3.651))/vec2(.027,.026));
+    float ring=smoothstep(.26,.72,iris)*(1.-smoothstep(.80,1.06,iris));
+    albedo+=vec3(.121,.066,.034)*ring*weight*(1.-smoothstep(.15,.37,albedo.r))*smoothstep(3.647,3.663,3.655+(3.652-q.y));
+   }
+   if(abs(anchor.w-2.)<.25){
+    vec3 a=anchor.xyz;
+    float skin=smoothstep(.22,.54,albedo.r)*smoothstep(.048,.15,albedo.r-albedo.b);
+    if(st.x>.5) {
+     albedo+=vec3(.137,.13,.131)*skin;
+     vec2 iris61=vec2(abs(a.x)-.076,a.y-3.648);
+     float e=length(iris61/vec2(.044,.022));
+     float eye=(1.-smoothstep(.84,1.17,e))*smoothstep(.145,.175,a.z);
+     float dark=1.-smoothstep(.18,.38,albedo.r);
+     float iris=1.-smoothstep(.012,.018,length(iris61));
+     albedo+=eye*iris*dark*vec3(.102,.065,.038)*(1.-smoothstep(-.008,.002,iris61.y));
+     albedo=mix(albedo,vec3(.99,.963,.93),.87*eye*(1.-smoothstep(.0017,.0042,length(iris61-vec2(-.005,.004)))));
+     albedo.gb+=eye*smoothstep(.16,.35,albedo.r-albedo.g)*vec2(.052,.049);
+     float white=smoothstep(.44,.71,albedo.r)*(1.-smoothstep(.057,.14,albedo.r-albedo.b));
+     albedo=mix(albedo,vec3(.986,.969,.953),.55*eye*white);
+     
+    }
+    float ring=3.376+.038*(1.-smoothstep(-.112,.013,a.z));
+    float band=(1.-smoothstep(.009,.062,abs(a.y-ring)))*(1.-smoothstep(.102,.132,a.z));
+    albedo=mix(albedo,vec3(.944,.766,.701),band*(1.-smoothstep(.012,.04,abs(a.y-ring))*(1.-skin*.88)));
+   }
+
+   if(abs(anchor.w-4.)<.25){
+    vec3 a=anchor.xyz;float ax=abs(a.x);
+    float rear=(1.-smoothstep(-.025,.012,a.z))*smoothstep(.05,.078,ax)*smoothstep(3.225,3.32,a.y)*(1.-smoothstep(3.568,3.584,a.y));
+    float fringe=smoothstep(.155,.176,ax)*smoothstep(.056,.09,a.z)*smoothstep(3.60,3.625,a.y)*smoothstep(.213,.239,a.z+ax*ax*2.9)*(1.-smoothstep(3.7,3.74,a.y));
+    float loose=smoothstep(.162,.177,ax)*smoothstep(.069,.085,a.z)*smoothstep(3.554,3.58,a.y)*(1.-smoothstep(3.65,3.68,a.y));
+    fringe=max(fringe,loose);
+    float crimson=smoothstep(.16,.31,albedo.r-albedo.g)*smoothstep(.13,.16,ax)*smoothstep(3.635,3.65,a.y);
+    fringe=max(fringe,crimson);
+    vec3 hair=vec3(.14,.091,.083)+.061*albedo.r;
+    albedo=mix(albedo,hair,max(rear,fringe)*smoothstep(.11,.22,albedo.r));
+   }
    float key=max(dot(N,normalize(vec3(.55,.69,.63))),0.);
    float fill=max(dot(N,normalize(vec3(-.76,.16,.5))),0.);
    float rim=pow(1.-abs(clamp(N.z,-1.,1.)),3.)*max(N.y+.35,0.);
@@ -960,7 +1013,8 @@ const Track36=(()=>{
   const loc=Object.fromEntries(['camera','dir','proj','model','gait','action','stepH','leftFoot','rightFoot','anglePair','cloth'].map(k=>[k,gl.getUniformLocation(pg,k)]))
   const vertex=gl.createBuffer(),indices=gl.createBuffer(),texture=gl.createTexture()
   const letters=gl.createTexture(),print=gl.getUniformLocation(pg,'letters')
-  let stitched=false
+  const separateFace=gl.getUniformLocation(pg,'separateFace')
+  let portrait=null,stitched=false
   let count=0,resident
   function drawPart(data,s,cam,angles,projection,restore){
    gl.activeTexture(gl.TEXTURE0)
@@ -987,8 +1041,10 @@ const Track36=(()=>{
     }
     if(gl.getError())throw Error("角色显存不足")
     // Validate actual level zero on upload. Complete geometry can still sample black.
+    function upload62(target,img){
+     gl.bindTexture(gl.TEXTURE_2D,target)
     const cap=gl.getParameter(gl.MAX_TEXTURE_SIZE)
-    const img=data.img,w=img.naturalWidth||img.width,h=img.naturalHeight||img.height
+    const w=img.naturalWidth||img.width,h=img.naturalHeight||img.height
     const prev=gl.getParameter(gl.FRAMEBUFFER_BINDING)
     let ok=false,err
     for(const limit of [cap,Math.min(2048,cap),Math.min(1024,cap)]){
@@ -1014,7 +1070,7 @@ const Track36=(()=>{
       }
       if(gl.getError())throw Error('纹理上传失败')
       gl.bindFramebuffer(gl.FRAMEBUFFER,fb)
-      gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,texture,0)
+      gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,target,0)
       if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('纹理不完整')
       const px=new Uint8Array(4)
       const read56=performance.now();let valid=false
@@ -1034,6 +1090,14 @@ const Track36=(()=>{
      finally{gl.bindFramebuffer(gl.FRAMEBUFFER,prev);gl.deleteFramebuffer(fb)}
     }
     if(!ok)throw err
+    }
+    if(portrait){gl.deleteTexture(portrait);portrait=null}
+    if(data.face){
+     portrait=gl.createTexture()
+     if(!portrait)throw Error('portrait allocation')
+     upload62(portrait,data.face)
+    }
+    upload62(texture,data.img)
     record56(data.draft?"previewGPU":"hdGPU",begin56)
     count=ni;resident=data
 
@@ -1043,7 +1107,13 @@ const Track36=(()=>{
    const U=(k,...v)=>gl.uniform4f(loc[k],...v)
    gl.uniform1i(loc.cloth,0)
    let foliage
-   if(selected==='gt'){
+   gl.uniform1i(separateFace,data.face?1:0)
+   if(data.face){
+    gl.activeTexture(gl.TEXTURE1)
+    foliage=gl.getParameter(gl.TEXTURE_BINDING_2D)
+    gl.bindTexture(gl.TEXTURE_2D,portrait)
+    gl.uniform1i(print,1);gl.activeTexture(gl.TEXTURE0)
+   }else if(selected==='gt'){
     gl.activeTexture(gl.TEXTURE1)
     foliage=gl.getParameter(gl.TEXTURE_BINDING_2D)
     gl.bindTexture(gl.TEXTURE_2D,letters)
@@ -1068,7 +1138,7 @@ const Track36=(()=>{
    U('anglePair',L.arm,L.elbow,R.arm,R.elbow)
    U('stepH',s.crouch||0,({bp:1,bf:2,gt:3,gp:4,gf:5}[selected]||0),s.breath||0,s.compensate||0)
    if(uintIndices)gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_INT,0);else gl.drawArrays(gl.TRIANGLES,0,count)
-   if(selected==='gt'){
+   if(data.face||selected==='gt'){
     gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,foliage);gl.activeTexture(gl.TEXTURE0)
    }
    if(restore){
@@ -1094,6 +1164,7 @@ const Track36=(()=>{
    if(gl.isContextLost())return
    gl.activeTexture(gl.TEXTURE0)
    gl.bindTexture(gl.TEXTURE_2D,texture)
+   if(portrait){gl.deleteTexture(portrait);portrait=null}
    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,null)
    for(const [type,buf] of [[gl.ARRAY_BUFFER,vertex],[gl.ELEMENT_ARRAY_BUFFER,indices]]){
     gl.bindBuffer(type,buf);gl.bufferData(type,0,gl.STATIC_DRAW)
@@ -1155,7 +1226,7 @@ const Track36=(()=>{
   plane(2+8*nv,1,ni)
   return verified(out.buffer,transport.mesh)
  }
- const stages={"bt":["bt-3e9a89e77d43.bin",739188,"3e9a89e77d437cb8ed4528dabcf81d73303a46418cce87f3526ba7a2e3d90443","bt-043d90a37a9a.raw"],"gp":["gp-f99f6357c063.bin",581423,"f99f6357c063490c62777128f1810ecab8d413c6d9ae91c547c049558402bac4","gp-cfa441900103.raw"],"gf":["gf-50315346518e.bin",587584,"50315346518e2dbab3aaabce9d04e25278ef8943ae48c7dc519947220f5cbea9","gf-f11e2bbc9a97.raw"],"bp":["bp-fd8690ddba12.bin",578406,"fd8690ddba12d7c279cb98008e1f0a7176e24f42a8c037317c07b6cbd2b5b6b8","bp-b075dec708d2.raw"],"bf":["bf-fe03639afc66.bin",580366,"fe03639afc667b156240a74711dd4a28d18a44079455fa198694b8a4cf252d88","bf-e9e1b95c8552.raw"],"gt":["gt-d725ac3c9a7c.bin",589779,"d725ac3c9a7cfbb3e11380bc7bb1b14e36ec9d6ef3d0f4b702d4e3777ca7d6be","gt-32b3560c8c51.raw"]}
+ const stages={"bt":["bt-3e9a89e77d43.bin",739188,"3e9a89e77d437cb8ed4528dabcf81d73303a46418cce87f3526ba7a2e3d90443","bt-043d90a37a9a.raw"],"gp":["gp-f99f6357c063.bin",581423,"f99f6357c063490c62777128f1810ecab8d413c6d9ae91c547c049558402bac4","gp-cfa441900103.raw"],"gf":["gf-50315346518e.bin",587584,"50315346518e2dbab3aaabce9d04e25278ef8943ae48c7dc519947220f5cbea9","gf-f11e2bbc9a97.raw"],"bp":["bp-fd8690ddba12.bin",578406,"fd8690ddba12d7c279cb98008e1f0a7176e24f42a8c037317c07b6cbd2b5b6b8","bp-b075dec708d2.raw"],"bf":["bf-4e15a8bfe0e7.bin",1064444,"4e15a8bfe0e795323673197ab776df4e5d0677522a0b8fe02fccf6d80bb45fd2","bf-21a221486c2d.raw"],"gt":["gt-d725ac3c9a7c.bin",589779,"d725ac3c9a7cfbb3e11380bc7bb1b14e36ec9d6ef3d0f4b702d4e3777ca7d6be","gt-32b3560c8c51.raw"]}
  // Keep at most two active HTTP transfers across both halves and all selections.
  const resident41=new Map(), drafts=new Map(), jobs=new Map(), waiters=[]
  let busy=0
@@ -1265,9 +1336,9 @@ const Track36=(()=>{
  }
  async function full41(k,signal,progress){
   const m=kits[k]||original,{parts,nv,ni,jpgBytes,jpg,mesh}=m
-  const total=parts.reduce((s,p)=>s+p[1],jpgBytes),loaded=[]
+  const total=parts.reduce((s,p)=>s+p[1],jpgBytes)+(m.face?.[1]||0),loaded=[]
   const advance=(i,n)=>{loaded[i]=n;progress(loaded.reduce((s,x)=>s+x,0)/total)}
-  const raw=()=>read41(k,[k==='bt'?'track36.bin?v=36':stages[k][3],8+32*nv+4*ni,mesh],signal,n=>advance(0,n*(total-jpgBytes)/(8+32*nv+4*ni)),true)
+  const raw=()=>read41(k,[k==='bt'?'track36.bin?v=36':stages[k][3],8+32*nv+4*ni,mesh],signal,n=>advance(0,n*(total-jpgBytes-(m.face?.[1]||0))/(8+32*nv+4*ni)),true)
   async function geometry(){
    if(typeof DecompressionStream!=='function'||typeof Blob.prototype.stream!=='function')return raw()
    const buffers=[]
@@ -1287,8 +1358,9 @@ const Track36=(()=>{
     return raw()
    }
   }
-  const [img,bin]=await Promise.all([read41(k,[m.image||'track36.jpg?v=36',jpgBytes,jpg],signal,n=>advance(parts.length,n)).then(image41),geometry()])
-  return {bin,img}
+  const [img,bin,face]=await Promise.all([read41(k,[m.image||'track36.jpg?v=36',jpgBytes,jpg],signal,n=>advance(parts.length,n)).then(image41),geometry(),
+   m.face?read41(k,m.face,signal,n=>advance(parts.length+1,n)).then(image41):null])
+  return {bin,img,face}
  }
  function required41(id){return [id]}
  function stop41(id){
