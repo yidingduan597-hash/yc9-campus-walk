@@ -691,37 +691,40 @@ const Track36=(()=>{
  const ease=t=>sat(t)**2*(3-2*sat(t))
  function motion(s){
   const walk=s.walk,run=s.run,jump=s.jumping,sit=s.seat
-  const wave=Math.cos(s.phase*2)
+  const pace=sat(run/Math.max(.001,walk))
   const beat=(s.phase/Math.PI+16)%1
-  const flight=.085*run*Math.sin(Math.PI*sat((beat-.70)/.30))**2
+  const stance=.55-.20*pace
+  const flight=.075*run*Math.sin(Math.PI*sat((beat-.70)/.30))**2
+  const contact=.5+.5*Math.cos(2*s.phase-.80)
   const drop=sit?sit+.163-1.98:
-    (-.042+.026*wave)*walk+run*(-.058-.058*Math.sin(s.phase*2))+flight-.089*jump-(s.landing||0)-.59*(s.crouch||0)
+    walk*(-.033-.076*contact)+run*(-.036-.035*contact)+flight-.085*jump-(s.landing||0)-.59*(s.crouch||0)
+  // Rest-space outsole extent relative to each ankle. The margin covers toe roll.
+  const [heel,front,width]=({bt:[.207,.47,.15],bp:[.205,.46,.145],bf:[.19,.444,.144],
+    gt:[.162,.468,.141],gp:[.212,.466,.138],gf:[.167,.418,.128]})[selected]
   const foot=side=>{
    const t=(s.phase/(Math.PI*2)+(side>0?.5:0)+8)%1
-   const stance=.55-.20*run
    const u=sat((t-stance)/(1-stance)),k=Math.sin(u*Math.PI)
+   // A planted sole moves back by the distance travelled during support.
    const swing=t<stance?1-2*t/stance:2*ease(u)-1
-   // In a run the heel first folds up behind the body, then the knee drives through.
-   const drive=walk*swing-run*.31*k*(1-u)
-
-   const stride=s.stairs?.48:.69+.085*run
+   const drive=walk*swing-run*.23*k*(1-u)
+   const stride=stance*(s.stairs?14/12:1.35+.8*pace)
    const dz=drive*s.forward*stride+jump*(.10+.18*side)
-   const drift=-s.side*drive*.18
+   const drift=-s.side*drive*.152
    // Widen the leading foot for a side-step without crossing ankles.
-   const x=side*((selected[0]==="g"?.196:selected==="bt"?.248:.233)-.046*walk-.015*run+.137*Math.abs(s.side)*walk)+drift
+   const x=side*((selected[0]==="g"?.196:selected==="bt"?.248:.233)-(selected[0]==="g"?.028:.043)*walk-.008*run+.137*Math.abs(s.side)*walk)+drift
    const z=sit?(s.bench?1.127:.903):-.051+dz
-   const toe=(walk*.14+run*.62)*k*(1-u)-.115*walk*Math.sin(Math.PI*u**3)
-   const lift=walk*k*(.152+(s.stairs?.19:0))+.45*run*k*(1.36-u)+flight+jump*(.28+.13*side)
+   const toe=(walk*.19+run*.55)*k*(1-u)-.092*walk*Math.sin(Math.PI*u**3)
+   const lift=walk*k*(.139+(s.stairs?.228:0))+.45*run*k*(1.31-u)+flight+jump*(.28+.13*side)
    let ground=0
    if(s.floorAt){
     // Sample both edges and the central line. Rotating about the ankle lowers
     // the toe when the heel comes up. Include that in the support height.
     const c=Math.cos(toe),sn=Math.sin(toe)
     let support=-Infinity
-    for(const along of [-.207,-.095,.04,.175,.305,.407,.47]){
-     const across=along>.45?.08:along<-.15?.093:.141
+    for(const along of [-heel,-.095,.04,.158,.277,front-.064,front]){
+     const across=along===front?.085:along<-.15?.102:width
      const f=z+along*c-.22*sn+Math.sign(along)*.07*Math.abs(sn)
-     const offset=.22*(1-c)-Math.max(-.187,Math.min(.448,along))*sn
+     const offset=.22*(1-c)-Math.max(.012-heel,Math.min(front-.014,along))*sn
      for(const edge of [-across,0,across]){
       const y=s.floorAt(x+edge*side+.033*side*along,f)
       if(Number.isFinite(y))support=Math.max(support,y-offset)
@@ -730,10 +733,10 @@ const Track36=(()=>{
     if(Number.isFinite(support))ground=support-s.base+(s.girl&&s.kit!=='polo'&&s.stairs?.006:0)
    }
    const y=.22+.010+lift+(jump?Math.max(0,ground):ground)
-   const shoulder=Math.cos(2*Math.PI*(t+.065))*s.forward
-   const arm=.052-.235*walk*shoulder-run*(.422+.247*shoulder)+.13*jump
-   const elbow=.105*walk+run*(1.363+.068*shoulder)+.38*jump
-   return {x,z,y,toe,arm:sit?-.065:arm-.48*(s.crouch||0),elbow:sit?.82:elbow+.47*(s.crouch||0),lift,ground}
+   const shoulder=Math.cos(2*Math.PI*(t+.023+.053*pace))*s.forward
+   const arm=.042-.249*walk*shoulder-run*(.364+.286*shoulder)+jump*(.14-.20*side)
+   const elbow=.14*walk+run*(1.196-.132*shoulder)+.45*jump
+   return {x,z,y,toe,arm:sit?-.10:arm+.38*(s.crouch||0),elbow:sit?.90:elbow+.64*(s.crouch||0),lift,ground}
   }
   const left=foot(1),right=foot(-1)
   return {left,right,drop}
@@ -817,6 +820,22 @@ const Track36=(()=>{
      v.yz=mix(v.yz,cloth,top*drape);
     }
     if(stepH.y==5.&&sit==0.&&ax<.50)v.z+=smoothstep(1.64,1.74,h)*(1.-smoothstep(1.74,2.,h))*(.14*jump+.05*run+stepH.x*.018);
+    if(stepH.y==5.&&sit==0.&&ax<.50){
+     float hem=smoothstep(1.55,1.64,h)*(1.-smoothstep(1.68,2.04,h))*(1.-smoothstep(.43,.50,ax));
+     float front=smoothstep(.01,.17,pos.z);
+     float flare=1.-smoothstep(1.67,2.2,h);
+     vec2 cloth=vec2(h+shift+.07*front*flare,pos.z+(.03+.05*front)*flare);
+     v.yz=mix(v.yz,cloth,stepH.x*smoothstep(1.565,1.654,h)*(1.-smoothstep(.435,.5,ax)));
+     // Smooth the joined front pleats across the two leg transforms.
+     float panel=smoothstep(1.647,1.69,h)*(1.-smoothstep(1.76,2.01,h))*(1.-smoothstep(.39,.49,ax));
+     float raised=clamp(max(leftFoot.y,rightFoot.y)*1.35,0.,1.);
+     float carry=panel*smoothstep(.138,.218,pos.z)*max(walk,jump)*(1.-stepH.x);
+     vec2 skirtPos=vec2(h+shift+.036*run+.055*jump+.041*raised,pos.z+.073*walk+.038*run+.116*jump+.081*raised);
+     v.yz=mix(v.yz,skirtPos,carry);
+     float inside=smoothstep(1.29,1.48,h)*(1.-smoothstep(1.657,1.71,h))*(1.-smoothstep(.37,.43,ax));
+     v.z-=inside*max(0.,v.z-(.285+.082*raised+.072*jump))*max(walk,jump);
+     v.z+=hem*front*(.035*run);
+    }
     n.yz=rot(leg*mix(a,foot.w,shoe))*n.yz;
     v.x+=leg*(foot.x-pivot.x)*(1.-smoothstep(.32,1.86,h));
    }else v.y+=shift;
@@ -830,12 +849,14 @@ const Track36=(()=>{
     v.x+=arm*side*(.017*wrist-float(sit>0.)*(stepH.y>.5?.142*(1.-smoothstep(1.96,2.64,h)):.155*wrist)+.019*walk+.048*jump+.025*run-.047*run*wrist);
    }
    float above=smoothstep(1.83,3.04,h);
-   float twist=.071*walk*cos(phase+.28)*action.y*(1.-smoothstep(3.06,3.48,h));
+   float twist=(.06*walk+.033*run)*cos(phase+.19)*action.y*(1.-smoothstep(3.06,3.48,h));
    v.xz=rot(twist*above)*v.xz;
    n.xz=rot(twist*above)*n.xz;
-   v.x+=.028*sin(phase)*walk*smoothstep(.3,2.2,h);
+   v.x+=(.033*walk-.017*run)*sin(phase)*smoothstep(.3,2.2,h);
    v.z+=max(h-2.,0.)*((.027*walk+.136*run)*action.y+.056*jump);
-   v.z+=stepH.x*.21*smoothstep(1.9,3.37,h);
+   // Keep the weight over the supporting foot through the squat.
+   v.z-=stepH.x*.129*smoothstep(.37,1.95,h);
+   v.z+=stepH.x*.388*smoothstep(1.9,3.37,h);
    v.y+=stepH.z*.009*smoothstep(2.1,3.4,h);
    if(proj.w>.5){
     hideHead=h;
