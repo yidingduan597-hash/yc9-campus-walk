@@ -31,6 +31,8 @@ nav.panel{flex-wrap:nowrap;justify-content:flex-start;max-width:94vw}nav button{
 @media(max-width:760px){aside.panel{font-size:12px!important;right:7px;top:9px}aside.panel button{padding:8px 6px}header h1{font-size:15px}header small,header h1 i,header #sub{display:none}header{top:10px;left:8px;padding:8px}header h1{margin:0}}
 @media(max-width:440px){aside.panel{max-width:66vw;flex-wrap:wrap;justify-content:flex-end}aside.panel button{padding:8px 5px}#savePic{display:none}}
 @media(max-width:360px){header{display:none}aside.panel{max-width:96vw}}
+#timing38{max-width:min(95vw,640px);overflow-wrap:anywhere}
+@media(max-width:680px){#closet button{touch-action:manipulation}#closet .chooseOutfit{overscroll-behavior:contain}#trackStatus{white-space:normal;line-height:1.35}}
 </style><style>@media(max-width:540px){#tag{display:none}aside.panel{max-width:65vw}#options{padding:16px}}#aim{width:6px;height:6px;background:#fff9;border:1px solid #ffffffde}
 .playerActions,.pair{display:flex;gap:5px;margin-top:6px}
 .playerActions button,.pair button,#sit{flex:1;white-space:nowrap;padding:9px 5px;background:#e2efe9;color:#174e45;font-size:12px;border-radius:9px}
@@ -69,7 +71,7 @@ nav.tucked{opacity:0;pointer-events:none}nav.tucked:focus-within{opacity:1;point
 </style><script>
 (()=>{try{
  if(typeof DecompressionStream!=='function'||typeof Blob.prototype.stream!=='function')return
- const q=new URLSearchParams(location.search),view=q.get('view'),names={"bt": "bt-3e9a89e77d43.bin", "gp": "gp-f99f6357c063.bin", "gf": "gf-50315346518e.bin", "bp": "bp-fd8690ddba12.bin", "bf": "bf-1a301378795f.bin", "gt": "gt-b287eee5a158.bin"}
+ const q=new URLSearchParams(location.search),view=q.get('view'),names={"bt": "bt-3e9a89e77d43.bin", "gp": "gp-f99f6357c063.bin", "gf": "gf-50315346518e.bin", "bp": "bp-fd8690ddba12.bin", "bf": "bf-fe03639afc66.bin", "gt": "gt-d725ac3c9a7c.bin"}
  let id=q.get('kit')
  if(!Object.hasOwnProperty.call(names,id)){
   let p={}
@@ -77,8 +79,10 @@ nav.tucked{opacity:0;pointer-events:none}nav.tucked:focus-within{opacity:1;point
   id=['motion','bench','stairs','run','down','back','front','closet'].includes(view)?'bt':(p.girl?'g':'b')+({formal:'f',polo:'p'}[p.kit]||'t')
  }
  const url='./'+names[id],ctl=new AbortController()
- const response=fetch(url,{signal:ctl.signal,cache:q.get('timing')==='cold'?'reload':'force-cache',credentials:'omit',referrerPolicy:'no-referrer',priority:'low'}).catch(()=>null)
- window.early44={url,ctl,response}
+ const response=fetch(url,{signal:ctl.signal,cache:q.get('timing')==='cold'?'reload':'force-cache',credentials:'omit',referrerPolicy:'no-referrer',priority:'high'}).catch(()=>null)
+ const pending56={url,ctl,response,start:performance.now()}
+ response.then(()=>pending56.headers=performance.now())
+ window.early44=pending56
 }catch{}})()
 </script><style>
 #trackStatus{font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;background:#fffefaee;box-shadow:0 3px 16px #102a2921}
@@ -120,7 +124,7 @@ nav.tucked{opacity:0;pointer-events:none}nav.tucked:focus-within{opacity:1;point
 </dialog>
 <dialog id="closet" aria-labelledby="closetTitle">
 <div class="fitting"><canvas id="mirror" width="420" height="840" aria-label="校服预览，左右拖动可旋转"></canvas><div><button id="reverse">↻ 翻面</button><button id="detail">近看</button></div></div>
-<div class="chooseOutfit"><small>银川九中　/　校园漫游 · V53</small><h2 id="closetTitle">我的校服</h2>
+<div class="chooseOutfit"><small>银川九中　/　校园漫游 · V56</small><h2 id="closetTitle">我的校服</h2>
 <div class="pair"><button id="boy">男生</button><button id="girl">女生</button></div>
 <button id="wardrobeStatus" type="button" hidden></button><div class="uniforms"><button id="tracksuit">日常运动服</button><button id="polo" hidden>夏季短袖</button><button id="formal" hidden>西装制服</button></div>
 <button id="outfitDone">回到校园</button></div></dialog>

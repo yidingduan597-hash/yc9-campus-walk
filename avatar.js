@@ -683,7 +683,7 @@ const Track36=(()=>{
  function select(s){
   const next=key(s)
   if(selected===next)return
-  stop41(next);selected=next;generation++;failed=false;data=drafts.get(next)||null
+  stop41(next);if(detail56)globalThis.trace56=[];selected=next;generation++;failed=false;data=resident41.get(next)||drafts.get(next)||null
  }
  // Model axes: +Z forward, +X character left, Y measured from soles.
  // The shared rig runs once per pose. Both cameras, shadows and terrain use its footprints.
@@ -947,6 +947,7 @@ const Track36=(()=>{
    gl.bindTexture(gl.TEXTURE_2D,texture)
    gl.bindBuffer(gl.ARRAY_BUFFER,vertex);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,indices)
    if(resident!==data){
+    const begin56=performance.now()
     for(let i=0;i<4&&gl.getError();i++){}
 
     const [nv,ni]=new Uint32Array(data.bin,0,2)
@@ -995,11 +996,12 @@ const Track36=(()=>{
       gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,texture,0)
       if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('纹理不完整')
       const px=new Uint8Array(4)
-      let valid=false
+      const read56=performance.now();let valid=false
       for(const [x,y] of [[.5,.5],[.25,.25],[.75,.75],[.5,.25],[.25,.75],[.75,.25]]){
        gl.readPixels(x*W|0,y*H|0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px)
        if(px[0]+px[1]+px[2]>24){valid=true;break}
       }
+      record56("read",read56)
       if(!valid||gl.getError())throw Error('纹理读回无颜色')
       gl.bindFramebuffer(gl.FRAMEBUFFER,prev)
       if(!err&&!(W&(W-1))&&!(H&(H-1))){
@@ -1011,6 +1013,7 @@ const Track36=(()=>{
      finally{gl.bindFramebuffer(gl.FRAMEBUFFER,prev);gl.deleteFramebuffer(fb)}
     }
     if(!ok)throw err
+    record56(data.draft?"previewGPU":"hdGPU",begin56)
     count=ni;resident=data
 
    }
@@ -1146,6 +1149,8 @@ const Track36=(()=>{
  function scheduleIO(signal,fn){
   return new Promise((resolve,reject)=>{waiters.push({signal,fn,resolve,reject});pump()})
  }
+ const detail56=typeof location!=='undefined'&&new URLSearchParams(location.search).has('trace')
+ const record56=(id,t)=>{if(detail56)(globalThis.trace56??=[]).push(id+':'+Math.round(t)+'+'+Math.round(performance.now()-t))}
  const cold41=typeof location!=='undefined'&&new URLSearchParams(location.search).get('timing')==='cold'
  async function read41(k,entry,signal,progress,raw=false){
   const [name,size,hash]=entry,url='./'+name
@@ -1177,7 +1182,9 @@ const Track36=(()=>{
     const ctl=(i===0&&ahead)?ahead.ctl:new AbortController(),abort=()=>ctl.abort()
     signal.addEventListener('abort',abort)
     try{
+     const t56=i===0&&ahead?.start||performance.now()
      let r=await timeout41(i===0&&ahead?ahead.response:fetch(routes[i],{cache:i||cold41?'reload':'force-cache',credentials:'omit',referrerPolicy:'no-referrer',signal:ctl.signal}),9000)
+     const headers56=i===0&&ahead?.headers||performance.now()
      if(!r.ok)throw Error(name+' '+r.status)
      let result44
      if(r.body?.getReader){
@@ -1192,6 +1199,7 @@ const Track36=(()=>{
       await timeout41(verified(buf.buffer,hash),45000)
       result44=buf.buffer
      }else result44=await timeout41(check(r),45000)
+     record56(name.slice(0,7)+"."+i+"@"+Math.round(headers56-t56),t56)
      const buf=result44
      progress(size)
      if(cache)try{cache.put(url,new Response(buf)).catch(()=>{})}catch{}
@@ -1214,14 +1222,14 @@ const Track36=(()=>{
   return stores.get(k)
  }
  async function image41(file){
-  const img=new Image(),src=URL.createObjectURL(new Blob([file],{type:'image/jpeg'}))
+  const jpeg56=performance.now(),img=new Image(),src=URL.createObjectURL(new Blob([file],{type:'image/jpeg'}))
   try{
    await timeout41(new Promise((ok,no)=>{
     img.onload=()=>ok();img.onerror=()=>no(Error('纹理错误'));img.src=src
     if(img.decode)img.decode().then(ok,()=>{})
    }),15000)
    return img
-  }finally{URL.revokeObjectURL(src)}
+  }finally{record56("jpeg",jpeg56);URL.revokeObjectURL(src)}
  }
  async function first41(k,signal,progress){
   const e=stages[k],compressed=await read41(k,e,signal,n=>progress(n/e[1]),true)
@@ -1252,13 +1260,13 @@ const Track36=(()=>{
     }
    }
    await Promise.all([lane(),lane()])
-   try{return await timeout41(unpack(buffers,m),20000)}catch(err){
+   const d56=performance.now();try{const out=await timeout41(unpack(buffers,m),20000);record56("mesh",d56);return out}catch(err){
     if(signal.aborted)throw err
     loaded.fill(0,0,parts.length)
     return raw()
    }
   }
-  const [bin,img]=await Promise.all([geometry(),read41(k,[m.image||'track36.jpg?v=36',jpgBytes,jpg],signal,n=>advance(parts.length,n)).then(image41)])
+  const [img,bin]=await Promise.all([read41(k,[m.image||'track36.jpg?v=36',jpgBytes,jpg],signal,n=>advance(parts.length,n)).then(image41),geometry()])
   return {bin,img}
  }
  function required41(id){return [id]}
@@ -1284,8 +1292,10 @@ const Track36=(()=>{
  async function load(done,progress=()=>{}){
   failed=false
   const ticket=++generation,keys=required41(selected)
+  let pendingHD
   async function pair(fast){
    let last=-1
+   if(!fast&&pendingHD&&!jobs.has("H"+selected)){const saved=await pendingHD;if(ticket===generation)data=saved;return}
    const body=await request41(selected,fast,n=>{
     const p=Math.min(99,Math.floor(100*n))
     if(ticket===generation&&p!==last){last=p;progress(p,fast)}
@@ -1295,7 +1305,12 @@ const Track36=(()=>{
    if(fast)progress(0,false)
   }
   if(typeof DecompressionStream==='function'&&keys.every(k=>stages[k])&&!keys.every(k=>resident41.has(k))&&!data){
-   try{await pair(true)}catch{}
+   const draft=pair(true).catch(()=>{})
+   // Begin HD while preview bytes are in flight. Both share the existing two slots.
+   if(!globalThis.navigator?.connection?.saveData&&!['slow-2g','2g'].includes(globalThis.navigator?.connection?.effectiveType)){
+    pendingHD=request41(selected,false,()=>{});pendingHD.catch(()=>{})
+   }
+   await draft
   }
   if(ticket!==generation)return
   try{await pair(false)}catch(e){if(ticket===generation){failed=true;console.warn(e)}}
