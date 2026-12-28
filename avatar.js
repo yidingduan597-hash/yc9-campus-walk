@@ -675,7 +675,7 @@ const Track36=(()=>{
  function closeFit(){
   if(limited43)free43?.()
  }
- const kits={"gp":{"nv":201100,"ni":1020000,"mesh":"cfa4419001034c4b38c76d6932878490c8bc3747efaf0b6efae83ac7387bf507","negativeZero":[18964,22627,42827,95435,95667,190555,308875,399210,718794,754578,756298,1043338,1123386,1143058,1602645],"image":"gp-1ca5e9e94355.jpg","jpg":"1ca5e9e94355351d23e8faf79e86eadc8fe03ad4e3662984b4f309ccfaee1edf","jpgBytes":2387887,"parts":[["gp-cd686296b585.bin",1000000,"cd686296b58593a9c8a9f2cbc92b0c841d7c6d7cf78c5025757543db1b292f3f"],["gp-c65ba7052a7e.bin",1000000,"c65ba7052a7e0fb76ba66d6eda2751d306800ecd2580b173fd1c5ef39114281c"],["gp-3a2d2e405b2f.bin",1000000,"3a2d2e405b2f432c2e1ec7cafac35df52521b8e92514d15738e31d58be1c412c"],["gp-58140b64503e.bin",715433,"58140b64503e86563c75e920b9dd797782bea592b7c14f737bc33a9bab0abd44"]],"q16":true},"gf":{"nv":215411,"ni":1020000,"mesh":"f11e2bbc9a9719163a2a0e674d50198266edac17bc05d90344b235b9de7cce7a","negativeZero":[30805,31651,48132,48148,55971,56637,94226,98570,218994,331554,731866,749938,891667,943747,1041418,1170570,1170578,1170594,1182906,1523396],"image":"gf-5f33e25e52d3.jpg","jpg":"5f33e25e52d374fad42071a4caf08812a87588da6d257409c4f0a739ce1a60f3","jpgBytes":2257143,"parts":[["gf-f7e5e9c99c05.bin",1000000,"f7e5e9c99c053ae3beb3575c3a853bc25f4a3f21b89fd9c525b9407a9eef4800"],["gf-32798d564fa1.bin",1000000,"32798d564fa1b01e4dc65d4b361c8653481857149a33827468db5d7b5f0f037e"],["gf-d70472dc2479.bin",1000000,"d70472dc24794c20e28efa3333433dbc8ff35f406354824916b933b993086ef8"],["gf-e97ea7f3e0d3.bin",938649,"e97ea7f3e0d39420274b25276f0b0f66a0aea01ac242141133268709ad76163e"]],"q16":true},"bp":{"nv":197792,"ni":1020000,"mesh":"b075dec708d2ee7e520da484234d56147a12f3c3e4ea061b169b06b2138c6174","image":"bp-dd1160307720.jpg","jpg":"dd11603077200be37aaa5fe8b561ed493ce79c4396c07507313b96533b5e3b89","jpgBytes":2354973,"parts":[["bp-d7b89736ec83.bin",1000000,"d7b89736ec830a8ed5da1e2aee03df13b761acdc58c54ee6526dfb6278aa15df"],["bp-22306fcd6f0d.bin",1000000,"22306fcd6f0d2119617474d88ccff430cc6968153dea66457662649fafc94165"],["bp-b2a1b609d38e.bin",1000000,"b2a1b609d38eec5f1e27e0a03b7bfa5cc5ebf28778a133f5ff851b70c4a24cc7"],["bp-67279f4bd893.bin",654327,"67279f4bd893c5b2b0bf47cbd8a0fdbec92b79e6cbe2580b4ebbd81bb6dd6058"]],"negativeZero":[22602,172426,220716,235772,235780,275221,278277,353179,373203,389187,404107,495922,502164,609000,614626,634064,748771,873232,905202,1079156],"q16":true},"bf":{"nv":218062,"ni":1020000,"mesh":"9499f256b1ca51e319c08e1713eb6667e7165bb36a0cb267fa1de3deb26ecd1e","image":"bf-2378b69f75fe.jpg","jpg":"2378b69f75fe77ce9776cb43b31318de7da1fe03a9685fbb45fb64d0cac1b69f","jpgBytes":2129534,"parts":[["bf-e1ad582a16f1.bin",1000000,"e1ad582a16f19539a77d7412beb2341b905de99f9a85512b6b6ea9b09eb82f0e"],["bf-a94654122438.bin",1000000,"a9465412243860d86c192e324a4c2808a87def8d6bdcd322f145809413a3662f"],["bf-7e7f0ec7bbf6.bin",1000000,"7e7f0ec7bbf652c69e0d1b01530b20745fef48d5d9c89b5f9bbe33c45528d490"],["bf-9dc24c280eab.bin",936311,"9dc24c280eab58352f98344d722cd0b3d0ba1dba8ba6a24241dfa7a7ea1844dd"]],"negativeZero":[2612,77290,98492,124226,161442,316812,431275,431347,442620,442716,937146,937370,1020650,1054498,1267810,1363683],"q16":true},"gt":{"nv":206356,"ni":1020000,"mesh":"953a2f644a445d6b0505742fd0ba6b048dc2cfab8e3a79205d8f9e90b3a190a2","image":"gt-8a4b6db74d43.jpg","jpg":"8a4b6db74d431c67cd8cebf9f1bac2a4a1694dd27fa59f1a143c4041b1d68a00","jpgBytes":2441638,"parts":[["gt-35f63ee3b516.bin",1000000,"35f63ee3b516f67cd8956c8fdf7123128996ca3312eef2715fe9303ccbfd687d"],["gt-235a1144cba4.bin",1000000,"235a1144cba4dcc072e4810c2f3d0de75d4973f8cf5c2b797817c5762f9b8ff4"],["gt-190d64a0f4e5.bin",1000000,"190d64a0f4e5dcdb86ca491c80eab5815801737383870537cdad59b057617f20"],["gt-89875a417c93.bin",823941,"89875a417c934cf423c1bfe35b8b98371c9865258f317d80be3dfc762ecdbd36"]],"negativeZero":[79572,223475,458653,458749,793320,1134234,1188370,1345440,1432024],"q16":true}}
+ const kits={"gp":{"nv":201100,"ni":1020000,"mesh":"cfa4419001034c4b38c76d6932878490c8bc3747efaf0b6efae83ac7387bf507","negativeZero":[18964,22627,42827,95435,95667,190555,308875,399210,718794,754578,756298,1043338,1123386,1143058,1602645],"image":"gp-1ca5e9e94355.jpg","jpg":"1ca5e9e94355351d23e8faf79e86eadc8fe03ad4e3662984b4f309ccfaee1edf","jpgBytes":2387887,"parts":[["gp-cd686296b585.bin",1000000,"cd686296b58593a9c8a9f2cbc92b0c841d7c6d7cf78c5025757543db1b292f3f"],["gp-c65ba7052a7e.bin",1000000,"c65ba7052a7e0fb76ba66d6eda2751d306800ecd2580b173fd1c5ef39114281c"],["gp-3a2d2e405b2f.bin",1000000,"3a2d2e405b2f432c2e1ec7cafac35df52521b8e92514d15738e31d58be1c412c"],["gp-58140b64503e.bin",715433,"58140b64503e86563c75e920b9dd797782bea592b7c14f737bc33a9bab0abd44"]],"q16":true},"gf":{"nv":215411,"ni":1020000,"mesh":"f11e2bbc9a9719163a2a0e674d50198266edac17bc05d90344b235b9de7cce7a","negativeZero":[30805,31651,48132,48148,55971,56637,94226,98570,218994,331554,731866,749938,891667,943747,1041418,1170570,1170578,1170594,1182906,1523396],"image":"gf-5f33e25e52d3.jpg","jpg":"5f33e25e52d374fad42071a4caf08812a87588da6d257409c4f0a739ce1a60f3","jpgBytes":2257143,"parts":[["gf-f7e5e9c99c05.bin",1000000,"f7e5e9c99c053ae3beb3575c3a853bc25f4a3f21b89fd9c525b9407a9eef4800"],["gf-32798d564fa1.bin",1000000,"32798d564fa1b01e4dc65d4b361c8653481857149a33827468db5d7b5f0f037e"],["gf-d70472dc2479.bin",1000000,"d70472dc24794c20e28efa3333433dbc8ff35f406354824916b933b993086ef8"],["gf-e97ea7f3e0d3.bin",938649,"e97ea7f3e0d39420274b25276f0b0f66a0aea01ac242141133268709ad76163e"]],"q16":true},"bp":{"nv":197792,"ni":1020000,"mesh":"b075dec708d2ee7e520da484234d56147a12f3c3e4ea061b169b06b2138c6174","image":"bp-dd1160307720.jpg","jpg":"dd11603077200be37aaa5fe8b561ed493ce79c4396c07507313b96533b5e3b89","jpgBytes":2354973,"parts":[["bp-d7b89736ec83.bin",1000000,"d7b89736ec830a8ed5da1e2aee03df13b761acdc58c54ee6526dfb6278aa15df"],["bp-22306fcd6f0d.bin",1000000,"22306fcd6f0d2119617474d88ccff430cc6968153dea66457662649fafc94165"],["bp-b2a1b609d38e.bin",1000000,"b2a1b609d38eec5f1e27e0a03b7bfa5cc5ebf28778a133f5ff851b70c4a24cc7"],["bp-67279f4bd893.bin",654327,"67279f4bd893c5b2b0bf47cbd8a0fdbec92b79e6cbe2580b4ebbd81bb6dd6058"]],"negativeZero":[22602,172426,220716,235772,235780,275221,278277,353179,373203,389187,404107,495922,502164,609000,614626,634064,748771,873232,905202,1079156],"q16":true},"bf":{"nv":218062,"ni":1020000,"mesh":"9499f256b1ca51e319c08e1713eb6667e7165bb36a0cb267fa1de3deb26ecd1e","image":"bf-2378b69f75fe.jpg","jpg":"2378b69f75fe77ce9776cb43b31318de7da1fe03a9685fbb45fb64d0cac1b69f","jpgBytes":2129534,"parts":[["bf-e1ad582a16f1.bin",1000000,"e1ad582a16f19539a77d7412beb2341b905de99f9a85512b6b6ea9b09eb82f0e"],["bf-a94654122438.bin",1000000,"a9465412243860d86c192e324a4c2808a87def8d6bdcd322f145809413a3662f"],["bf-7e7f0ec7bbf6.bin",1000000,"7e7f0ec7bbf652c69e0d1b01530b20745fef48d5d9c89b5f9bbe33c45528d490"],["bf-9dc24c280eab.bin",936311,"9dc24c280eab58352f98344d722cd0b3d0ba1dba8ba6a24241dfa7a7ea1844dd"]],"negativeZero":[2612,77290,98492,124226,161442,316812,431275,431347,442620,442716,937146,937370,1020650,1054498,1267810,1363683],"q16":true},"gt":{"nv":206455,"ni":1020000,"mesh":"32b3560c8c51d60e61e259ea03c5cb1c4457c18d5a8338ae66f72dfec1c03950","image":"gt-0d7faa2d08cf.jpg","jpg":"0d7faa2d08cf2df14bf0a696456c195b95e58f9dec9b7493b63e7e30d643ab22","jpgBytes":3000616,"parts":[["gt-68c61f53afab.bin",1000000,"68c61f53afaba0cb75a73d812181e4eab7c0413b160e9d45788d06de06c8b9ff"],["gt-d099fc392cec.bin",1000000,"d099fc392cecdba034aa1734770191515630bb8e072c8a23bc382afc7f31d149"],["gt-dc894cec424c.bin",1000000,"dc894cec424ce115c4a8f4fa2fbb586bdfb0f17177aca6a9dbbdbbc4878ebe02"],["gt-f82ed396144b.bin",818606,"f82ed396144bd6a4c8f5c57a82fb6a5f3eb6fbb63174aac366e8a75bfc6cfde7"]],"negativeZero":[12977,24291,253619,431800,472500,472580,479160,815373,1037573,1043788,1078002,1373464],"q16":true}}
  const key=s=>(s.girl?'g':'b')+s.kit[0]
  const active=s=>key(s)==='bt'||!!kits[key(s)]
  let selected='bt',generation=0
@@ -749,13 +749,7 @@ const Track36=(()=>{
  mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,s,-s,c);}
  void main(){
   vec3 v=pos,n=nor;hideHead=0.;
-  if(stepH.y==3. && pos.y>3.40 && pos.z>.05){
-   float sx=abs(pos.x);
-   float face44=smoothstep(.055,.134,pos.z)*(1.-smoothstep(.143,.19,sx));
-   float eye44=face44*(1.-smoothstep(.024,.082,abs(pos.y-3.659)))*smoothstep(.017,.065,sx);
-   v.y-=eye44*(.003+.010*smoothstep(.074,.143,sx));
-   v.x+=sign(pos.x)*.004*face44*smoothstep(3.405,3.47,pos.y)*(1.-smoothstep(3.49,3.585,pos.y))*smoothstep(.015,.087,sx);
-  }
+  
 
   float side=sign(v.x),ax=abs(v.x),h=v.y;
   float walk=gait.x,run=gait.y,jump=gait.z,sit=gait.w;
@@ -878,10 +872,6 @@ const Track36=(()=>{
   void main(){
    if(hideHead>3.20)discard;vec3 N=normalize(normal);
    vec3 albedo=texture2D(cloth,st).rgb;
-   if(anchor.w==3.&&anchor.z>.12&&anchor.y>2.94&&anchor.x>-.318&&stitch.x>=0.&&stitch.y>=0.&&stitch.x<=1.&&stitch.y<=1.){
-    float ink=texture2D(letters,stitch).a;
-    albedo=mix(mix(vec3(.957,.951,.967),albedo,smoothstep(.72,.88,albedo.r)),vec3(.06,.342,.26),ink);
-   }
    // Local rest-space material corrections. Keep mask fixed through animation.
    if(anchor.w>3.5 && anchor.y>3.34 && anchor.y<3.68){
     vec3 q=anchor.xyz;
@@ -900,39 +890,15 @@ const Track36=(()=>{
    }
 
 
-   if(anchor.w>.5 && anchor.w<3.5 && anchor.y>3.32){
+   if(anchor.w>.5 && anchor.w<2.5 && anchor.y>3.32){
     vec3 q=anchor.xyz;
     float redness=smoothstep(.22,.52,albedo.r-albedo.g)*smoothstep(.45,.87,albedo.r);
     float eye=smoothstep(3.53,3.57,q.y)*(1.-smoothstep(3.68,3.72,q.y))*smoothstep(.08,.14,q.z);
     albedo=mix(albedo,vec3(.685,.47,.424)+.23*albedo.g,redness*eye*.89);
-    if(anchor.w>2.5){
-     float band=smoothstep(.052,.089,abs(q.x))*(1.-smoothstep(.118,.15,abs(q.x)))*(1.-smoothstep(.018,.061,q.z))*smoothstep(3.34,3.40,q.y)*(1.-smoothstep(3.51,3.558,q.y))*smoothstep(.46,.75,albedo.r);
-     albedo=mix(albedo,vec3(.914,.712,.695)-vec3(.085)*smoothstep(.0,.065,-q.z),band);
-    }
+
    }
 
-   if(anchor.w>2.5 && anchor.w<3.5 && anchor.y>3.40 && anchor.z>.06){
-    vec3 p=anchor.xyz;
-    float skin44=smoothstep(.08,.138,p.z)*smoothstep(.40,.83,albedo.r)*(1.-smoothstep(.06,.35,albedo.g-albedo.r));
-    albedo=mix(albedo,albedo*vec3(1.0,.985,.95),skin44*.82);
-    if(abs(p.y-3.659)<.08 && abs(p.x)<.164){
-     vec2 e=vec2(p.x-(p.x<0.?-.085:.080),p.y-3.660);
-     float eye=smoothstep(.084,.13,p.z)*(1.-smoothstep(.033,.06,abs(e.x)))*(1.-smoothstep(.017,.042,abs(e.y)));
-     float r=length(e);
-     float low=1.-smoothstep(-.022,-.008,e.y);
-     albedo=mix(albedo,vec3(.941,.745,.69),eye*low*smoothstep(.56,.84,albedo.r)*.62);
-     float limbus=(1.-smoothstep(.0172,.0193,r))*eye;
-     float shade=smoothstep(-.013,.002,e.y);
-     vec3 brown=mix(vec3(.42,.24,.144),vec3(.172,.09,.069),shade);
-     brown=mix(brown,vec3(.089,.054,.05),max(1.-smoothstep(.008,.011,r),smoothstep(.014,.017,r)));
-     float glint=1.-smoothstep(.0012,.0032,length(e-vec2(-.005,.0045)));
-     brown=mix(brown,vec3(.98,.94,.87),glint*.93);
-     albedo=mix(albedo,vec3(.89,.676,.615),eye*low*smoothstep(.38,.68,albedo.r)*.37);
-     albedo=mix(albedo,brown,limbus*.85*smoothstep(-.018,-.012,e.y)*(1.-smoothstep(.012,.019,e.y)));
-    }
-    float lip=1.-smoothstep(.65,1.,length(vec2(p.x/.069,(p.y-3.512)/.034)));
-    albedo=mix(albedo,vec3(.87,.477,.43),lip*smoothstep(.20,.54,albedo.r-albedo.g)*.56);
-   }
+   
 
 
    float key=max(dot(N,normalize(vec3(.55,.69,.63))),0.);
@@ -1147,7 +1113,7 @@ const Track36=(()=>{
   plane(2+8*nv,1,ni)
   return verified(out.buffer,transport.mesh)
  }
- const stages={"bt":["bt-3e9a89e77d43.bin",739188,"3e9a89e77d437cb8ed4528dabcf81d73303a46418cce87f3526ba7a2e3d90443","bt-043d90a37a9a.raw"],"gp":["gp-f99f6357c063.bin",581423,"f99f6357c063490c62777128f1810ecab8d413c6d9ae91c547c049558402bac4","gp-cfa441900103.raw"],"gf":["gf-50315346518e.bin",587584,"50315346518e2dbab3aaabce9d04e25278ef8943ae48c7dc519947220f5cbea9","gf-f11e2bbc9a97.raw"],"bp":["bp-fd8690ddba12.bin",578406,"fd8690ddba12d7c279cb98008e1f0a7176e24f42a8c037317c07b6cbd2b5b6b8","bp-b075dec708d2.raw"],"bf":["bf-1a301378795f.bin",580067,"1a301378795f5d53525bfe3dadb18f7499d4e647befc5a6a46572655f9bad70d","bf-9499f256b1ca.raw"],"gt":["gt-b287eee5a158.bin",585853,"b287eee5a158ff255fc9fbb0ee3c0254e727c893feab9b3d8839343a4e145451","gt-953a2f644a44.raw"]}
+ const stages={"bt":["bt-3e9a89e77d43.bin",739188,"3e9a89e77d437cb8ed4528dabcf81d73303a46418cce87f3526ba7a2e3d90443","bt-043d90a37a9a.raw"],"gp":["gp-f99f6357c063.bin",581423,"f99f6357c063490c62777128f1810ecab8d413c6d9ae91c547c049558402bac4","gp-cfa441900103.raw"],"gf":["gf-50315346518e.bin",587584,"50315346518e2dbab3aaabce9d04e25278ef8943ae48c7dc519947220f5cbea9","gf-f11e2bbc9a97.raw"],"bp":["bp-fd8690ddba12.bin",578406,"fd8690ddba12d7c279cb98008e1f0a7176e24f42a8c037317c07b6cbd2b5b6b8","bp-b075dec708d2.raw"],"bf":["bf-1a301378795f.bin",580067,"1a301378795f5d53525bfe3dadb18f7499d4e647befc5a6a46572655f9bad70d","bf-9499f256b1ca.raw"],"gt":["gt-2158fb86e052.bin",589818,"2158fb86e05272fdb32d5553179dc9c2a8ee6d40bd44faec84654f2f3d395035","gt-32b3560c8c51.raw"]}
  // Keep at most two active HTTP transfers across both halves and all selections.
  const resident41=new Map(), drafts=new Map(), jobs=new Map(), waiters=[]
  let busy=0

@@ -3490,7 +3490,7 @@ function stamp38(key){
  times38[key]=((performance.now()-switchClock)/1000).toFixed(2)+'s'
  const el=$('#timing38')
  el.hidden=false
- el.textContent='v44 '+((student.girl?'g':'b')+student.kit[0])+(switchClock?' 换装':'')+' · '+Object.entries(times38).map(([k,v])=>k+' '+v).join(' · ')
+ el.textContent='v53 '+((student.girl?'g':'b')+student.kit[0])+(switchClock?' 换装':'')+' · '+Object.entries(times38).map(([k,v])=>k+' '+v).join(' · ')
 }
 let selectedKit=''
 function ensureTrack(retry=false){
