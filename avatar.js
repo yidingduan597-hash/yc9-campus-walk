@@ -872,6 +872,24 @@ const Track36=(()=>{
   void main(){
    if(hideHead>3.20)discard;vec3 N=normalize(normal);
    vec3 albedo=texture2D(cloth,st).rgb;
+   if(anchor.w==3.){
+    float y=anchor.y,x=abs(anchor.x),z=anchor.z;
+    float tissue=smoothstep(.40,.78,albedo.r)*smoothstep(.05,.16,albedo.r-albedo.b);
+    if(y>3.30){
+     float fringe=smoothstep(.252,.259,z+.99*x*x+max(0.,3.741-y)*.27*smoothstep(.044,.079,x))*smoothstep(3.659,3.682,y);
+     float outer=smoothstep(.158,.178,x)*smoothstep(.116,.163,z)*smoothstep(3.616,3.676,y);
+     float lock=smoothstep(.161,.167,x)*smoothstep(.096,.114,z)*(1.-smoothstep(.13,.17,z))*smoothstep(3.575,3.615,y)*(1.-smoothstep(3.672,3.71,y));
+     float back=(1.-smoothstep(-.052,-.028,z))*smoothstep(.09,.108,x)*smoothstep(3.324,3.375,y);
+     float hair=max(fringe,max(lock,back))*smoothstep(.215,.49,albedo.r);
+     albedo=mix(albedo,vec3(.111,.074,.070)+.055*albedo.r,hair);
+     float tone=tissue*(1.-hair)*(1.-smoothstep(3.465,3.525,y)*(1.-smoothstep(.125,.159,x)));
+     albedo=mix(albedo,vec3(.91,.734,.695)+(albedo-vec3(.925,.716,.668))*.54,tone*.68);
+    }else if(x>.32 && y>1.1 && y<2.0){
+     albedo=mix(albedo,vec3(.91,.73,.688)+.65*(albedo-vec3(.938,.70,.65)),tissue*.73);
+    }
+   }
+
+
    // Local rest-space material corrections. Keep mask fixed through animation.
    if(anchor.w>3.5 && anchor.y>3.34 && anchor.y<3.68){
     vec3 q=anchor.xyz;
