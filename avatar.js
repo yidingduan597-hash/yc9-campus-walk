@@ -675,7 +675,7 @@ const Track36=(()=>{
  function closeFit(){
   if(limited43)free43?.()
  }
- const kits={"gp":{"nv":201100,"ni":1020000,"mesh":"cfa4419001034c4b38c76d6932878490c8bc3747efaf0b6efae83ac7387bf507","negativeZero":[18964,22627,42827,95435,95667,190555,308875,399210,718794,754578,756298,1043338,1123386,1143058,1602645],"image":"gp-1ca5e9e94355.jpg","jpg":"1ca5e9e94355351d23e8faf79e86eadc8fe03ad4e3662984b4f309ccfaee1edf","jpgBytes":2387887,"parts":[["gp-cd686296b585.bin",1000000,"cd686296b58593a9c8a9f2cbc92b0c841d7c6d7cf78c5025757543db1b292f3f"],["gp-c65ba7052a7e.bin",1000000,"c65ba7052a7e0fb76ba66d6eda2751d306800ecd2580b173fd1c5ef39114281c"],["gp-3a2d2e405b2f.bin",1000000,"3a2d2e405b2f432c2e1ec7cafac35df52521b8e92514d15738e31d58be1c412c"],["gp-58140b64503e.bin",715433,"58140b64503e86563c75e920b9dd797782bea592b7c14f737bc33a9bab0abd44"]],"q16":true},"gf":{"nv":215411,"ni":1020000,"mesh":"f11e2bbc9a9719163a2a0e674d50198266edac17bc05d90344b235b9de7cce7a","negativeZero":[30805,31651,48132,48148,55971,56637,94226,98570,218994,331554,731866,749938,891667,943747,1041418,1170570,1170578,1170594,1182906,1523396],"image":"gf-5f33e25e52d3.jpg","jpg":"5f33e25e52d374fad42071a4caf08812a87588da6d257409c4f0a739ce1a60f3","jpgBytes":2257143,"parts":[["gf-f7e5e9c99c05.bin",1000000,"f7e5e9c99c053ae3beb3575c3a853bc25f4a3f21b89fd9c525b9407a9eef4800"],["gf-32798d564fa1.bin",1000000,"32798d564fa1b01e4dc65d4b361c8653481857149a33827468db5d7b5f0f037e"],["gf-d70472dc2479.bin",1000000,"d70472dc24794c20e28efa3333433dbc8ff35f406354824916b933b993086ef8"],["gf-e97ea7f3e0d3.bin",938649,"e97ea7f3e0d39420274b25276f0b0f66a0aea01ac242141133268709ad76163e"]],"q16":true},"bp":{"nv":197792,"ni":1020000,"mesh":"b075dec708d2ee7e520da484234d56147a12f3c3e4ea061b169b06b2138c6174","image":"bp-dd1160307720.jpg","jpg":"dd11603077200be37aaa5fe8b561ed493ce79c4396c07507313b96533b5e3b89","jpgBytes":2354973,"parts":[["bp-d7b89736ec83.bin",1000000,"d7b89736ec830a8ed5da1e2aee03df13b761acdc58c54ee6526dfb6278aa15df"],["bp-22306fcd6f0d.bin",1000000,"22306fcd6f0d2119617474d88ccff430cc6968153dea66457662649fafc94165"],["bp-b2a1b609d38e.bin",1000000,"b2a1b609d38eec5f1e27e0a03b7bfa5cc5ebf28778a133f5ff851b70c4a24cc7"],["bp-67279f4bd893.bin",654327,"67279f4bd893c5b2b0bf47cbd8a0fdbec92b79e6cbe2580b4ebbd81bb6dd6058"]],"negativeZero":[22602,172426,220716,235772,235780,275221,278277,353179,373203,389187,404107,495922,502164,609000,614626,634064,748771,873232,905202,1079156],"q16":true},"bf":{"face":["bf-c28ac07ccfa4.jpg",2614705,"c28ac07ccfa43d5121abdc2299546cf8e10581fa88a97307ed92ceb537b449bb"],"nv":472003,"ni":2118261,"mesh":"21a221486c2df461e23adfacd9af174c9cb9d7c7a97fa8c4ab73bc8dbd9eb80b","image":"bf-6f07d87f527b.jpg","jpg":"6f07d87f527bc51f4c850fb750c95be7b71561dc8d83b6587fba91238369e347","jpgBytes":2556863,"parts":[["bf-c095c650c951.bin",1000000,"c095c650c951d3471c9ad27cbc806c9a09ff299a7a75ea70b7f0db74908b2c47"],["bf-dd59b2fd6e1b.bin",1000000,"dd59b2fd6e1b9629586ab90dcc219d71fc57be4871730664d56cefdcf319de6a"],["bf-26433a7fe1cc.bin",1000000,"26433a7fe1cc53c24555c5a292d696350e26cf39cb34fbcc2e1a945008fa7ec9"],["bf-58d594064e4c.bin",1000000,"58d594064e4c2df58b1a21a2f6bbd8428204a4cdde9757d1deadf8039c3d6d7f"],["bf-1e4fa058971c.bin",1000000,"1e4fa058971c3d6145a6fa19742476a2f59e72a86111ce84e438da03cd35629b"],["bf-e8326bfed4da.bin",1000000,"e8326bfed4dac0c9dc5e2811a0a95286a9104a8a4fc91944062ff7df2ab376d7"],["bf-fe3d9e3618ed.bin",1000000,"fe3d9e3618ed36350ff7e50ccac4a4df341035e303269c81e43b35850f78a80d"],["bf-d5422d01986d.bin",1000000,"d5422d01986ddfc19d19a9b49fd921de071010aed05899b569bfd1fc33de2f8b"],["bf-175a33654e9c.bin",426456,"175a33654e9c15354366f77a8e4dbb352ed414c06ad9dc09ef11b47a5de7fc2c"]],"negativeZero":[68770,112050,145658,159957,160021,887488,890544,890632,949373,1195402,1655605,1752675,1942765,2032099,2300034,2315620,2410856,2446965,2484604,2518416,2611148,2639355,2835972,2933176,2943884,2953832,2958136,3104675,3496476,3613323],"q16":true},"gt":{"nv":206455,"ni":1020000,"mesh":"32b3560c8c51d60e61e259ea03c5cb1c4457c18d5a8338ae66f72dfec1c03950","image":"gt-f13c502bd121.jpg","jpg":"f13c502bd121548814d1f95f0eaa4ddd5d493a808f3fed87d0fad337daed374a","jpgBytes":2999349,"parts":[["gt-68c61f53afab.bin",1000000,"68c61f53afaba0cb75a73d812181e4eab7c0413b160e9d45788d06de06c8b9ff"],["gt-d099fc392cec.bin",1000000,"d099fc392cecdba034aa1734770191515630bb8e072c8a23bc382afc7f31d149"],["gt-dc894cec424c.bin",1000000,"dc894cec424ce115c4a8f4fa2fbb586bdfb0f17177aca6a9dbbdbbc4878ebe02"],["gt-f82ed396144b.bin",818606,"f82ed396144bd6a4c8f5c57a82fb6a5f3eb6fbb63174aac366e8a75bfc6cfde7"]],"negativeZero":[12977,24291,253619,431800,472500,472580,479160,815373,1037573,1043788,1078002,1373464],"q16":true}}
+ const kits={"bp":{"nv":197792,"ni":1020000,"mesh":"ffd42267d2acb04074c105b63ed653e0867630a733e01f4293a8a34c92a247c4","image":"bp-dd1160307720.jpg","jpgBytes":2354973,"jpg":"dd11603077200be37aaa5fe8b561ed493ce79c4396c07507313b96533b5e3b89","parts":[["bp-347dab0d0eee.bin",2097152,"347dab0d0eee1acc55f0fb419c5b7ad392fdfa906c0971d442089af66bd2aef7"],["bp-013e014d87b2.bin",2097152,"013e014d87b283a1811a09f8f8191f67fe8064b34cb906b229d4c9d4ec763944"],["bp-b066e0697c9e.bin",470659,"b066e0697c9ea8ee093b912623ba891d4e24834f7a4353fca6d01f5829c6c8a4"]],"face":null},"gt":{"nv":206455,"ni":1020000,"mesh":"f79c0773a93d6363c994b089f84e6e30111d25b30304d35a1e80beebbd120917","image":"gt-f13c502bd121.jpg","jpgBytes":2999349,"jpg":"f13c502bd121548814d1f95f0eaa4ddd5d493a808f3fed87d0fad337daed374a","parts":[["gt-7ddb0983ebbf.bin",2097152,"7ddb0983ebbf6b8645f2eb715219074bc8c1a139590da9f859665174990f2108"],["gt-ba6898ff1a97.bin",2097152,"ba6898ff1a9708d840aa5fad3a8945e11a1014020e3bc812230cb33c1d8526ff"],["gt-43a502d480ca.bin",722962,"43a502d480ca65f505a898bb64f950d70e1a2ac0aa2566b2f45b3ea89394d866"]],"face":null},"gf":{"nv":215411,"ni":1020000,"mesh":"d845740c600d5c54ff28d48fec68bdf51987fffeb6f31bae07c4c4a8a6ea5b0b","image":"gf-5f33e25e52d3.jpg","jpgBytes":2257143,"jpg":"5f33e25e52d374fad42071a4caf08812a87588da6d257409c4f0a739ce1a60f3","parts":[["gf-07ea7809165a.bin",2097152,"07ea7809165a84f2b7b752246e34bae7457727dac7ffd58a27f1e77110104395"],["gf-0d45fd840d6c.bin",2097152,"0d45fd840d6c071790b8428072776fa30f7a82ed0e350ca647d326c64e556400"],["gf-5d9041f6c07f.bin",914714,"5d9041f6c07fdc4316edb0eb42e4b0b8a4396f0a79b20a60f614774e76515d1a"]],"face":null},"gp":{"nv":1032780,"ni":5995362,"mesh":"5051a5fa28ea6ad028550e23305432b9454dd6c69425f37f5c29af6e1f537d48","image":"gp-43971b52d4e9.webp","jpgBytes":6472070,"jpg":"43971b52d4e987b44a2ddf221ac94619f0d6a78350dd552b0795c289705d04b3","parts":[["gp-f9f26ea9a613.bin",2097152,"f9f26ea9a6134fb76c4eaa3300ac2dd02735e3023f2479ff5289363d75e7abce"],["gp-6cab2cd84a0a.bin",2097152,"6cab2cd84a0a9f4275eb35b2b98c471480e6fd275618f0d170bc91b62a583632"],["gp-eb7d868a3b03.bin",2097152,"eb7d868a3b034bbfdb4469191fc31975125ff2f3c998a8b73852cdc7415ff8a2"],["gp-556a89d5eeb8.bin",2097152,"556a89d5eeb80b0ec1a67648695729bb7198402ba5b1c16c3420efc8f586c741"],["gp-7a5c5bc0a179.bin",2097152,"7a5c5bc0a17943519a2f8a91f0fbb76799c124eb9c89e70c9f3f5141105000d3"],["gp-eab42b9111cb.bin",2097152,"eab42b9111cb966e645822af621d50f0a493cafbd0826d86a8cdfca64a123ed5"],["gp-96c74b322ba9.bin",2097152,"96c74b322ba94cd19b16ee71cffcff370fd8b2aa5e860d1d57d485defa6ab068"],["gp-fe489485a2fb.bin",2097152,"fe489485a2fb16dc6211763737cb9e4a9caa35fc0946807227492a73a6c23044"],["gp-cac046f3f1f8.bin",2097152,"cac046f3f1f88e4c2ed9f5855396b8c7700df14a1e6971748bac6384f7e6b04e"],["gp-96dede560efc.bin",2097152,"96dede560efc53a35ec17edecfe204a0f4ca5213a7d028349efd0f5dbdd2553f"],["gp-c686bc2739a2.bin",2097152,"c686bc2739a269fb6f121f7e6dd734b42c2883dd21e0d34af19290df70743a99"],["gp-2ae9e1b3778b.bin",2097152,"2ae9e1b3778b4b5c448534afd2e19616a83f47c7fcabcdd88d0ecdb8d9ab6d71"],["gp-8457f56c1ea7.bin",2097152,"8457f56c1ea7bed160f369236e0e7bc2caecaf237c1ac8b9690973742b51bcf9"],["gp-d08e1929e18b.bin",287168,"d08e1929e18b49d63a2a9f6f953bd254827526b53a0378b430360ea537b680dc"]],"face":null},"bf":{"nv":1166495,"ni":6206811,"mesh":"074fdb62c412e7899510f01bfd2cc4fdbf428d52d1461e9e347752b20d4fa446","image":"bf-e536cafd84ff.webp","jpgBytes":6119000,"jpg":"e536cafd84ff6bf499f49203860cab4d728f8da63075743863a045d50717c077","parts":[["bf-c31136be9e44.bin",2097152,"c31136be9e44d62ed8dc56eed25678d05386fa7f52a6304f7fc967819ca7e44c"],["bf-6851a030b0c0.bin",2097152,"6851a030b0c083bad30826bc7ff9d7498d0aeddcc86a06d9cba1a807322ce727"],["bf-256799b01afe.bin",2097152,"256799b01afede1b04b420ac3ea97a313a305d345f5a52c1e58d46a240e88eaa"],["bf-6ccc30b65b4a.bin",2097152,"6ccc30b65b4a9ec11fde2dfdbb8d0e6e337dc9c125115bcf3c033e610f318414"],["bf-58fa6f1927f5.bin",2097152,"58fa6f1927f518e2f1122d1ce9daac77d5211b5431e7e4c82512ea9f233aaf32"],["bf-516f0582c2a2.bin",2097152,"516f0582c2a22fe5d3a0673a60cc09f7dfeaeb4fe63a8bd38350d376d8542526"],["bf-19b9f8f1fec9.bin",2097152,"19b9f8f1fec9db1bd6d183f997c1d635e16dfb682e8f792f5f98933bce6fef0b"],["bf-bba9b190968a.bin",2097152,"bba9b190968ac3a535572a313ede25ca59f6f651d346a3e4cf4be8735a50f867"],["bf-4a0c4c7f8082.bin",2097152,"4a0c4c7f8082c80faf9faf202f7297de7531475b888b1df3c89d3ab21ca1a1d5"],["bf-4ba76aaa10d3.bin",2097152,"4ba76aaa10d3f1b1c638c4c6497e4ac6f5ea3681fff7149ed7f47485682e577b"],["bf-c5fd194f3969.bin",2097152,"c5fd194f39694782acafb0a2beba73b8059cbb0eacea2a37b9b85c972382576c"],["bf-c14c184f0994.bin",2097152,"c14c184f09941f9beae0e68830c08b60dd38af950df47cd1c629c54c739faa54"],["bf-06633a3bbc00.bin",2097152,"06633a3bbc00ebc679961f7226d3fe0a2bb9da1e580e2aab867e43c26858e3c7"],["bf-f113042d3852.bin",2097152,"f113042d3852f5423de1e8c5e26e402d8776e78e9b8aa1afa657966f9238a233"],["bf-a740ee77d085.bin",1095103,"a740ee77d085b108c8818126692f7e9bad82b397814d45f53293fc96d5dee4df"]],"face":["bf-c92b8da60d29.webp",6744292,"c92b8da60d29d8b63f7ac37d610ec0b257e5bb96f3fc41d4f0883a123f99e0e7"]},"bt":{"nv":1223646,"ni":6667821,"mesh":"084b3eac88583d1e7d053a7de1340405af706ded01189a6c6b77de6ff18d0e60","image":"bt-a17fb12aca91.webp","jpgBytes":6259422,"jpg":"a17fb12aca916efaa7642312975f0d02d9a87295d1e8733f522c9f98d0ab0381","parts":[["bt-c7c3676527a3.bin",2097152,"c7c3676527a3a728a29596932f4e8914500b9e7fe70de8d022091b6a48656803"],["bt-7157ebbf077d.bin",2097152,"7157ebbf077df7788a259f8c63177e5a323a61c0268dbf3d7f16f502cdbc3978"],["bt-c5d3ba0c5367.bin",2097152,"c5d3ba0c536742b2e7b0da1489269a6d09e4660a64d9a167d18de7285ed31f69"],["bt-1648b6efb1de.bin",2097152,"1648b6efb1ded6c1b4b55969bbffdaeb3af34d991e9b568641acc9e9d75ecd9c"],["bt-d843174fceb5.bin",2097152,"d843174fceb551eb38f55b77119d31ae504b97aa4626f819dade46df300b59ee"],["bt-d83d0e4bec3c.bin",2097152,"d83d0e4bec3c9f5ae6853924c236fad0b00a52dbb5847d803ab8bbe733855213"],["bt-c9fd2202c67f.bin",2097152,"c9fd2202c67f8570d1251e9b008365ddf4185c726fd94db932bd120e6d1ef7ab"],["bt-4a1a254a5fa9.bin",2097152,"4a1a254a5fa9beefbcb75bb9d172af1b2ae3bdc2478815fe4fe656428450c59f"],["bt-afd98f3b648a.bin",2097152,"afd98f3b648a41b720849550c46ba848cf4e10595894e6b435e3e3c59e5bba4e"],["bt-192ed5f37f9f.bin",2097152,"192ed5f37f9f8e339c610a20aeaff8bc476aa047a6e59d48b3a64ab82073cec5"],["bt-409c14ac8f0e.bin",2097152,"409c14ac8f0efbeb9c8f6f8a02558544c1225cd3838851584ff2a1294345ad2f"],["bt-49a2ab5465e1.bin",2097152,"49a2ab5465e1f01eda33ba9b0bd31f8dc6cc2e1afa10b2eb92368e08a901566e"],["bt-608da4f09584.bin",2097152,"608da4f09584a0cd3770b31a2776d2d34bbf7c5aa9a1c622ea278551eefccadf"],["bt-9e94a0fa8379.bin",2097152,"9e94a0fa83798af3bb310c557f0120f369d93c434e2afef1ff9cbc0adcb77ffc"],["bt-e85255e82f77.bin",2097152,"e85255e82f77be0adb064b0090f84f116b635270708b65a008c50030c58d52c8"],["bt-50e8be3645fa.bin",1294097,"50e8be3645fa740f7914932fce250c03072a2cc309e8168cbb9351af0d2f95b4"]],"face":["bf-c92b8da60d29.webp",6744292,"c92b8da60d29d8b63f7ac37d610ec0b257e5bb96f3fc41d4f0883a123f99e0e7"]}}
  const key=s=>(s.girl?'g':'b')+s.kit[0]
  const active=s=>key(s)==='bt'||!!kits[key(s)]
  let selected='bt',generation=0
@@ -700,7 +700,7 @@ const Track36=(()=>{
     walk*(-.033-.076*contact)+run*(-.036-.035*contact)+flight-.085*jump-(s.landing||0)-.59*(s.crouch||0)
   // Rest-space outsole extent relative to each ankle. The margin covers toe roll.
   const [heel,front,width]=({bt:[.207,.47,.15],bp:[.205,.46,.145],bf:[.19,.444,.144],
-    gt:[.162,.468,.141],gp:[.212,.466,.138],gf:[.167,.418,.128]})[selected]
+    gt:[.162,.468,.141],gp:[.158,.511,.138],gf:[.167,.418,.128]})[selected]
   const foot=side=>{
    const t=(s.phase/(Math.PI*2)+(side>0?.5:0)+8)%1
    const u=sat((t-stance)/(1-stance)),k=Math.sin(u*Math.PI)
@@ -865,9 +865,9 @@ const Track36=(()=>{
   }
   v.xz=rot(-model.w)*(-v.xz);
   n.xz=rot(-model.w)*(-n.xz);
-  stitch=(stepH.y==3.)?vec2((pos.x+.317)/.279,(3.039-pos.y+.052*(-.18-pos.x))/.069):vec2(-1.);
+  stitch=vec2(-1.);
   neckBlend=0.;
-  anchor=vec4(pos,stepH.y); st=uv;
+  anchor=vec4(pos,stepH.y==0.?2.:stepH.y); st=uv;
   if(camera.w>.5){
    normal=n;
    gl_Position=vec4(v.x*proj.x,(v.y-proj.z)*proj.y,-v.z*.8,1.);
@@ -880,127 +880,35 @@ const Track36=(()=>{
    gl_Position=vec4(vec2(p.x*dir.x-p.z*dir.y,p.y*dir.w-back*dir.z)*proj.xy,distanceZ-2.*proj.z,distanceZ);
   }
  }`
+ const material76={"bp":"\n   if(hideHead>3.20)discard;vec3 N=normalize(normal);\n   vec3 albedo=texture2D(cloth,separateFace?vec2(st.x*2.,st.y):st).rgb;\n   if(separateFace && st.x>.5)albedo=texture2D(letters,vec2(st.x*2.-1.,st.y),-2.35).rgb;\n   if(anchor.w==3.){\n    float y=anchor.y,x=abs(anchor.x),z=anchor.z;\n    float tissue=smoothstep(.40,.78,albedo.r)*smoothstep(.05,.16,albedo.r-albedo.b);\n    if(y>3.30){\n     float fringe=smoothstep(.252,.259,z+.99*x*x+max(0.,3.741-y)*.27*smoothstep(.044,.079,x))*smoothstep(3.659,3.682,y);\n     float outer=smoothstep(.158,.178,x)*smoothstep(.116,.163,z)*smoothstep(3.616,3.676,y);\n     float lock=smoothstep(.161,.167,x)*smoothstep(.096,.114,z)*(1.-smoothstep(.13,.17,z))*smoothstep(3.575,3.615,y)*(1.-smoothstep(3.672,3.71,y));\n     float back=(1.-smoothstep(-.052,-.028,z))*smoothstep(.09,.108,x)*smoothstep(3.324,3.375,y);\n     float hair=max(fringe,max(lock,back))*smoothstep(.215,.49,albedo.r);\n     albedo=mix(albedo,vec3(.111,.074,.070)+.055*albedo.r,hair);\n     float tone=tissue*(1.-hair)*(1.-smoothstep(3.465,3.525,y)*(1.-smoothstep(.125,.159,x)));\n     albedo=mix(albedo,vec3(.91,.734,.695)+(albedo-vec3(.925,.716,.668))*.54,tone*.68);\n    }else if(x>.32 && y>1.1 && y<2.0){\n     albedo=mix(albedo,vec3(.91,.73,.688)+.65*(albedo-vec3(.938,.70,.65)),tissue*.73);\n    }\n   }\n\n\n   // Local rest-space material corrections. Keep mask fixed through animation.\n   if(anchor.w>3.5 && anchor.y>3.34 && anchor.y<3.68){\n    vec3 q=anchor.xyz;\n    float x=q.x, y=q.y, z=q.z;\n    if(anchor.w<4.5){\n     float line=smoothstep(.062,.088,x)*(1.-smoothstep(.115,.143,x))*(1.-smoothstep(-.005,.006,z))*smoothstep(3.35,3.39,y)*(1.-smoothstep(3.51,3.55,y));\n     albedo=mix(albedo,vec3(.161,.108,.105)+.028*albedo.r,line);\n    }else{\n     x=abs(x); float neck=smoothstep(.06,.09,x)*(1.-smoothstep(.117,.149,x))*(1.-smoothstep(.034,.061,z))*smoothstep(3.35,3.4,y)*(1.-smoothstep(3.497,3.535,y))*smoothstep(.28,.58,albedo.r);\n     albedo=mix(albedo,vec3(.928,.706,.664)-vec3(.10)*smoothstep(.0,.06,-z),neck);\n     float spot=1.-smoothstep(.55,1.,length((q-vec3(.13,3.495,.083))/vec3(.017,.021,.022)));\n     albedo=mix(albedo,vec3(.909,.697,.658),spot);\n     float ear=(1.-smoothstep(.69,1.,length((q-vec3(.163,3.602,.056))/vec3(.043,.06,.033))))*(1.-smoothstep(.21,.69,albedo.r));\n     albedo=mix(albedo,vec3(.69,.39,.32)+albedo*.20,ear);\n    }\n   }\n\n\n   if(anchor.w>.5 && anchor.w<2.5 && anchor.y>3.32){\n    vec3 q=anchor.xyz;\n    float redness=smoothstep(.22,.52,albedo.r-albedo.g)*smoothstep(.45,.87,albedo.r);\n    float eye=smoothstep(3.53,3.57,q.y)*(1.-smoothstep(3.68,3.72,q.y))*smoothstep(.08,.14,q.z);\n    albedo=mix(albedo,vec3(.685,.47,.424)+.23*albedo.g,redness*eye*.89);\n\n   }\n\n   \n\n\n   if(abs(anchor.w-2.)<.25){\n    float x=abs(anchor.x),y=anchor.y;\n    float bare=max(smoothstep(3.25,3.37,y),smoothstep(.34,.41,x)*smoothstep(1.38,1.51,y)*(1.-smoothstep(1.88,2.04,y)));\n    float skin59=bare*smoothstep(.40,.72,albedo.r)*smoothstep(.06,.17,albedo.r-albedo.b);\n    albedo+=skin59*vec3(.008,.018,.019);\n    float mouth=length(vec2(x/.062,(y-3.502)/.015));\n    albedo+=vec3(.004,-.022,-.017)*(1.-smoothstep(.65,1.14,mouth))*smoothstep(.16,.21,anchor.z);\n   }\n   if(abs(anchor.w-4.)<.25){\n    vec3 q=anchor.xyz;\n    float e=length((vec2(abs(q.x),q.y)-vec2(.083,3.649))/vec2(.068,.044));\n    float weight=(1.-smoothstep(.8,1.24,e))*smoothstep(.083,.146,q.z);\n    float red=smoothstep(.112,.39,albedo.r-albedo.g)*smoothstep(.25,.57,albedo.r);\n    albedo=mix(albedo,vec3(.73,.518,.475)+vec3(.17,.29,.28)*albedo.g,weight*red*.80);\n   \n    float iris=length((vec2(abs(q.x),q.y)-vec2(.081,3.651))/vec2(.027,.026));\n    float ring=smoothstep(.26,.72,iris)*(1.-smoothstep(.80,1.06,iris));\n    albedo+=vec3(.121,.066,.034)*ring*weight*(1.-smoothstep(.15,.37,albedo.r))*smoothstep(3.647,3.663,3.655+(3.652-q.y));\n   }\n   if(abs(anchor.w-2.)<.25){\n    vec3 a=anchor.xyz;\n    float skin=smoothstep(.22,.54,albedo.r)*smoothstep(.048,.15,albedo.r-albedo.b);\n    if(st.x>.5) {\n     albedo+=vec3(.137,.13,.131)*skin;\n     vec2 iris61=vec2(abs(a.x)-.076,a.y-3.648);\n     float e=length(iris61/vec2(.044,.022));\n     float eye=(1.-smoothstep(.84,1.17,e))*smoothstep(.145,.175,a.z);\n     float dark=1.-smoothstep(.18,.38,albedo.r);\n     float iris=1.-smoothstep(.012,.018,length(iris61));\n     albedo+=eye*iris*dark*vec3(.102,.065,.038)*(1.-smoothstep(-.008,.002,iris61.y));\n     albedo=mix(albedo,vec3(.99,.963,.93),.87*eye*(1.-smoothstep(.0017,.0042,length(iris61-vec2(-.005,.004)))));\n     albedo.gb+=eye*smoothstep(.16,.35,albedo.r-albedo.g)*vec2(.052,.049);\n     float white=smoothstep(.44,.71,albedo.r)*(1.-smoothstep(.057,.14,albedo.r-albedo.b));\n     albedo=mix(albedo,vec3(.986,.969,.953),.55*eye*white);\n     \n    }\n    float ring=3.376+.038*(1.-smoothstep(-.112,.013,a.z));\n    float band=(1.-smoothstep(.009,.062,abs(a.y-ring)))*(1.-smoothstep(.102,.132,a.z));\n    albedo=mix(albedo,vec3(.944,.766,.701),band*(1.-smoothstep(.012,.04,abs(a.y-ring))*(1.-skin*.88)));\n   }\n\n   if(abs(anchor.w-4.)<.25){\n    vec3 a=anchor.xyz;float ax=abs(a.x);\n    float rear=(1.-smoothstep(-.025,.012,a.z))*smoothstep(.05,.078,ax)*smoothstep(3.225,3.32,a.y)*(1.-smoothstep(3.568,3.584,a.y));\n    float fringe=smoothstep(.155,.176,ax)*smoothstep(.056,.09,a.z)*smoothstep(3.60,3.625,a.y)*smoothstep(.213,.239,a.z+ax*ax*2.9)*(1.-smoothstep(3.7,3.74,a.y));\n    float loose=smoothstep(.162,.177,ax)*smoothstep(.069,.085,a.z)*smoothstep(3.554,3.58,a.y)*(1.-smoothstep(3.65,3.68,a.y));\n    fringe=max(fringe,loose);\n    float crimson=smoothstep(.16,.31,albedo.r-albedo.g)*smoothstep(.13,.16,ax)*smoothstep(3.635,3.65,a.y);\n    fringe=max(fringe,crimson);\n    vec3 hair=vec3(.14,.091,.083)+.061*albedo.r;\n    albedo=mix(albedo,hair,max(rear,fringe)*smoothstep(.11,.22,albedo.r));\n   }\n   if(abs(anchor.w-1.)<.25){\n    vec3 a=anchor.xyz;\n    vec2 q=vec2(a.x-sign(a.x)*.0807,a.y-3.6280);\n    float local=(1.-smoothstep(.93,1.28,length(q/vec2(.043,.023))))*smoothstep(.124,.166,a.z);\n    float skin=smoothstep(.055,.195,albedo.r-albedo.b)*smoothstep(.40,.63,albedo.r);\n    albedo=mix(albedo,vec3(.875,.626,.557)+.36*(albedo.g-.53),skin*local*.49);\n    float white=(1.-smoothstep(.038,.155,albedo.r-albedo.b))*smoothstep(.47,.79,albedo.g);\n    albedo=mix(albedo,vec3(.845,.822,.803),white*local*.63);\n    float lid=(1.-smoothstep(.004,.010,abs(q.y+.019-.005*pow(min(1.,abs(q.x)/.033),2.))))*(1.-smoothstep(.025,.042,abs(q.x)));\n    albedo=mix(albedo,vec3(.92,.689,.603),lid*local*skin*.49);\n    vec2 iris=q/vec2(.0165,.0158);\n    float radius=length(iris);\n    float pigment=(1.-smoothstep(.36,.65,albedo.r))*(1.-smoothstep(.97,1.12,radius));\n    float top=(1.-smoothstep(.006,.0105,q.y))*smoothstep(-.0165,-.0133,q.y);\n    float edge=1.-smoothstep(.91,1.,radius);\n    float brown=smoothstep(.36,.57,radius)*(1.-smoothstep(.75,.99,radius))*(1.-smoothstep(-.85,.65,iris.y)*.8);\n    vec3 shade=vec3(.087,.057,.052)+brown*vec3(.31,.158,.079)+.12*albedo.rgb;\n    shade+=vec3(.82,.84,.83)*(1.-smoothstep(.068,.158,length(iris-vec2(-.282,.28))));\n    albedo=mix(albedo,shade,local*max(edge*top,pigment*.91));\n   }\n\n\n   float key=max(dot(N,normalize(vec3(.55,.69,.63))),0.);\n   float fill=max(dot(N,normalize(vec3(-.76,.16,.5))),0.);\n   float rim=pow(1.-abs(clamp(N.z,-1.,1.)),3.)*max(N.y+.35,0.);\n   vec3 rgb=albedo*(vec3(.749,.762,.79)+vec3(.318,.291,.273)*key+.151*fill+.044*N.y)+.062*rim;\n   float skin=smoothstep(.02,.095,albedo.r-albedo.b)*smoothstep(.3,.58,albedo.r);\n   rgb=mix(rgb,vec3(.875,.69,.634)*(.93+.08*key),.79*neckBlend*skin);\n   gl_FragColor=vec4(rgb,1.);\n  ","gt":"\n   if(hideHead>3.20)discard;vec3 N=normalize(normal);\n   vec3 albedo=texture2D(cloth,separateFace?vec2(st.x*2.,st.y):st).rgb;\n   if(separateFace && st.x>.5)albedo=texture2D(letters,vec2(st.x*2.-1.,st.y),-2.35).rgb;\n   if(anchor.w==3.){\n    float y=anchor.y,x=abs(anchor.x),z=anchor.z;\n    float tissue=smoothstep(.40,.78,albedo.r)*smoothstep(.05,.16,albedo.r-albedo.b);\n    if(y>3.30){\n     float fringe=smoothstep(.252,.259,z+.99*x*x+max(0.,3.741-y)*.27*smoothstep(.044,.079,x))*smoothstep(3.659,3.682,y);\n     float outer=smoothstep(.158,.178,x)*smoothstep(.116,.163,z)*smoothstep(3.616,3.676,y);\n     float lock=smoothstep(.161,.167,x)*smoothstep(.096,.114,z)*(1.-smoothstep(.13,.17,z))*smoothstep(3.575,3.615,y)*(1.-smoothstep(3.672,3.71,y));\n     float back=(1.-smoothstep(-.052,-.028,z))*smoothstep(.09,.108,x)*smoothstep(3.324,3.375,y);\n     float hair=max(fringe,max(lock,back))*smoothstep(.215,.49,albedo.r);\n     albedo=mix(albedo,vec3(.111,.074,.070)+.055*albedo.r,hair);\n     float tone=tissue*(1.-hair)*(1.-smoothstep(3.465,3.525,y)*(1.-smoothstep(.125,.159,x)));\n     albedo=mix(albedo,vec3(.91,.734,.695)+(albedo-vec3(.925,.716,.668))*.54,tone*.68);\n    }else if(x>.32 && y>1.1 && y<2.0){\n     albedo=mix(albedo,vec3(.91,.73,.688)+.65*(albedo-vec3(.938,.70,.65)),tissue*.73);\n    }\n   }\n\n\n   // Local rest-space material corrections. Keep mask fixed through animation.\n   if(anchor.w>3.5 && anchor.y>3.34 && anchor.y<3.68){\n    vec3 q=anchor.xyz;\n    float x=q.x, y=q.y, z=q.z;\n    if(anchor.w<4.5){\n     float line=smoothstep(.062,.088,x)*(1.-smoothstep(.115,.143,x))*(1.-smoothstep(-.005,.006,z))*smoothstep(3.35,3.39,y)*(1.-smoothstep(3.51,3.55,y));\n     albedo=mix(albedo,vec3(.161,.108,.105)+.028*albedo.r,line);\n    }else{\n     x=abs(x); float neck=smoothstep(.06,.09,x)*(1.-smoothstep(.117,.149,x))*(1.-smoothstep(.034,.061,z))*smoothstep(3.35,3.4,y)*(1.-smoothstep(3.497,3.535,y))*smoothstep(.28,.58,albedo.r);\n     albedo=mix(albedo,vec3(.928,.706,.664)-vec3(.10)*smoothstep(.0,.06,-z),neck);\n     float spot=1.-smoothstep(.55,1.,length((q-vec3(.13,3.495,.083))/vec3(.017,.021,.022)));\n     albedo=mix(albedo,vec3(.909,.697,.658),spot);\n     float ear=(1.-smoothstep(.69,1.,length((q-vec3(.163,3.602,.056))/vec3(.043,.06,.033))))*(1.-smoothstep(.21,.69,albedo.r));\n     albedo=mix(albedo,vec3(.69,.39,.32)+albedo*.20,ear);\n    }\n   }\n\n\n   if(anchor.w>.5 && anchor.w<2.5 && anchor.y>3.32){\n    vec3 q=anchor.xyz;\n    float redness=smoothstep(.22,.52,albedo.r-albedo.g)*smoothstep(.45,.87,albedo.r);\n    float eye=smoothstep(3.53,3.57,q.y)*(1.-smoothstep(3.68,3.72,q.y))*smoothstep(.08,.14,q.z);\n    albedo=mix(albedo,vec3(.685,.47,.424)+.23*albedo.g,redness*eye*.89);\n\n   }\n\n   \n\n\n   if(abs(anchor.w-2.)<.25){\n    float x=abs(anchor.x),y=anchor.y;\n    float bare=max(smoothstep(3.25,3.37,y),smoothstep(.34,.41,x)*smoothstep(1.38,1.51,y)*(1.-smoothstep(1.88,2.04,y)));\n    float skin59=bare*smoothstep(.40,.72,albedo.r)*smoothstep(.06,.17,albedo.r-albedo.b);\n    albedo+=skin59*vec3(.008,.018,.019);\n    float mouth=length(vec2(x/.062,(y-3.502)/.015));\n    albedo+=vec3(.004,-.022,-.017)*(1.-smoothstep(.65,1.14,mouth))*smoothstep(.16,.21,anchor.z);\n   }\n   if(abs(anchor.w-4.)<.25){\n    vec3 q=anchor.xyz;\n    float e=length((vec2(abs(q.x),q.y)-vec2(.083,3.649))/vec2(.068,.044));\n    float weight=(1.-smoothstep(.8,1.24,e))*smoothstep(.083,.146,q.z);\n    float red=smoothstep(.112,.39,albedo.r-albedo.g)*smoothstep(.25,.57,albedo.r);\n    albedo=mix(albedo,vec3(.73,.518,.475)+vec3(.17,.29,.28)*albedo.g,weight*red*.80);\n   \n    float iris=length((vec2(abs(q.x),q.y)-vec2(.081,3.651))/vec2(.027,.026));\n    float ring=smoothstep(.26,.72,iris)*(1.-smoothstep(.80,1.06,iris));\n    albedo+=vec3(.121,.066,.034)*ring*weight*(1.-smoothstep(.15,.37,albedo.r))*smoothstep(3.647,3.663,3.655+(3.652-q.y));\n   }\n   if(abs(anchor.w-2.)<.25){\n    vec3 a=anchor.xyz;\n    float skin=smoothstep(.22,.54,albedo.r)*smoothstep(.048,.15,albedo.r-albedo.b);\n    if(st.x>.5) {\n     albedo+=vec3(.137,.13,.131)*skin;\n     vec2 iris61=vec2(abs(a.x)-.076,a.y-3.648);\n     float e=length(iris61/vec2(.044,.022));\n     float eye=(1.-smoothstep(.84,1.17,e))*smoothstep(.145,.175,a.z);\n     float dark=1.-smoothstep(.18,.38,albedo.r);\n     float iris=1.-smoothstep(.012,.018,length(iris61));\n     albedo+=eye*iris*dark*vec3(.102,.065,.038)*(1.-smoothstep(-.008,.002,iris61.y));\n     albedo=mix(albedo,vec3(.99,.963,.93),.87*eye*(1.-smoothstep(.0017,.0042,length(iris61-vec2(-.005,.004)))));\n     albedo.gb+=eye*smoothstep(.16,.35,albedo.r-albedo.g)*vec2(.052,.049);\n     float white=smoothstep(.44,.71,albedo.r)*(1.-smoothstep(.057,.14,albedo.r-albedo.b));\n     albedo=mix(albedo,vec3(.986,.969,.953),.55*eye*white);\n     \n    }\n    float ring=3.376+.038*(1.-smoothstep(-.112,.013,a.z));\n    float band=(1.-smoothstep(.009,.062,abs(a.y-ring)))*(1.-smoothstep(.102,.132,a.z));\n    albedo=mix(albedo,vec3(.944,.766,.701),band*(1.-smoothstep(.012,.04,abs(a.y-ring))*(1.-skin*.88)));\n   }\n\n   if(abs(anchor.w-4.)<.25){\n    vec3 a=anchor.xyz;float ax=abs(a.x);\n    float rear=(1.-smoothstep(-.025,.012,a.z))*smoothstep(.05,.078,ax)*smoothstep(3.225,3.32,a.y)*(1.-smoothstep(3.568,3.584,a.y));\n    float fringe=smoothstep(.155,.176,ax)*smoothstep(.056,.09,a.z)*smoothstep(3.60,3.625,a.y)*smoothstep(.213,.239,a.z+ax*ax*2.9)*(1.-smoothstep(3.7,3.74,a.y));\n    float loose=smoothstep(.162,.177,ax)*smoothstep(.069,.085,a.z)*smoothstep(3.554,3.58,a.y)*(1.-smoothstep(3.65,3.68,a.y));\n    fringe=max(fringe,loose);\n    float crimson=smoothstep(.16,.31,albedo.r-albedo.g)*smoothstep(.13,.16,ax)*smoothstep(3.635,3.65,a.y);\n    fringe=max(fringe,crimson);\n    vec3 hair=vec3(.14,.091,.083)+.061*albedo.r;\n    albedo=mix(albedo,hair,max(rear,fringe)*smoothstep(.11,.22,albedo.r));\n   }\n{\n vec3 q=anchor.xyz;\n float flesh=smoothstep(.36,.74,albedo.r)*smoothstep(.021,.101,albedo.r-albedo.b);\n float face=smoothstep(3.24,3.5,q.y)*smoothstep(-.09,.025,q.z);\n float lip=smoothstep(.235,.36,albedo.r-albedo.g);\n albedo+=vec3(-.015,-.057,-.081)*flesh*face*(1.-.85*lip);\n}\n{vec3 p=anchor.xyz;\n  float inner=1.-smoothstep(.003,.010,length(p.xy*vec2(sign(p.x),1.)-vec2(.049,3.636)));\n  albedo=mix(albedo,vec3(.863,.556,.478),inner*smoothstep(.16,.19,p.z)*.82);\n  }\n{vec3 p=anchor.xyz;float a=abs(p.x),y=p.y,z=p.z;\n vec3 hair69=vec3(.126,.088,.080)+.044*min(albedo.r,.24);\n \n  float wisps=smoothstep(.149,.163,a)*smoothstep(3.564,3.602,y)*(1.-smoothstep(.093,.106,z))*smoothstep(.047,.06,z);\n  float bang=smoothstep(.209,.218,z)*smoothstep(.09,.103,a)*smoothstep(3.669,3.676,y);\n  float crown=smoothstep(.244,.253,z+a*a*1.38)*smoothstep(3.656,3.674,y);\n  float temple=smoothstep(.163,.176,a)*smoothstep(3.625,3.633,y)*(1.-smoothstep(.10,.153,z));\n  float t=max(max(wisps*(1.-smoothstep(.48,.81,albedo.r)),bang),max(crown*(1.-smoothstep(.42,.78,albedo.r)),temple));\n  albedo=mix(albedo,hair69,t*smoothstep(.152,.30,albedo.r));\n  float sideburn=smoothstep(.151,.16,a)*smoothstep(.059,.069,z)*(1.-smoothstep(.077,.086,z))*smoothstep(3.572,3.599,y)*(1.-smoothstep(3.63,3.652,y));\n  albedo=mix(albedo,hair69,sideburn*(1.-smoothstep(.62,.86,albedo.r)));\n  float corner=1.-smoothstep(.004,.012,length(vec2(a-.048,y-3.636)));\n  albedo=mix(albedo,vec3(.921,.735,.687),corner*smoothstep(.182,.20,z)*.74);\n  float lower=1.-smoothstep(.0015,.006,abs(y-3.623-.16*(a-.083)));\n  float ring=lower*smoothstep(.046,.064,a)*(1.-smoothstep(.093,.106,a))*smoothstep(.173,.20,z);\n  albedo=mix(albedo,vec3(.905,.664,.582),ring*.93);\n  }\n   float key=max(dot(N,normalize(vec3(.55,.69,.63))),0.);\n   float fill=max(dot(N,normalize(vec3(-.76,.16,.5))),0.);\n   float rim=pow(1.-abs(clamp(N.z,-1.,1.)),3.)*max(N.y+.35,0.);\n   vec3 rgb=albedo*(vec3(.749,.762,.79)+vec3(.318,.291,.273)*key+.151*fill+.044*N.y)+.062*rim;\n   float skin=smoothstep(.02,.095,albedo.r-albedo.b)*smoothstep(.3,.58,albedo.r);\n   rgb=mix(rgb,vec3(.875,.69,.634)*(.93+.08*key),.79*neckBlend*skin);\n {vec3 p=anchor.xyz; float a=abs(p.x), y=p.y, z=p.z;\n  float arch=3.67-6.*(a-.082)*(a-.082);\n  float upper=smoothstep(.002,.008,y-arch)*(1.-smoothstep(.011,.02,y-arch))*smoothstep(.042,.064,a)*(1.-smoothstep(.11,.127,a))*smoothstep(.177,.2,z);\n  rgb=mix(rgb,vec3(.975,.756,.684),upper*.71*smoothstep(.34,.78,albedo.r));\n  float line=3.624+4.1*(a-.075)*(a-.075);\n  float lower=(1.-smoothstep(.001,.005,abs(y-line)))*smoothstep(.045,.063,a)*(1.-smoothstep(.091,.109,a))*smoothstep(.17,.2,z);\n  rgb=mix(rgb,vec3(.922,.682,.605),lower*.8);\n  float stray=smoothstep(.173,.191,a)*smoothstep(3.644,3.66,y)*(1.-smoothstep(.074,.102,z));\n  rgb=mix(rgb,vec3(.13,.092,.085),stray*smoothstep(.231,.48,albedo.r));\n  }\n {vec3 p=anchor.xyz;float a=abs(p.x),y=p.y,z=p.z;\n  float d=a-.082;\n  float hi=3.664+.085*d-11.7*d*d;\n  float lo=3.628+.15*d+7.5*d*d;\n  float w=smoothstep(.026,.047,a)*(1.-smoothstep(.116,.135,a))*smoothstep(.156,.19,z);\n  float top=smoothstep(.000,.004,y-hi)*(1.-smoothstep(.010,.023,y-hi));\n  float lower=(1.-smoothstep(-.0008,.0012,y-lo))*smoothstep(-.014,-.004,y-lo);\n  vec3 base=vec3(.987,.782,.716);\n  rgb=mix(rgb,base-vec3(.065,.17,.157)*exp(-abs(y-hi)/.007),w*top*.89);\n  rgb=mix(rgb,base-vec3(.052,.165,.139)*exp(-abs(y-lo)/.005),w*lower*.88);\n  float corner=(1.-smoothstep(.004,.013,length(vec2(a-.043,y-3.638))))*smoothstep(.18,.20,z);\n  rgb=mix(rgb,vec3(.955,.762,.707),corner*.96);\n  }\n {vec3 p=anchor.xyz;\n  float a=abs(p.x),d=a-.049;\n  float h=3.6435+1.23*d-17.*d*d;\n  float m=smoothstep(.179,.193,p.z)*smoothstep(.033,.046,a)*(1.-smoothstep(.058,.074,a))*smoothstep(3.630,3.639,p.y)*(1.-smoothstep(3.664,3.673,p.y));\n  float t=p.y-h;\n  vec3 lid=mix(vec3(.846,.52,.445),vec3(.995,.778,.705),smoothstep(.001,.009,t));\n  float gap=smoothstep(.046,.055,a)*smoothstep(3.632,3.638,p.y);\n  vec3 under=mix(vec3(.972,.776,.718),vec3(.959,.924,.918),gap);\n  vec3 color=mix(under,lid,smoothstep(-.002,.002,t));\n  float liner=(1.-smoothstep(.0001,.0023+.0015*smoothstep(.049,.065,a),abs(t+.0008)))*smoothstep(.046,.055,a);\n  m*=1.-smoothstep(.004,.012,abs(t));\n  float rad=length(vec2(a-.081,p.y-3.649));\n  m*=max(1.-smoothstep(.056,.061,a),max(smoothstep(-.005,-.001,t),smoothstep(.020,.023,rad)));\n  color=mix(color,vec3(.134,.066,.056),(1.-smoothstep(.018,.021,rad))*(1.-smoothstep(-.003,.0,t)));\n  \n  rgb=mix(rgb,mix(color,vec3(.091,.046,.043),liner),m);\n  float bottom=3.628+.13*(a-.081)+7.0*(a-.081)*(a-.081);\n  float edge=smoothstep(.045,.060,a)*(1.-smoothstep(.108,.123,a))*smoothstep(.165,.192,p.z)*smoothstep(-.009,-.003,p.y-bottom)*(1.-smoothstep(-.001,.001,p.y-bottom));\n  rgb=mix(rgb,vec3(.966,.715,.644),edge*.83);\n  }\n   gl_FragColor=vec4(rgb,1.);\n  ","gf":"\n   if(hideHead>3.20)discard;vec3 N=normalize(normal);\n   vec3 albedo=texture2D(cloth,separateFace?vec2(st.x*2.,st.y):st).rgb;\n   if(separateFace && st.x>.5)albedo=texture2D(letters,vec2(st.x*2.-1.,st.y),-2.35).rgb;\n   if(anchor.w==3.){\n    float y=anchor.y,x=abs(anchor.x),z=anchor.z;\n    float tissue=smoothstep(.40,.78,albedo.r)*smoothstep(.05,.16,albedo.r-albedo.b);\n    if(y>3.30){\n     float fringe=smoothstep(.252,.259,z+.99*x*x+max(0.,3.741-y)*.27*smoothstep(.044,.079,x))*smoothstep(3.659,3.682,y);\n     float outer=smoothstep(.158,.178,x)*smoothstep(.116,.163,z)*smoothstep(3.616,3.676,y);\n     float lock=smoothstep(.161,.167,x)*smoothstep(.096,.114,z)*(1.-smoothstep(.13,.17,z))*smoothstep(3.575,3.615,y)*(1.-smoothstep(3.672,3.71,y));\n     float back=(1.-smoothstep(-.052,-.028,z))*smoothstep(.09,.108,x)*smoothstep(3.324,3.375,y);\n     float hair=max(fringe,max(lock,back))*smoothstep(.215,.49,albedo.r);\n     albedo=mix(albedo,vec3(.111,.074,.070)+.055*albedo.r,hair);\n     float tone=tissue*(1.-hair)*(1.-smoothstep(3.465,3.525,y)*(1.-smoothstep(.125,.159,x)));\n     albedo=mix(albedo,vec3(.91,.734,.695)+(albedo-vec3(.925,.716,.668))*.54,tone*.68);\n    }else if(x>.32 && y>1.1 && y<2.0){\n     albedo=mix(albedo,vec3(.91,.73,.688)+.65*(albedo-vec3(.938,.70,.65)),tissue*.73);\n    }\n   }\n\n\n   // Local rest-space material corrections. Keep mask fixed through animation.\n   if(anchor.w>3.5 && anchor.y>3.34 && anchor.y<3.68){\n    vec3 q=anchor.xyz;\n    float x=q.x, y=q.y, z=q.z;\n    if(anchor.w<4.5){\n     float line=smoothstep(.062,.088,x)*(1.-smoothstep(.115,.143,x))*(1.-smoothstep(-.005,.006,z))*smoothstep(3.35,3.39,y)*(1.-smoothstep(3.51,3.55,y));\n     albedo=mix(albedo,vec3(.161,.108,.105)+.028*albedo.r,line);\n    }else{\n     x=abs(x); float neck=smoothstep(.06,.09,x)*(1.-smoothstep(.117,.149,x))*(1.-smoothstep(.034,.061,z))*smoothstep(3.35,3.4,y)*(1.-smoothstep(3.497,3.535,y))*smoothstep(.28,.58,albedo.r);\n     albedo=mix(albedo,vec3(.928,.706,.664)-vec3(.10)*smoothstep(.0,.06,-z),neck);\n     float spot=1.-smoothstep(.55,1.,length((q-vec3(.13,3.495,.083))/vec3(.017,.021,.022)));\n     albedo=mix(albedo,vec3(.909,.697,.658),spot);\n     float ear=(1.-smoothstep(.69,1.,length((q-vec3(.163,3.602,.056))/vec3(.043,.06,.033))))*(1.-smoothstep(.21,.69,albedo.r));\n     albedo=mix(albedo,vec3(.69,.39,.32)+albedo*.20,ear);\n    }\n   }\n\n\n   if(anchor.w>.5 && anchor.w<2.5 && anchor.y>3.32){\n    vec3 q=anchor.xyz;\n    float redness=smoothstep(.22,.52,albedo.r-albedo.g)*smoothstep(.45,.87,albedo.r);\n    float eye=smoothstep(3.53,3.57,q.y)*(1.-smoothstep(3.68,3.72,q.y))*smoothstep(.08,.14,q.z);\n    albedo=mix(albedo,vec3(.685,.47,.424)+.23*albedo.g,redness*eye*.89);\n\n   }\n\n   \n\n\n   if(abs(anchor.w-2.)<.25){\n    float x=abs(anchor.x),y=anchor.y;\n    float bare=max(smoothstep(3.25,3.37,y),smoothstep(.34,.41,x)*smoothstep(1.38,1.51,y)*(1.-smoothstep(1.88,2.04,y)));\n    float skin59=bare*smoothstep(.40,.72,albedo.r)*smoothstep(.06,.17,albedo.r-albedo.b);\n    albedo+=skin59*vec3(.008,.018,.019);\n    float mouth=length(vec2(x/.062,(y-3.502)/.015));\n    albedo+=vec3(.004,-.022,-.017)*(1.-smoothstep(.65,1.14,mouth))*smoothstep(.16,.21,anchor.z);\n   }\n   if(abs(anchor.w-4.)<.25){\n    vec3 q=anchor.xyz;\n    float e=length((vec2(abs(q.x),q.y)-vec2(.083,3.649))/vec2(.068,.044));\n    float weight=(1.-smoothstep(.8,1.24,e))*smoothstep(.083,.146,q.z);\n    float red=smoothstep(.112,.39,albedo.r-albedo.g)*smoothstep(.25,.57,albedo.r);\n    albedo=mix(albedo,vec3(.73,.518,.475)+vec3(.17,.29,.28)*albedo.g,weight*red*.80);\n   \n    float iris=length((vec2(abs(q.x),q.y)-vec2(.081,3.651))/vec2(.027,.026));\n    float ring=smoothstep(.26,.72,iris)*(1.-smoothstep(.80,1.06,iris));\n    albedo+=vec3(.121,.066,.034)*ring*weight*(1.-smoothstep(.15,.37,albedo.r))*smoothstep(3.647,3.663,3.655+(3.652-q.y));\n   }\n   if(abs(anchor.w-2.)<.25){\n    vec3 a=anchor.xyz;\n    float skin=smoothstep(.22,.54,albedo.r)*smoothstep(.048,.15,albedo.r-albedo.b);\n    if(st.x>.5) {\n     albedo+=vec3(.137,.13,.131)*skin;\n     vec2 iris61=vec2(abs(a.x)-.076,a.y-3.648);\n     float e=length(iris61/vec2(.044,.022));\n     float eye=(1.-smoothstep(.84,1.17,e))*smoothstep(.145,.175,a.z);\n     float dark=1.-smoothstep(.18,.38,albedo.r);\n     float iris=1.-smoothstep(.012,.018,length(iris61));\n     albedo+=eye*iris*dark*vec3(.102,.065,.038)*(1.-smoothstep(-.008,.002,iris61.y));\n     albedo=mix(albedo,vec3(.99,.963,.93),.87*eye*(1.-smoothstep(.0017,.0042,length(iris61-vec2(-.005,.004)))));\n     albedo.gb+=eye*smoothstep(.16,.35,albedo.r-albedo.g)*vec2(.052,.049);\n     float white=smoothstep(.44,.71,albedo.r)*(1.-smoothstep(.057,.14,albedo.r-albedo.b));\n     albedo=mix(albedo,vec3(.986,.969,.953),.55*eye*white);\n     \n    }\n    float ring=3.376+.038*(1.-smoothstep(-.112,.013,a.z));\n    float band=(1.-smoothstep(.009,.062,abs(a.y-ring)))*(1.-smoothstep(.102,.132,a.z));\n    albedo=mix(albedo,vec3(.944,.766,.701),band*(1.-smoothstep(.012,.04,abs(a.y-ring))*(1.-skin*.88)));\n   }\n\n   if(abs(anchor.w-4.)<.25){\n    vec3 a=anchor.xyz;float ax=abs(a.x);\n    float rear=(1.-smoothstep(-.025,.012,a.z))*smoothstep(.05,.078,ax)*smoothstep(3.225,3.32,a.y)*(1.-smoothstep(3.568,3.584,a.y));\n    float fringe=smoothstep(.155,.176,ax)*smoothstep(.056,.09,a.z)*smoothstep(3.60,3.625,a.y)*smoothstep(.213,.239,a.z+ax*ax*2.9)*(1.-smoothstep(3.7,3.74,a.y));\n    float loose=smoothstep(.162,.177,ax)*smoothstep(.069,.085,a.z)*smoothstep(3.554,3.58,a.y)*(1.-smoothstep(3.65,3.68,a.y));\n    fringe=max(fringe,loose);\n    float crimson=smoothstep(.16,.31,albedo.r-albedo.g)*smoothstep(.13,.16,ax)*smoothstep(3.635,3.65,a.y);\n    fringe=max(fringe,crimson);\n    vec3 hair=vec3(.14,.091,.083)+.061*albedo.r;\n    albedo=mix(albedo,hair,max(rear,fringe)*smoothstep(.11,.22,albedo.r));\n   }\n{\n   vec3 pt=anchor.xyz;\n   float red=smoothstep(.129,.295,albedo.r-albedo.g)*smoothstep(.18,.4,albedo.r);\n   float scalp=smoothstep(3.73,3.758,pt.y)*smoothstep(.028,.10,pt.z);\n   float ear=smoothstep(.116,.155,abs(pt.x))*(1.-smoothstep(-.055,.028,pt.z))*smoothstep(3.32,3.48,pt.y);\n   vec3 warmth=vec3(.958,.761,.699)*(.86+.14*albedo.r);\n   albedo=mix(albedo,warmth,clamp(red*max(scalp,ear)*1.45,0.,1.));\n   }\n{vec3 p=anchor.xyz;\n  float ear68=smoothstep(.105,.131,abs(p.x))*smoothstep(3.43,3.50,p.y)*(1.-smoothstep(3.552,3.594,p.y))*smoothstep(-.04,-.009,p.z)*(1.-smoothstep(.077,.113,p.z));\n  float lobe=smoothstep(.146,.16,abs(p.x))*smoothstep(.025,.05,p.z);\n  albedo=mix(albedo,vec3(.958,.738,.669)*(.956+.052*albedo.r),ear68*max(smoothstep(.35,.58,albedo.r)*.95,lobe*.78*smoothstep(3.512,3.532,p.y)*(1.-smoothstep(.177,.186,abs(p.x)))));\n  }\n{vec3 p=anchor.xyz;float a=abs(p.x),y=p.y,z=p.z;\n vec3 hair69=vec3(.126,.088,.080)+.044*min(albedo.r,.24);\n \n  float ear=smoothstep(.14,.157,a)*(1.-smoothstep(.19,.204,a))*smoothstep(.018,.04,z)*(1.-smoothstep(.089,.109,z))*smoothstep(3.533,3.55,y)*(1.-smoothstep(3.611,3.642,y));\n  float nape=smoothstep(.082,.105,a)*(1.-smoothstep(.149,.17,a))*(1.-smoothstep(-.014,.04,z))*smoothstep(3.43,3.48,y)*(1.-smoothstep(3.57,3.62,y));\n  albedo=mix(albedo,vec3(.965,.775,.70),nape*smoothstep(.27,.60,albedo.r));\n  albedo=mix(albedo,vec3(.934,.692,.625)+.038*albedo.r,ear*.79*smoothstep(.19,.37,albedo.r));\n  float fringe=smoothstep(.254,.265,z+1.10*a*a)*(1.-smoothstep(.44,.81,albedo.r))*smoothstep(3.674,3.715,y);\n  float tip=smoothstep(.176,.194,a)*smoothstep(3.61,3.63,y)*smoothstep(.072,.09,z);\n  albedo=mix(albedo,hair69,max(fringe,tip)*smoothstep(.158,.32,albedo.r));\n  }\n   float key=max(dot(N,normalize(vec3(.55,.69,.63))),0.);\n   float fill=max(dot(N,normalize(vec3(-.76,.16,.5))),0.);\n   float rim=pow(1.-abs(clamp(N.z,-1.,1.)),3.)*max(N.y+.35,0.);\n   vec3 rgb=albedo*(vec3(.749,.762,.79)+vec3(.318,.291,.273)*key+.151*fill+.044*N.y)+.062*rim;\n   float skin=smoothstep(.02,.095,albedo.r-albedo.b)*smoothstep(.3,.58,albedo.r);\n   rgb=mix(rgb,vec3(.875,.69,.634)*(.93+.08*key),.79*neckBlend*skin);\n {vec3 p=anchor.xyz; float a=abs(p.x), y=p.y, z=p.z;\n  float ear70=smoothstep(.142,.16,a)*(1.-smoothstep(.187,.202,a))*smoothstep(.021,.043,z)*(1.-smoothstep(.081,.104,z))*smoothstep(3.513,3.55,y)*(1.-smoothstep(3.614,3.642,y));\n  float hollow=length(vec2((a-.174)/.018,(y-3.595)/.029));\n  vec3 peach=mix(vec3(.82,.533,.447),vec3(.979,.76,.688),smoothstep(.07,1.28,hollow));\n  rgb=mix(rgb,peach,ear70*.56*smoothstep(.22,.40,albedo.r));\n  float roots=smoothstep(.163,.188,a)*smoothstep(3.645,3.69,y)*(1.-smoothstep(.07,.162,z));\n  rgb=mix(rgb,vec3(.14,.096,.088),roots*smoothstep(.22,.45,albedo.r));\n  }\n {vec3 p=anchor.xyz;float a=abs(p.x),y=p.y,z=p.z;\n  float h=y-3.591,u=(a-.181)*.65-(z-.049)*.76;\n  float w=smoothstep(.143,.16,a)*(1.-smoothstep(.208,.222,a))*smoothstep(.001,.016,z)*(1.-smoothstep(.079,.10,z))*(1.-smoothstep(.037,.055,abs(h)))*smoothstep(.30,.55,albedo.r);\n  float r=length(vec2((u-.20*h+.003*sin(110.*h))/(.034+.118*h),h/.049));\n  float shell=exp(-pow(abs(r-.78)/.14,2.));\n  float hollow=exp(-dot(vec2((u+.004)/.014,(h+.005)/.018),vec2((u+.004)/.014,(h+.005)/.018)));\n  float ridge=exp(-pow(abs(r-.45)/.122,2.))*smoothstep(-.014,.008,u+h*.31);\n  vec3 skin=vec3(.974,.762,.693)+vec3(.032,.048,.044)*shell-vec3(.149,.255,.221)*hollow+vec3(.05,.085,.081)*ridge-vec3(.074,.161,.142)*exp(-pow(abs(r-.605)/.138,2.));\n  rgb=mix(rgb,skin,.66*w);\n  float edge=.0305+.18*h-11.*h*h;\n  float curl=1.-smoothstep(.001,.006,abs(u+.007+.27*h-.007*sin(120.*h)));\n  rgb=mix(rgb,vec3(.993,.763,.683),curl*w*.45);\n  float rear=(1.-smoothstep(.015+8.*h*h,.022+8.*h*h,z))*smoothstep(.148,.165,a)*(1.-smoothstep(.043,.064,abs(h)))*smoothstep(-.063,-.04,z);\n  rgb=mix(rgb,vec3(.135,.096,.09),rear*smoothstep(.268,.49,albedo.r));\n  }\n   gl_FragColor=vec4(rgb,1.);\n  ","gp":"if(hideHead>3.20)discard;\n vec3 N=normalize(normal);\n vec3 albedo=texture2D(cloth,st).rgb;\n float key=max(dot(N,normalize(vec3(.55,.69,.63))),0.);\n float fill=max(dot(N,normalize(vec3(-.76,.16,.5))),0.);\n float rim=pow(1.-abs(clamp(N.z,-1.,1.)),3.)*max(N.y+.35,0.);\n vec3 rgb=albedo*(vec3(.749,.762,.79)+vec3(.318,.291,.273)*key+.151*fill+.044*N.y)+.062*rim;\n gl_FragColor=vec4(rgb,1.);\n","bf":"\n   if(hideHead>3.20)discard;vec3 N=normalize(normal);\n   vec3 albedo=texture2D(cloth,separateFace?vec2(st.x*2.,st.y):st).rgb; if(separateFace&&st.x>.5)albedo=texture2D(letters,vec2(st.x*2.-1.,st.y)).rgb;\n   if(anchor.w==3.){\n    float y=anchor.y,x=abs(anchor.x),z=anchor.z;\n    float tissue=smoothstep(.40,.78,albedo.r)*smoothstep(.05,.16,albedo.r-albedo.b);\n    if(y>3.30){\n     float fringe=smoothstep(.252,.259,z+.99*x*x+max(0.,3.741-y)*.27*smoothstep(.044,.079,x))*smoothstep(3.659,3.682,y);\n     float outer=smoothstep(.158,.178,x)*smoothstep(.116,.163,z)*smoothstep(3.616,3.676,y);\n     float lock=smoothstep(.161,.167,x)*smoothstep(.096,.114,z)*(1.-smoothstep(.13,.17,z))*smoothstep(3.575,3.615,y)*(1.-smoothstep(3.672,3.71,y));\n     float back=(1.-smoothstep(-.052,-.028,z))*smoothstep(.09,.108,x)*smoothstep(3.324,3.375,y);\n     float hair=max(fringe,max(lock,back))*smoothstep(.215,.49,albedo.r);\n     albedo=mix(albedo,vec3(.111,.074,.070)+.055*albedo.r,hair);\n     float tone=tissue*(1.-hair)*(1.-smoothstep(3.465,3.525,y)*(1.-smoothstep(.125,.159,x)));\n     albedo=mix(albedo,vec3(.91,.734,.695)+(albedo-vec3(.925,.716,.668))*.54,tone*.68);\n    }else if(x>.32 && y>1.1 && y<2.0){\n     albedo=mix(albedo,vec3(.91,.73,.688)+.65*(albedo-vec3(.938,.70,.65)),tissue*.73);\n    }\n   }\n\n\n   // Local rest-space material corrections. Keep mask fixed through animation.\n   if(anchor.w>3.5 && anchor.y>3.34 && anchor.y<3.68){\n    vec3 q=anchor.xyz;\n    float x=q.x, y=q.y, z=q.z;\n    if(anchor.w<4.5){\n     float line=smoothstep(.062,.088,x)*(1.-smoothstep(.115,.143,x))*(1.-smoothstep(-.005,.006,z))*smoothstep(3.35,3.39,y)*(1.-smoothstep(3.51,3.55,y));\n     albedo=mix(albedo,vec3(.161,.108,.105)+.028*albedo.r,line);\n    }else{\n     x=abs(x); float neck=smoothstep(.06,.09,x)*(1.-smoothstep(.117,.149,x))*(1.-smoothstep(.034,.061,z))*smoothstep(3.35,3.4,y)*(1.-smoothstep(3.497,3.535,y))*smoothstep(.28,.58,albedo.r);\n     albedo=mix(albedo,vec3(.928,.706,.664)-vec3(.10)*smoothstep(.0,.06,-z),neck);\n     float spot=1.-smoothstep(.55,1.,length((q-vec3(.13,3.495,.083))/vec3(.017,.021,.022)));\n     albedo=mix(albedo,vec3(.909,.697,.658),spot);\n     float ear=(1.-smoothstep(.69,1.,length((q-vec3(.163,3.602,.056))/vec3(.043,.06,.033))))*(1.-smoothstep(.21,.69,albedo.r));\n     albedo=mix(albedo,vec3(.69,.39,.32)+albedo*.20,ear);\n    }\n   }\n\n\n   if(anchor.w>.5 && anchor.w<2.5 && anchor.y>3.32){\n    vec3 q=anchor.xyz;\n    float redness=smoothstep(.22,.52,albedo.r-albedo.g)*smoothstep(.45,.87,albedo.r);\n    float eye=smoothstep(3.53,3.57,q.y)*(1.-smoothstep(3.68,3.72,q.y))*smoothstep(.08,.14,q.z);\n    albedo=mix(albedo,vec3(.685,.47,.424)+.23*albedo.g,redness*eye*.89);\n\n   }\n\n   \n\n\n   if(anchor.w==2.){\n    float x=abs(anchor.x),y=anchor.y;\n    float bare=max(smoothstep(3.25,3.37,y),smoothstep(.34,.41,x)*smoothstep(1.38,1.51,y)*(1.-smoothstep(1.88,2.04,y)));\n    float skin59=bare*smoothstep(.40,.72,albedo.r)*smoothstep(.06,.17,albedo.r-albedo.b);\n    albedo+=skin59*vec3(.008,.018,.019);\n    float mouth=length(vec2(x/.062,(y-3.502)/.015));\n    albedo+=vec3(.004,-.022,-.017)*(1.-smoothstep(.65,1.14,mouth))*smoothstep(.16,.21,anchor.z);\n   }\n   if(anchor.w==4.){\n    vec3 q=anchor.xyz;\n    float e=length((vec2(abs(q.x),q.y)-vec2(.083,3.649))/vec2(.068,.044));\n    float weight=(1.-smoothstep(.8,1.24,e))*smoothstep(.083,.146,q.z);\n    float red=smoothstep(.112,.39,albedo.r-albedo.g)*smoothstep(.25,.57,albedo.r);\n    albedo=mix(albedo,vec3(.73,.518,.475)+vec3(.17,.29,.28)*albedo.g,weight*red*.80);\n   \n    float iris=length((vec2(abs(q.x),q.y)-vec2(.081,3.651))/vec2(.027,.026));\n    float ring=smoothstep(.26,.72,iris)*(1.-smoothstep(.80,1.06,iris));\n    albedo+=vec3(.121,.066,.034)*ring*weight*(1.-smoothstep(.15,.37,albedo.r))*smoothstep(3.647,3.663,3.655+(3.652-q.y));\n   }\n   if(anchor.w==2.){\n    vec3 a=anchor.xyz;\n    float skin=smoothstep(.22,.54,albedo.r)*smoothstep(.048,.15,albedo.r-albedo.b);\n    if(st.x>.5) {\n     albedo+=vec3(.137,.13,.131)*skin;\n     vec2 iris61=vec2(abs(a.x)-.076,a.y-3.648);\n     float e=length(iris61/vec2(.044,.022));\n     float eye=(1.-smoothstep(.84,1.17,e))*smoothstep(.145,.175,a.z);\n     float dark=1.-smoothstep(.18,.38,albedo.r);\n     float iris=1.-smoothstep(.012,.018,length(iris61));\n     albedo+=eye*iris*dark*vec3(.102,.065,.038)*(1.-smoothstep(-.008,.002,iris61.y));\n     albedo=mix(albedo,vec3(.99,.963,.93),.87*eye*(1.-smoothstep(.0017,.0042,length(iris61-vec2(-.005,.004)))));\n     albedo.gb+=eye*smoothstep(.16,.35,albedo.r-albedo.g)*vec2(.052,.049);\n     float white=smoothstep(.44,.71,albedo.r)*(1.-smoothstep(.057,.14,albedo.r-albedo.b));\n     albedo=mix(albedo,vec3(.986,.969,.953),.55*eye*white);\n     \n    }\n    float ring=3.376+.038*(1.-smoothstep(-.112,.013,a.z));\n    float band=(1.-smoothstep(.009,.062,abs(a.y-ring)))*(1.-smoothstep(.102,.132,a.z));\n    albedo=mix(albedo,vec3(.944,.766,.701),band*(1.-smoothstep(.012,.04,abs(a.y-ring))*(1.-skin*.88)));\n   }\n\n\n   float key=max(dot(N,normalize(vec3(.55,.69,.63))),0.);\n   float fill=max(dot(N,normalize(vec3(-.76,.16,.5))),0.);\n   float rim=pow(1.-abs(clamp(N.z,-1.,1.)),3.)*max(N.y+.35,0.);\n   vec3 rgb=albedo*(vec3(.749,.762,.79)+vec3(.318,.291,.273)*key+.151*fill+.044*N.y)+.062*rim;\n   float skin=smoothstep(.02,.095,albedo.r-albedo.b)*smoothstep(.3,.58,albedo.r);\n   rgb=mix(rgb,vec3(.875,.69,.634)*(.93+.08*key),.79*neckBlend*skin);\n   gl_FragColor=vec4(rgb,1.);\n  ","bt":"\n   if(hideHead>3.20)discard;vec3 N=normalize(normal);\n   vec3 albedo=texture2D(cloth,separateFace?vec2(st.x*2.,st.y):st).rgb; if(separateFace&&st.x>.5)albedo=texture2D(letters,vec2(st.x*2.-1.,st.y)).rgb;\n   if(anchor.w==2.){\n    vec3 a=anchor.xyz;\n    float skin=smoothstep(.22,.54,albedo.r)*smoothstep(.048,.15,albedo.r-albedo.b);\n    if(st.x>.5) {\n     albedo+=vec3(.137,.13,.131)*skin;\n     vec2 iris61=vec2(abs(a.x)-.076,a.y-3.648);\n     float e=length(iris61/vec2(.044,.022));\n     float eye=(1.-smoothstep(.84,1.17,e))*smoothstep(.145,.175,a.z);\n     float dark=1.-smoothstep(.18,.38,albedo.r);\n     float iris=1.-smoothstep(.012,.018,length(iris61));\n     albedo+=eye*iris*dark*vec3(.102,.065,.038)*(1.-smoothstep(-.008,.002,iris61.y));\n     albedo=mix(albedo,vec3(.99,.963,.93),.87*eye*(1.-smoothstep(.0017,.0042,length(iris61-vec2(-.005,.004)))));\n     albedo.gb+=eye*smoothstep(.16,.35,albedo.r-albedo.g)*vec2(.052,.049);\n     float white=smoothstep(.44,.71,albedo.r)*(1.-smoothstep(.057,.14,albedo.r-albedo.b));\n     albedo=mix(albedo,vec3(.986,.969,.953),.55*eye*white);\n     \n    }\n}\n{\n vec3 q=anchor.xyz;\n float skin65=smoothstep(.36,.62,albedo.r)*smoothstep(.055,.16,albedo.r-albedo.b);\n if(anchor.w==6. && st.x>.5){\n albedo+=skin65*vec3(.137,.145,.15);\n vec2 iris=vec2(abs(q.x)-.078,q.y-3.660);\n albedo=mix(albedo,vec3(.98,.956,.933),.93*(1.-smoothstep(.0015,.0046,length(iris-vec2(-.005,.005))))*smoothstep(.14,.185,q.z));\n float eye=(1.-smoothstep(.023,.045,abs(q.y-3.65)))*smoothstep(.15,.19,q.z);\n albedo.gb+=vec2(.078,.071)*eye*smoothstep(.13,.31,albedo.r-albedo.g);\n }\n float band=(1.-smoothstep(.013,.071,abs(q.y-3.366)))*(1.-smoothstep(.119,.144,length(q.xz+vec2(0.,.015))));\n albedo=mix(albedo,vec3(.923,.722,.661),band*smoothstep(.21,.48,albedo.r)*smoothstep(-.035,.07,albedo.r-albedo.g));\n}\n\n{\n vec3 q=anchor.xyz;\n float r=length(q.xz+vec2(0.,.014));\n float mask=smoothstep(3.271,3.31,q.y)*(1.-smoothstep(3.405,3.426,q.y))*(1.-smoothstep(.09,.117,q.z))*smoothstep(-.162,-.135,q.z);\n float edge=.118-.007*smoothstep(3.32,3.358,q.y)+.019*(1.-smoothstep(3.301,3.355,q.y));\n float inner=1.-smoothstep(edge-.002,edge+.002,r);\n vec3 silk=vec3(.923,.724,.669)-.054*smoothstep(.103,.15,r);\n albedo=mix(albedo,silk,mask*inner*.94);\n float fold=smoothstep(.09,.112,abs(q.x))*(1.-smoothstep(.16,.18,r))*(1.-smoothstep(.036,.08,q.z));\n albedo=mix(albedo,vec3(.12,.407,.349),mask*fold*(1.-inner)*.985);\n}\nif(st.x<.000002 && st.y<.000002)albedo=vec3(.923,.724,.669);\n\n   float key=max(dot(N,normalize(vec3(.55,.69,.63))),0.);\n   float fill=max(dot(N,normalize(vec3(-.76,.16,.5))),0.);\n   float rim=pow(1.-abs(clamp(N.z,-1.,1.)),3.)*max(N.y+.35,0.);\n   vec3 rgb=albedo*(vec3(.749,.762,.79)+vec3(.318,.291,.273)*key+.151*fill+.044*N.y)+.062*rim;\n   float skin=smoothstep(.02,.095,albedo.r-albedo.b)*smoothstep(.3,.58,albedo.r);\n   rgb=mix(rgb,vec3(.875,.69,.634)*(.93+.08*key),.19*neckBlend*skin);\n   float neck68=smoothstep(3.24,3.32,anchor.y)*(1.-smoothstep(3.415,3.49,anchor.y))*(1.-smoothstep(.09,.142,anchor.z))*skin;\n   rgb=mix(rgb,vec3(.93,.72,.656)*(.89+.119*key+.046*fill-.04*smoothstep(3.36,3.43,anchor.y)),neck68*.81);\n   gl_FragColor=vec4(rgb,1.);\n  "}
  function renderer(gl,log){
-  const body=partRenderer(gl,log)
-  return Object.assign((s,cam,angles,projection,restore)=>body(data,s,cam,angles,projection,restore),{release:body.release})
+  const variants=new Map()
+  let body
+  function render(s,cam,angles,projection,restore){
+   if(!data)return false
+   if(body!==variants.get(selected)){
+    body?.release()
+    body=null
+   }
+   if(!body){
+    try{
+     body=variants.get(selected)||partRenderer(gl,log,selected)
+     variants.set(selected,body)
+    }catch(e){console.warn(e);return false}
+   }
+   const drawn=body(data,s,cam,angles,projection,restore)
+   if(drawn)data.reduced=body.reduced
+   return drawn
+  }
+  return Object.assign(render,{release(){body?.release()}})
  }
- function partRenderer(gl,log){
+ function partRenderer(gl,log,kit){
   const uintIndices=!!gl.getExtension('OES_element_index_uint')
   const fs=(log?'#extension GL_EXT_frag_depth : enable\n':'')+`
   precision highp float;
   varying vec3 normal; varying vec2 st; varying float distanceZ,hideHead,neckBlend; varying vec2 stitch; varying vec4 anchor;
   uniform sampler2D cloth,letters; uniform bool separateFace;
-  void main(){
-   if(hideHead>3.20)discard;vec3 N=normalize(normal);
-   vec3 albedo=texture2D(cloth,separateFace?vec2(st.x*2.,st.y):st).rgb;
-   if(separateFace && st.x>.5)albedo=texture2D(letters,vec2(st.x*2.-1.,st.y),-2.35).rgb;
-   if(anchor.w==3.){
-    float y=anchor.y,x=abs(anchor.x),z=anchor.z;
-    float tissue=smoothstep(.40,.78,albedo.r)*smoothstep(.05,.16,albedo.r-albedo.b);
-    if(y>3.30){
-     float fringe=smoothstep(.252,.259,z+.99*x*x+max(0.,3.741-y)*.27*smoothstep(.044,.079,x))*smoothstep(3.659,3.682,y);
-     float outer=smoothstep(.158,.178,x)*smoothstep(.116,.163,z)*smoothstep(3.616,3.676,y);
-     float lock=smoothstep(.161,.167,x)*smoothstep(.096,.114,z)*(1.-smoothstep(.13,.17,z))*smoothstep(3.575,3.615,y)*(1.-smoothstep(3.672,3.71,y));
-     float back=(1.-smoothstep(-.052,-.028,z))*smoothstep(.09,.108,x)*smoothstep(3.324,3.375,y);
-     float hair=max(fringe,max(lock,back))*smoothstep(.215,.49,albedo.r);
-     albedo=mix(albedo,vec3(.111,.074,.070)+.055*albedo.r,hair);
-     float tone=tissue*(1.-hair)*(1.-smoothstep(3.465,3.525,y)*(1.-smoothstep(.125,.159,x)));
-     albedo=mix(albedo,vec3(.91,.734,.695)+(albedo-vec3(.925,.716,.668))*.54,tone*.68);
-    }else if(x>.32 && y>1.1 && y<2.0){
-     albedo=mix(albedo,vec3(.91,.73,.688)+.65*(albedo-vec3(.938,.70,.65)),tissue*.73);
-    }
-   }
-
-
-   // Local rest-space material corrections. Keep mask fixed through animation.
-   if(anchor.w>3.5 && anchor.y>3.34 && anchor.y<3.68){
-    vec3 q=anchor.xyz;
-    float x=q.x, y=q.y, z=q.z;
-    if(anchor.w<4.5){
-     float line=smoothstep(.062,.088,x)*(1.-smoothstep(.115,.143,x))*(1.-smoothstep(-.005,.006,z))*smoothstep(3.35,3.39,y)*(1.-smoothstep(3.51,3.55,y));
-     albedo=mix(albedo,vec3(.161,.108,.105)+.028*albedo.r,line);
-    }else{
-     x=abs(x); float neck=smoothstep(.06,.09,x)*(1.-smoothstep(.117,.149,x))*(1.-smoothstep(.034,.061,z))*smoothstep(3.35,3.4,y)*(1.-smoothstep(3.497,3.535,y))*smoothstep(.28,.58,albedo.r);
-     albedo=mix(albedo,vec3(.928,.706,.664)-vec3(.10)*smoothstep(.0,.06,-z),neck);
-     float spot=1.-smoothstep(.55,1.,length((q-vec3(.13,3.495,.083))/vec3(.017,.021,.022)));
-     albedo=mix(albedo,vec3(.909,.697,.658),spot);
-     float ear=(1.-smoothstep(.69,1.,length((q-vec3(.163,3.602,.056))/vec3(.043,.06,.033))))*(1.-smoothstep(.21,.69,albedo.r));
-     albedo=mix(albedo,vec3(.69,.39,.32)+albedo*.20,ear);
-    }
-   }
-
-
-   if(anchor.w>.5 && anchor.w<2.5 && anchor.y>3.32){
-    vec3 q=anchor.xyz;
-    float redness=smoothstep(.22,.52,albedo.r-albedo.g)*smoothstep(.45,.87,albedo.r);
-    float eye=smoothstep(3.53,3.57,q.y)*(1.-smoothstep(3.68,3.72,q.y))*smoothstep(.08,.14,q.z);
-    albedo=mix(albedo,vec3(.685,.47,.424)+.23*albedo.g,redness*eye*.89);
-
-   }
-
-   
-
-
-   if(abs(anchor.w-2.)<.25){
-    float x=abs(anchor.x),y=anchor.y;
-    float bare=max(smoothstep(3.25,3.37,y),smoothstep(.34,.41,x)*smoothstep(1.38,1.51,y)*(1.-smoothstep(1.88,2.04,y)));
-    float skin59=bare*smoothstep(.40,.72,albedo.r)*smoothstep(.06,.17,albedo.r-albedo.b);
-    albedo+=skin59*vec3(.008,.018,.019);
-    float mouth=length(vec2(x/.062,(y-3.502)/.015));
-    albedo+=vec3(.004,-.022,-.017)*(1.-smoothstep(.65,1.14,mouth))*smoothstep(.16,.21,anchor.z);
-   }
-   if(abs(anchor.w-4.)<.25){
-    vec3 q=anchor.xyz;
-    float e=length((vec2(abs(q.x),q.y)-vec2(.083,3.649))/vec2(.068,.044));
-    float weight=(1.-smoothstep(.8,1.24,e))*smoothstep(.083,.146,q.z);
-    float red=smoothstep(.112,.39,albedo.r-albedo.g)*smoothstep(.25,.57,albedo.r);
-    albedo=mix(albedo,vec3(.73,.518,.475)+vec3(.17,.29,.28)*albedo.g,weight*red*.80);
-   
-    float iris=length((vec2(abs(q.x),q.y)-vec2(.081,3.651))/vec2(.027,.026));
-    float ring=smoothstep(.26,.72,iris)*(1.-smoothstep(.80,1.06,iris));
-    albedo+=vec3(.121,.066,.034)*ring*weight*(1.-smoothstep(.15,.37,albedo.r))*smoothstep(3.647,3.663,3.655+(3.652-q.y));
-   }
-   if(abs(anchor.w-2.)<.25){
-    vec3 a=anchor.xyz;
-    float skin=smoothstep(.22,.54,albedo.r)*smoothstep(.048,.15,albedo.r-albedo.b);
-    if(st.x>.5) {
-     albedo+=vec3(.137,.13,.131)*skin;
-     vec2 iris61=vec2(abs(a.x)-.076,a.y-3.648);
-     float e=length(iris61/vec2(.044,.022));
-     float eye=(1.-smoothstep(.84,1.17,e))*smoothstep(.145,.175,a.z);
-     float dark=1.-smoothstep(.18,.38,albedo.r);
-     float iris=1.-smoothstep(.012,.018,length(iris61));
-     albedo+=eye*iris*dark*vec3(.102,.065,.038)*(1.-smoothstep(-.008,.002,iris61.y));
-     albedo=mix(albedo,vec3(.99,.963,.93),.87*eye*(1.-smoothstep(.0017,.0042,length(iris61-vec2(-.005,.004)))));
-     albedo.gb+=eye*smoothstep(.16,.35,albedo.r-albedo.g)*vec2(.052,.049);
-     float white=smoothstep(.44,.71,albedo.r)*(1.-smoothstep(.057,.14,albedo.r-albedo.b));
-     albedo=mix(albedo,vec3(.986,.969,.953),.55*eye*white);
-     
-    }
-    float ring=3.376+.038*(1.-smoothstep(-.112,.013,a.z));
-    float band=(1.-smoothstep(.009,.062,abs(a.y-ring)))*(1.-smoothstep(.102,.132,a.z));
-    albedo=mix(albedo,vec3(.944,.766,.701),band*(1.-smoothstep(.012,.04,abs(a.y-ring))*(1.-skin*.88)));
-   }
-
-   if(abs(anchor.w-4.)<.25){
-    vec3 a=anchor.xyz;float ax=abs(a.x);
-    float rear=(1.-smoothstep(-.025,.012,a.z))*smoothstep(.05,.078,ax)*smoothstep(3.225,3.32,a.y)*(1.-smoothstep(3.568,3.584,a.y));
-    float fringe=smoothstep(.155,.176,ax)*smoothstep(.056,.09,a.z)*smoothstep(3.60,3.625,a.y)*smoothstep(.213,.239,a.z+ax*ax*2.9)*(1.-smoothstep(3.7,3.74,a.y));
-    float loose=smoothstep(.162,.177,ax)*smoothstep(.069,.085,a.z)*smoothstep(3.554,3.58,a.y)*(1.-smoothstep(3.65,3.68,a.y));
-    fringe=max(fringe,loose);
-    float crimson=smoothstep(.16,.31,albedo.r-albedo.g)*smoothstep(.13,.16,ax)*smoothstep(3.635,3.65,a.y);
-    fringe=max(fringe,crimson);
-    vec3 hair=vec3(.14,.091,.083)+.061*albedo.r;
-    albedo=mix(albedo,hair,max(rear,fringe)*smoothstep(.11,.22,albedo.r));
-   }
-   float key=max(dot(N,normalize(vec3(.55,.69,.63))),0.);
-   float fill=max(dot(N,normalize(vec3(-.76,.16,.5))),0.);
-   float rim=pow(1.-abs(clamp(N.z,-1.,1.)),3.)*max(N.y+.35,0.);
-   vec3 rgb=albedo*(vec3(.749,.762,.79)+vec3(.318,.291,.273)*key+.151*fill+.044*N.y)+.062*rim;
-   float skin=smoothstep(.02,.095,albedo.r-albedo.b)*smoothstep(.3,.58,albedo.r);
-   rgb=mix(rgb,vec3(.875,.69,.634)*(.93+.08*key),.79*neckBlend*skin);
-   gl_FragColor=vec4(rgb,1.);
-  `+(log?'gl_FragDepthEXT=min(.999998,log2(1.+max(distanceZ,.00001))/log2(8193.));':'')+'}'
+  void main(){`+material76[kit]+(log?'gl_FragDepthEXT=min(.999998,log2(1.+max(distanceZ,.00001))/log2(8193.));':'')+'}'
   const pg=gl.createProgram()
   for(const [type,code] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){
    const shader=gl.createShader(type);gl.shaderSource(shader,code);gl.compileShader(shader)
@@ -1012,10 +920,11 @@ const Track36=(()=>{
   if(!gl.getProgramParameter(pg,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(pg))
   const loc=Object.fromEntries(['camera','dir','proj','model','gait','action','stepH','leftFoot','rightFoot','anglePair','cloth'].map(k=>[k,gl.getUniformLocation(pg,k)]))
   const vertex=gl.createBuffer(),indices=gl.createBuffer(),texture=gl.createTexture()
-  const letters=gl.createTexture(),print=gl.getUniformLocation(pg,'letters')
+  const print=gl.getUniformLocation(pg,'letters')
   const separateFace=gl.getUniformLocation(pg,'separateFace')
-  let portrait=null,stitched=false
+  let portrait=null
   let count=0,resident
+  let slices76=[]
   function drawPart(data,s,cam,angles,projection,restore){
    gl.activeTexture(gl.TEXTURE0)
    const old=restore?gl.getParameter(gl.TEXTURE_BINDING_2D):null
@@ -1031,23 +940,37 @@ const Track36=(()=>{
      gl.bufferData(gl.ARRAY_BUFFER,verts,gl.STATIC_DRAW)
      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,faces,gl.STATIC_DRAW)
     }else{
-     gl.bufferData(gl.ARRAY_BUFFER,ni*32,gl.STATIC_DRAW)
+     // Preserve triangle order. Rebase each batch to local unsigned-short indices.
+     const map=new Int32Array(nv),ids=new Uint16Array(ni),source=new Uint32Array(ni)
+     slices76=[];let start=0,base=0,total=0
+     for(let j=0;j<ni;j+=3){
+      if(total-base>65532){slices76.push([base,start,j-start]);start=j;base=total}
+      for(let t=j;t<j+3;t++){
+       const x=faces[t]
+       if(map[x]<=base){source[total++]=x;map[x]=total}
+       ids[t]=map[x]-base-1
+      }
+     }
+     slices76.push([base,start,ni-start])
+     gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,ids,gl.STATIC_DRAW)
+     gl.bufferData(gl.ARRAY_BUFFER,total*32,gl.STATIC_DRAW)
      const strip=new Float32Array(8192*8)
-     for(let j=0;j<ni;j+=8192){
-      const len=Math.min(8192,ni-j)
-      for(let i=0;i<len;i++)for(let c=0;c<8;c++)strip[i*8+c]=verts[faces[j+i]*8+c]
+     for(let j=0;j<total;j+=8192){
+      const len=Math.min(8192,total-j)
+      for(let i=0;i<len;i++)for(let c=0;c<8;c++)strip[i*8+c]=verts[source[j+i]*8+c]
       gl.bufferSubData(gl.ARRAY_BUFFER,j*32,strip.subarray(0,len*8))
      }
     }
     if(gl.getError())throw Error("角色显存不足")
     // Validate actual level zero on upload. Complete geometry can still sample black.
+    let reduced76=false
     function upload62(target,img){
      gl.bindTexture(gl.TEXTURE_2D,target)
     const cap=gl.getParameter(gl.MAX_TEXTURE_SIZE)
     const w=img.naturalWidth||img.width,h=img.naturalHeight||img.height
     const prev=gl.getParameter(gl.FRAMEBUFFER_BINDING)
     let ok=false,err
-    for(const limit of [cap,Math.min(2048,cap),Math.min(1024,cap)]){
+    for(const limit of [cap,cap,Math.min(2048,cap),Math.min(1024,cap)]){
      const fb=gl.createFramebuffer()
      try{
       if(gl.isContextLost()||!fb||!w||!h)throw Error('WebGL 纹理不可用')
@@ -1081,10 +1004,7 @@ const Track36=(()=>{
       record56("read",read56)
       if(!valid||gl.getError())throw Error('纹理读回无颜色')
       gl.bindFramebuffer(gl.FRAMEBUFFER,prev)
-      if(!err&&!(W&(W-1))&&!(H&(H-1))){
-       gl.generateMipmap(gl.TEXTURE_2D)
-       if(!gl.getError())gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)
-      }
+      if(factor<1)reduced76=true
       ok=true;break
      }catch(e){err=e;console.warn(e)}
      finally{gl.bindFramebuffer(gl.FRAMEBUFFER,prev);gl.deleteFramebuffer(fb)}
@@ -1098,8 +1018,8 @@ const Track36=(()=>{
      upload62(portrait,data.face)
     }
     upload62(texture,data.img)
-    record56(data.draft?"previewGPU":"hdGPU",begin56)
-    count=ni;resident=data
+    record56(data.draft?"previewGPU":reduced76?"compatGPU":"hdGPU",begin56)
+    count=ni;resident=data;render43.reduced=reduced76
 
    }
    gl.useProgram(pg);gl.enable(gl.DEPTH_TEST)
@@ -1113,20 +1033,6 @@ const Track36=(()=>{
     foliage=gl.getParameter(gl.TEXTURE_BINDING_2D)
     gl.bindTexture(gl.TEXTURE_2D,portrait)
     gl.uniform1i(print,1);gl.activeTexture(gl.TEXTURE0)
-   }else if(selected==='gt'){
-    gl.activeTexture(gl.TEXTURE1)
-    foliage=gl.getParameter(gl.TEXTURE_BINDING_2D)
-    gl.bindTexture(gl.TEXTURE_2D,letters)
-    if(!stitched){
-     const patch=document.createElement('canvas')
-     patch.width=512;patch.height=128
-     const pen=patch.getContext('2d')
-     pen.fillStyle='white';pen.font='italic bold 80px Georgia,serif';pen.textAlign='center'
-     pen.fillText('Achieve excellence',256,90,477)
-     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,patch)
-     gl.generateMipmap(gl.TEXTURE_2D);stitched=true
-    }
-    gl.uniform1i(print,1);gl.activeTexture(gl.TEXTURE0)
    }else gl.uniform1i(print,0)
    U('camera',...cam);U('proj',...projection);U('dir',...angles)
    U('model',s.x,s.base,s.z,s.yaw)
@@ -1137,8 +1043,11 @@ const Track36=(()=>{
    U('rightFoot',R.x,R.y,R.z,R.toe)
    U('anglePair',L.arm,L.elbow,R.arm,R.elbow)
    U('stepH',s.crouch||0,({bp:1,bf:2,gt:3,gp:4,gf:5}[selected]||0),s.breath||0,s.compensate||0)
-   if(uintIndices)gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_INT,0);else gl.drawArrays(gl.TRIANGLES,0,count)
-   if(data.face||selected==='gt'){
+   if(uintIndices)gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_INT,0);else for(const [base,start,len] of slices76){
+    for(let i=0;i<3;i++)gl.vertexAttribPointer(i,i===2?2:3,gl.FLOAT,false,32,base*32+12*i)
+    gl.drawElements(gl.TRIANGLES,len,gl.UNSIGNED_SHORT,start*2)
+   }
+   if(data.face){
     gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,foliage);gl.activeTexture(gl.TEXTURE0)
    }
    if(restore){
@@ -1173,7 +1082,6 @@ const Track36=(()=>{
   return render43
  }
  // Lossless transport. Same GPU buffers and same original JPEG after unpacking.
- const original={"nv":246680,"ni":1331874,"parts":[["m36-f727b8a615fa.bin",786432,"f727b8a615fa5e31ec6cdac79b50579e94f0736e4fc3fddfc5615402a3174d41"],["m36-d81a63c069f9.bin",786432,"d81a63c069f9c371e6dbe424490df5e3b159f9022399874d683154ed9b5ff5b0"],["m36-512b5fd64448.bin",786432,"512b5fd6444814eb842fe514b3ec094c9bdc1186bd614783302dc540b050e618"],["m36-8228dc8211d0.bin",786432,"8228dc8211d066fc4493abad7dec7a8e89bdc14a70cbebb3775785d17186d1e1"],["m36-9de2c5b9599b.bin",786432,"9de2c5b9599b24843f81f76b3e7472d8bc14185fd45034c41d279296a3da70be"],["m36-af4b5182a68e.bin",786432,"af4b5182a68e8ec9918018b1cf55a377f873065a7524df4af7dfc497c3144767"],["m36-3057e6264024.bin",786432,"3057e62640244a57b5685618122d3015990edbb42546b13c57914776543fa2c2"],["m36-5c0cb5ffae23.bin",786432,"5c0cb5ffae2349c84b06355744488196d7e90fb2f6f4804cfa53500d996f75c5"],["m36-b6fb93443ab3.bin",786432,"b6fb93443ab3bba45d3336ba297efedfda708c8f953fe285a67088a9f7963adb"],["m36-bcdaf504d62a.bin",318573,"bcdaf504d62a2728a123f4c862170ef2e079eefcf617d4b260ee6fa639d1e9b9"]],"mesh":"043d90a37a9a80529fcea376242702284c5cda575b179e071d306d2a8c97fe2b","jpg":"4dbaaa8a43631628484a667d7e7214c8dff3545f6b6f44b8ae7dd9d1c5839d29","jpgBytes":2241707}
  async function verified(bytes,hash){
   if(globalThis.crypto?.subtle){
    const sum=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))
@@ -1182,34 +1090,42 @@ const Track36=(()=>{
   }
   return bytes
  }
+ let decoder76
+ async function inflateMesh76(parts){
+  const blob=new Blob(parts)
+  if(typeof DecompressionStream==='function'&&blob.stream)try{
+   return await new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
+  }catch{}
+  if(!globalThis.inflate76){
+   if(!decoder76)decoder76=new Promise((ok,no)=>{
+    const tag=document.createElement('script')
+    tag.src='./inflate76.js';tag.onload=ok;tag.onerror=no;document.head.appendChild(tag)
+   }).catch(e=>{decoder76=null;throw e})
+   await decoder76
+  }
+  const a=globalThis.inflate76(new Uint8Array(await blob.arrayBuffer()))
+  return a.buffer.slice(a.byteOffset,a.byteOffset+a.byteLength)
+ }
+function unpack76(bytes,p,out,start,n,nv){
+ let high=0,prev=0
+ for(let j=0;j<n;j++){
+  let code=bytes[p++],x
+  if(code===0)x=high
+  else if(code<=32){if(code>j)throw Error('index');x=out[start+j-code]}
+  else{
+   let q=code-33
+   if(code===255){let shift=0,u;do{if(shift>28)throw Error('index');u=bytes[p++];q+=(u&127)<<shift;shift+=7}while(u&128)}
+   x=prev+((q>>>1)^-(q&1))
+  }
+  if(!(x>=0&&x<nv))throw Error('index')
+  high=Math.max(high,x+1);out[start+j]=prev=x
+ }
+ return p
+}
  async function unpack(parts,transport){
   const {nv,ni}=transport
-  const stream=new Blob(parts).stream().pipeThrough(new DecompressionStream('gzip'))
-  const bytes=new Uint8Array(await new Response(stream).arrayBuffer())
-  if(transport.q16){
-   if(bytes.length!==16*nv+4*ni)throw Error('角色分片不完整')
-   const bin=new ArrayBuffer(8+nv*32+ni*4)
-   new Uint32Array(bin,0,2).set([nv,ni])
-   const vertices=new Float32Array(bin,8,8*nv),indices=new Uint32Array(bin,8+nv*32,ni)
-   const scale=[44000,16000,44000,32767,32767,32767,65535,65535]
-   for(let c=0;c<8;c++){
-    const p=c*2*nv,signed=c!==1&&c<6
-    for(let i=0,v=0;i<nv;i++){
-     v=(v+bytes[p+i]+(bytes[p+nv+i]<<8))&65535
-     vertices[8*i+c]=(signed?v<<16>>16:v)/scale[c]
-    }
-   }
-   const p=16*nv
-   for(let i=0,v=0;i<ni;i++){
-    v=(v+bytes[p+i]+(bytes[p+ni+i]<<8)+(bytes[p+ni*2+i]<<16)+(bytes[p+ni*3+i]<<24))>>>0
-    if(v>=nv)throw Error('网格索引错误')
-    indices[i]=v
-   }
-   // Delta-coded integers lose the sign bit of -0. Restore the exact source bytes before hashing.
-   for(const offset of transport.negativeZero||[])vertices[offset]=-0
-   return verified(bin,transport.mesh)
-  }
-  if(bytes.length!==32*nv+4*ni)throw Error('模型数据不完整')
+  const bytes=new Uint8Array(await inflateMesh76(parts))
+  if(bytes.length<32*nv+ni)throw Error('模型数据不完整')
   const out=new Uint32Array(2+8*nv+ni)
   out[0]=nv;out[1]=ni
   let p=0
@@ -1223,10 +1139,10 @@ const Track36=(()=>{
    p+=4*n
   }
   for(let i=0;i<8;i++)plane(2+i,8,nv)
-  plane(2+8*nv,1,ni)
+  if(unpack76(bytes,p,out,2+8*nv,ni,nv)!==bytes.length)throw Error("index")
   return verified(out.buffer,transport.mesh)
  }
- const stages={"bt":["bt-3e9a89e77d43.bin",739188,"3e9a89e77d437cb8ed4528dabcf81d73303a46418cce87f3526ba7a2e3d90443","bt-043d90a37a9a.raw"],"gp":["gp-f99f6357c063.bin",581423,"f99f6357c063490c62777128f1810ecab8d413c6d9ae91c547c049558402bac4","gp-cfa441900103.raw"],"gf":["gf-50315346518e.bin",587584,"50315346518e2dbab3aaabce9d04e25278ef8943ae48c7dc519947220f5cbea9","gf-f11e2bbc9a97.raw"],"bp":["bp-fd8690ddba12.bin",578406,"fd8690ddba12d7c279cb98008e1f0a7176e24f42a8c037317c07b6cbd2b5b6b8","bp-b075dec708d2.raw"],"bf":["bf-4e15a8bfe0e7.bin",1064444,"4e15a8bfe0e795323673197ab776df4e5d0677522a0b8fe02fccf6d80bb45fd2","bf-21a221486c2d.raw"],"gt":["gt-d725ac3c9a7c.bin",589779,"d725ac3c9a7cfbb3e11380bc7bb1b14e36ec9d6ef3d0f4b702d4e3777ca7d6be","gt-32b3560c8c51.raw"]}
+ const stages={"bp":["bp-a415c3b75ff4.bin",392016,"a415c3b75ff455794270a858def559583834086f4d540c9ca66f41428bd3c7aa"],"gt":["gt-8535f635f4ee.bin",411240,"8535f635f4eea069e1fe60d11a535b670c6f5a2c86a3b0a822d1d5e22fb8aff3"],"gf":["gf-6eaad2b9436c.bin",418741,"6eaad2b9436c525a38e7b341b2b49654ea258a9f7ebd492b3536237fe0e9b1ec"],"gp":["gp-277a1108eb4d.bin",401382,"277a1108eb4d73332f75cdae0051648dd3e6f995640e381f1af142e38fcc3af2"],"bf":["bf-464821ca3dfd.bin",498229,"464821ca3dfdf2ede2a937a0e003b5f13f2c7c2a7d4b8cb1a1bb6ea3bd71520e"],"bt":["bt-efb64d61f50e.bin",608414,"efb64d61f50e68aa6028deca8927597376eafe4d516d9de61f23fb8a5a285be3"]}
  // Keep at most two active HTTP transfers across both halves and all selections.
  const resident41=new Map(), drafts=new Map(), jobs=new Map(), waiters=[]
  let busy=0
@@ -1252,7 +1168,7 @@ const Track36=(()=>{
    if(pending.url!==url)pending.ctl.abort()
   }
   const ahead=pending?.url===url?pending:null
-  const cache=await store41(k)
+  const cache=await store41(name===kits.bf.face[0]?'bf':k)
   async function check(r){
    if(!r?.ok)throw Error(name)
    const buf=await r.arrayBuffer()
@@ -1264,18 +1180,14 @@ const Track36=(()=>{
    ahead?.ctl.abort();progress(size);return buf
   }catch{}
   return scheduleIO(signal,async()=>{
-   const ref='yidingduan597-hash/yc9-campus-walk',rev=k==='bt'?'4b70a6c506687dd0bb1a46fc28781043789dab9e':'1346419f022cd42ad7884fc5701caa264406cf6b'
-   const routes=[url]
-   if(k==='bt'&&!raw&&globalThis.crypto?.subtle&&globalThis.location?.protocol==='https:'&&!globalThis.navigator?.connection?.saveData)
-    routes.push('https://cdn.jsdelivr.net/gh/'+ref+'@'+rev+'/'+name.split('?')[0],'https://raw.githubusercontent.com/'+ref+'/'+rev+'/'+name.split('?')[0])
-   routes.push(url)
+   const routes=[url,url]
    for(let i=0;i<routes.length;i++){
     if(signal.aborted)throw Error('已切换')
     const ctl=(i===0&&ahead)?ahead.ctl:new AbortController(),abort=()=>ctl.abort()
     signal.addEventListener('abort',abort)
     try{
      const t56=i===0&&ahead?.start||performance.now()
-     let r=await timeout41(i===0&&ahead?ahead.response:fetch(routes[i],{cache:i||cold41?'reload':'force-cache',credentials:'omit',referrerPolicy:'no-referrer',signal:ctl.signal}),9000)
+     let r=await timeout41(i===0&&ahead?ahead.response:fetch(routes[i],{priority:raw?'high':'auto',cache:i||cold41?'reload':'force-cache',credentials:'omit',referrerPolicy:'no-referrer',signal:ctl.signal}),9000)
      const headers56=i===0&&ahead?.headers||performance.now()
      if(!r.ok)throw Error(name+' '+r.status)
      let result44
@@ -1310,11 +1222,11 @@ const Track36=(()=>{
  }
  const stores=new Map()
  function store41(k){
-  if(!stores.has(k))stores.set(k,(async()=>{try{return await timeout41(caches.open('yc9-tracksuit-'+(kits[k]||original).mesh.slice(0,12)),850)}catch{}})())
+  if(!stores.has(k))stores.set(k,(async()=>{try{return await timeout41(caches.open('yc9-tracksuit-'+kits[k].mesh.slice(0,12)),850)}catch{}})())
   return stores.get(k)
  }
  async function image41(file){
-  const jpeg56=performance.now(),img=new Image(),src=URL.createObjectURL(new Blob([file],{type:'image/jpeg'}))
+  const jpeg56=performance.now(),img=new Image(),src=URL.createObjectURL(new Blob([file],{type:new Uint8Array(file,0,1)[0]===82?'image/webp':'image/jpeg'}))
   try{
    await timeout41(new Promise((ok,no)=>{
     img.onload=()=>ok();img.onerror=()=>no(Error('纹理错误'));img.src=src
@@ -1325,22 +1237,27 @@ const Track36=(()=>{
  }
  async function first41(k,signal,progress){
   const e=stages[k],compressed=await read41(k,e,signal,n=>progress(n/e[1]),true)
-  const b=await timeout41(new Response(new Blob([compressed]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(),12000)
-  const [nv,ni]=new Uint32Array(b,0,2),end=8+16*nv+2*ni
-  const q=new Int16Array(b,8,8*nv),bin=new ArrayBuffer(8+32*nv+4*ni)
+  const b=await timeout41(inflateMesh76([compressed]),12000)
+  const [nv,ni]=new Uint32Array(b,0,2),u=new Uint8Array(b)
+  const bin=new ArrayBuffer(8+32*nv+4*ni)
   new Uint32Array(bin,0,2).set([nv,ni])
   const v=new Float32Array(bin,8,8*nv)
-  for(let i=0;i<v.length;i++)v[i]=q[i]/((i%8)<3?7000:(i%8)<6?32767:30000)
-  new Uint32Array(bin,8+32*nv).set(new Uint16Array(b,8+16*nv,ni))
+  for(let j=0;j<8;j++){
+   let a=0
+   for(let i=0;i<nv;i++){
+    const p=8+j*2*nv+i,q=u[p]|u[p+nv]<<8
+    a=(a+((q>>>1)^-(q&1)))<<16>>16
+    v[8*i+j]=a/(j<3?7000:j<6?32767:30000)
+   }
+  }
+  const end=unpack76(u,8+16*nv,new Uint32Array(bin),2+nv*8,ni,nv)
   return {bin,img:await image41(b.slice(end)),draft:true}
  }
  async function full41(k,signal,progress){
-  const m=kits[k]||original,{parts,nv,ni,jpgBytes,jpg,mesh}=m
+  const m=kits[k],{parts,nv,ni,jpgBytes,jpg,mesh}=m
   const total=parts.reduce((s,p)=>s+p[1],jpgBytes)+(m.face?.[1]||0),loaded=[]
   const advance=(i,n)=>{loaded[i]=n;progress(loaded.reduce((s,x)=>s+x,0)/total)}
-  const raw=()=>read41(k,[k==='bt'?'track36.bin?v=36':stages[k][3],8+32*nv+4*ni,mesh],signal,n=>advance(0,n*(total-jpgBytes-(m.face?.[1]||0))/(8+32*nv+4*ni)),true)
   async function geometry(){
-   if(typeof DecompressionStream!=='function'||typeof Blob.prototype.stream!=='function')return raw()
    const buffers=[]
    // Keep the second slot productive after the texture finishes. The shared
    // scheduler caps all parts and garments together, including retries.
@@ -1352,13 +1269,11 @@ const Track36=(()=>{
     }
    }
    await Promise.all([lane(),lane()])
-   const d56=performance.now();try{const out=await timeout41(unpack(buffers,m),20000);record56("mesh",d56);return out}catch(err){
-    if(signal.aborted)throw err
-    loaded.fill(0,0,parts.length)
-    return raw()
-   }
+   const d56=performance.now()
+   const out=await timeout41(unpack(buffers,m),30000)
+   record56("mesh",d56);return out
   }
-  const [img,bin,face]=await Promise.all([read41(k,[m.image||'track36.jpg?v=36',jpgBytes,jpg],signal,n=>advance(parts.length,n)).then(image41),geometry(),
+  const [img,bin,face]=await Promise.all([read41(k,[m.image,jpgBytes,jpg],signal,n=>advance(parts.length,n)).then(image41),geometry(),
    m.face?read41(k,m.face,signal,n=>advance(parts.length+1,n)).then(image41):null])
   return {bin,img,face}
  }
@@ -1397,10 +1312,10 @@ const Track36=(()=>{
    data=body
    if(fast)progress(0,false)
   }
-  if(typeof DecompressionStream==='function'&&keys.every(k=>stages[k])&&!keys.every(k=>resident41.has(k))&&!data){
-   const draft=pair(true).catch(()=>{})
+  if(keys.every(k=>stages[k])&&!keys.every(k=>resident41.has(k))&&!data){
+   const draft=pair(true).catch(e=>console.warn(e))
    // Begin HD while preview bytes are in flight. Both share the existing two slots.
-   if(!globalThis.navigator?.connection?.saveData&&!['slow-2g','2g'].includes(globalThis.navigator?.connection?.effectiveType)){
+   if(!limited43&&globalThis.navigator?.connection?.downlink>=15&&!globalThis.navigator?.connection?.saveData&&!['slow-2g','2g'].includes(globalThis.navigator?.connection?.effectiveType)){
     pendingHD=request41(selected,false,()=>{});pendingHD.catch(()=>{})
    }
    await draft
@@ -1429,5 +1344,5 @@ const Track36=(()=>{
   let scale=portrait?1.47:.463
   return studio({yaw:angle,x:0,z:0,base:0,walk:0,run:0,phase:0,side:0,forward:1,look:0,jumping:0,seat:0},[scale*canvas.height/canvas.width,scale,portrait?3.41:2,0])
  }
- return {motion,load,renderer,select,fit,closeFit,rebind(){if(data)data={...data}},active,get ready(){return !!data&&!data.draft},get visible(){return !!data},get failed(){return failed}}
+ return {motion,load,renderer,get reduced(){return !!data?.reduced},select,fit,closeFit,rebind(){if(data)data={...data}},active,get ready(){return !!data&&!data.draft},get visible(){return !!data},get failed(){return failed}}
 })()
