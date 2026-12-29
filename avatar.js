@@ -832,6 +832,9 @@ const Track36=(()=>{
      float carry=panel*smoothstep(.138,.218,pos.z)*max(walk,jump)*(1.-stepH.x);
      vec2 skirtPos=vec2(h+shift+.036*run+.055*jump+.041*raised,pos.z+.073*walk+.038*run+.116*jump+.081*raised);
      v.yz=mix(v.yz,skirtPos,carry);
+     // Keep the rear folds together in flight (A6 Blender rear group).
+     float rear=smoothstep(.085,.185,-pos.z)*(1.-smoothstep(.38,.49,ax))*smoothstep(1.54,1.665,h)*(1.-smoothstep(1.86,2.02,h));
+     v.yz=mix(v.yz,vec2(h+shift,pos.z),rear*jump*(1.-stepH.x));
      float inside=smoothstep(1.29,1.48,h)*(1.-smoothstep(1.657,1.71,h))*(1.-smoothstep(.37,.43,ax));
      v.z-=inside*max(0.,v.z-(.285+.082*raised+.072*jump))*max(walk,jump);
      v.z+=hem*front*(.035*run);
