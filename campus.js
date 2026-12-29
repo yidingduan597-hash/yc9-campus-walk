@@ -2853,7 +2853,7 @@ gl.activeTexture(gl.TEXTURE0)
  for(let [start,end] of ranges)gl.drawArrays(gl.TRIANGLES,start/4,(end-start)/4)
  if(walking&&trackPose){
   if(trackDraw(trackPose,[cx,eye,cz,0],[cos(angle),sin(angle),sin(pitch),cos(pitch)],[2*f/w,2*f/h,.33,trackPose.full?0:1],program))
-   stamp38(Track36.ready?'高清绘制':'首显')
+   stamp38(Track36.reduced?'兼容贴图':Track36.ready?'高清绘制':'首显')
   else if(Track36.ready)textureIssue43()
   gl.enableVertexAttribArray(a)
  }
@@ -3466,7 +3466,7 @@ function fitting(){
   return
  }
  try{
-  if(Track36.fit(canvas,fittingAngle,portrait)){stamp38(Track36.ready?'高清绘制':'首显');return}
+  if(Track36.fit(canvas,fittingAngle,portrait)){stamp38(Track36.reduced?'兼容贴图':Track36.ready?'高清绘制':'首显');return}
  }catch(e){console.warn(e)}
  g.clearRect(0,0,W,H)
  g.fillStyle='#21564c';g.textAlign='center';g.font='22px sans-serif'
@@ -3491,7 +3491,7 @@ function stamp38(key){
  if(Track36.ready&&globalThis.trace56?.length)times38.trace=globalThis.trace56.join(' ')
  const el=$('#timing38')
  el.hidden=false
- el.textContent='v56 '+((student.girl?'g':'b')+student.kit[0])+(switchClock?' 换装':'')+' · '+Object.entries(times38).map(([k,v])=>k+' '+v).join(' · ')
+ el.textContent='v76 '+((student.girl?'g':'b')+student.kit[0])+(switchClock?' 换装':'')+' · '+Object.entries(times38).map(([k,v])=>k+' '+v).join(' · ')
 }
 let selectedKit=''
 function ensureTrack(retry=false){
