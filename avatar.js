@@ -678,12 +678,20 @@ const Track36=(()=>{
  const kits={"bp":{"nv":197792,"ni":1020000,"mesh":"ffd42267d2acb04074c105b63ed653e0867630a733e01f4293a8a34c92a247c4","image":"bp-dd1160307720.jpg","jpgBytes":2354973,"jpg":"dd11603077200be37aaa5fe8b561ed493ce79c4396c07507313b96533b5e3b89","parts":[["bp-347dab0d0eee.bin",2097152,"347dab0d0eee1acc55f0fb419c5b7ad392fdfa906c0971d442089af66bd2aef7"],["bp-013e014d87b2.bin",2097152,"013e014d87b283a1811a09f8f8191f67fe8064b34cb906b229d4c9d4ec763944"],["bp-b066e0697c9e.bin",470659,"b066e0697c9ea8ee093b912623ba891d4e24834f7a4353fca6d01f5829c6c8a4"]],"face":null},"gt":{"nv":206455,"ni":1020000,"mesh":"f79c0773a93d6363c994b089f84e6e30111d25b30304d35a1e80beebbd120917","image":"gt-f13c502bd121.jpg","jpgBytes":2999349,"jpg":"f13c502bd121548814d1f95f0eaa4ddd5d493a808f3fed87d0fad337daed374a","parts":[["gt-7ddb0983ebbf.bin",2097152,"7ddb0983ebbf6b8645f2eb715219074bc8c1a139590da9f859665174990f2108"],["gt-ba6898ff1a97.bin",2097152,"ba6898ff1a9708d840aa5fad3a8945e11a1014020e3bc812230cb33c1d8526ff"],["gt-43a502d480ca.bin",722962,"43a502d480ca65f505a898bb64f950d70e1a2ac0aa2566b2f45b3ea89394d866"]],"face":null},"gf":{"nv":215411,"ni":1020000,"mesh":"d845740c600d5c54ff28d48fec68bdf51987fffeb6f31bae07c4c4a8a6ea5b0b","image":"gf-5f33e25e52d3.jpg","jpgBytes":2257143,"jpg":"5f33e25e52d374fad42071a4caf08812a87588da6d257409c4f0a739ce1a60f3","parts":[["gf-07ea7809165a.bin",2097152,"07ea7809165a84f2b7b752246e34bae7457727dac7ffd58a27f1e77110104395"],["gf-0d45fd840d6c.bin",2097152,"0d45fd840d6c071790b8428072776fa30f7a82ed0e350ca647d326c64e556400"],["gf-5d9041f6c07f.bin",914714,"5d9041f6c07fdc4316edb0eb42e4b0b8a4396f0a79b20a60f614774e76515d1a"]],"face":null},"gp":{"nv":1032780,"ni":5995362,"mesh":"5051a5fa28ea6ad028550e23305432b9454dd6c69425f37f5c29af6e1f537d48","image":"gp-43971b52d4e9.webp","jpgBytes":6472070,"jpg":"43971b52d4e987b44a2ddf221ac94619f0d6a78350dd552b0795c289705d04b3","parts":[["gp-f9f26ea9a613.bin",2097152,"f9f26ea9a6134fb76c4eaa3300ac2dd02735e3023f2479ff5289363d75e7abce"],["gp-6cab2cd84a0a.bin",2097152,"6cab2cd84a0a9f4275eb35b2b98c471480e6fd275618f0d170bc91b62a583632"],["gp-eb7d868a3b03.bin",2097152,"eb7d868a3b034bbfdb4469191fc31975125ff2f3c998a8b73852cdc7415ff8a2"],["gp-556a89d5eeb8.bin",2097152,"556a89d5eeb80b0ec1a67648695729bb7198402ba5b1c16c3420efc8f586c741"],["gp-7a5c5bc0a179.bin",2097152,"7a5c5bc0a17943519a2f8a91f0fbb76799c124eb9c89e70c9f3f5141105000d3"],["gp-eab42b9111cb.bin",2097152,"eab42b9111cb966e645822af621d50f0a493cafbd0826d86a8cdfca64a123ed5"],["gp-96c74b322ba9.bin",2097152,"96c74b322ba94cd19b16ee71cffcff370fd8b2aa5e860d1d57d485defa6ab068"],["gp-fe489485a2fb.bin",2097152,"fe489485a2fb16dc6211763737cb9e4a9caa35fc0946807227492a73a6c23044"],["gp-cac046f3f1f8.bin",2097152,"cac046f3f1f88e4c2ed9f5855396b8c7700df14a1e6971748bac6384f7e6b04e"],["gp-96dede560efc.bin",2097152,"96dede560efc53a35ec17edecfe204a0f4ca5213a7d028349efd0f5dbdd2553f"],["gp-c686bc2739a2.bin",2097152,"c686bc2739a269fb6f121f7e6dd734b42c2883dd21e0d34af19290df70743a99"],["gp-2ae9e1b3778b.bin",2097152,"2ae9e1b3778b4b5c448534afd2e19616a83f47c7fcabcdd88d0ecdb8d9ab6d71"],["gp-8457f56c1ea7.bin",2097152,"8457f56c1ea7bed160f369236e0e7bc2caecaf237c1ac8b9690973742b51bcf9"],["gp-d08e1929e18b.bin",287168,"d08e1929e18b49d63a2a9f6f953bd254827526b53a0378b430360ea537b680dc"]],"face":null},"bf":{"nv":1166495,"ni":6206811,"mesh":"074fdb62c412e7899510f01bfd2cc4fdbf428d52d1461e9e347752b20d4fa446","image":"bf-e536cafd84ff.webp","jpgBytes":6119000,"jpg":"e536cafd84ff6bf499f49203860cab4d728f8da63075743863a045d50717c077","parts":[["bt-fb48ccdeb14e.bin",2097152,"fb48ccdeb14e72d10b200362ea2074981c6adb361942f4a0fb5c003e24934778"],["bt-9f639b361bda.bin",2097152,"9f639b361bda2dde6f15da696a7429496071566d03326347bdbbe88a2db52f24"],["bt-d0e3b445c982.bin",2097152,"d0e3b445c982c396ccdac237f200670b186cfe7ea0aaccc1fc29ab8cf9e28f14"],["bt-d0ad936d5309.bin",2097152,"d0ad936d5309f9870d559b8015376e1faf3347a00ddb7d43a17f8c46be462573"],["bt-8ed26a56cd56.bin",2097152,"8ed26a56cd569295f4015e334d4bdf55410bf12b366c1576a26400d99bbf78e7"],["bt-e84da7102c12.bin",2097152,"e84da7102c1244bd97dafd7b3324d1debe6d0b675d1c4312db05305c388c9c80"],["bt-38a47fb17f28.bin",2097152,"38a47fb17f289c55b6d6d0c075d430589a5bdcea8f076eb44f0075b54fbd5915"],["bt-0ef6cf030bd4.bin",2097152,"0ef6cf030bd42e5fb11254fce97d8d5d6ac245d822a032319b2c40d768bdcd56"],["bt-05a1b044b901.bin",2097152,"05a1b044b90198cd8054072f2836b279ffe08978203b2362c81f94ccf0de0fdb"],["bt-d71b6a8b7f36.bin",2097152,"d71b6a8b7f36ec56e6184a68603fa03773c451c7f22a8386ba075557e2dcc1c6"],["bt-1d83cd0efccf.bin",2097152,"1d83cd0efccf9823bf69e0990b2073befbe52f8e8d80dbbc062e5376f51be994"],["bt-6de2e22756d2.bin",2097152,"6de2e22756d2d283a5a9f52098b5ebac3071da402ce698ba3b71aeb5d88f2da7"],["bt-7fb490e857d1.bin",2059766,"7fb490e857d12c1c179b4c993a34ee4732756b975ab2bf8caed419b59e0fc699"],["bf-2356e045c6dc.bin",2097152,"2356e045c6dcd7b5e2c214657d21295694fb89620e3afe3e801b25acbaab994a"],["bf-313da150a3fa.bin",1119109,"313da150a3faf252e7dab01d0df69ad895b47bf9aa442df05b70b15dc29665a1"],["bf-97d58c841c96.bin",1949316,"97d58c841c96d9eac74c68a1d7c1e98b7b0408116ef689a184178af9fc3ca0a2"]],"face":["bf-c92b8da60d29.webp",6744292,"c92b8da60d29d8b63f7ac37d610ec0b257e5bb96f3fc41d4f0883a123f99e0e7"],"n":137394,"m":583743,"headCount":13},"bt":{"nv":1223646,"ni":6667821,"mesh":"084b3eac88583d1e7d053a7de1340405af706ded01189a6c6b77de6ff18d0e60","image":"bt-a17fb12aca91.webp","jpgBytes":6259422,"jpg":"a17fb12aca916efaa7642312975f0d02d9a87295d1e8733f522c9f98d0ab0381","parts":[["bt-fb48ccdeb14e.bin",2097152,"fb48ccdeb14e72d10b200362ea2074981c6adb361942f4a0fb5c003e24934778"],["bt-9f639b361bda.bin",2097152,"9f639b361bda2dde6f15da696a7429496071566d03326347bdbbe88a2db52f24"],["bt-d0e3b445c982.bin",2097152,"d0e3b445c982c396ccdac237f200670b186cfe7ea0aaccc1fc29ab8cf9e28f14"],["bt-d0ad936d5309.bin",2097152,"d0ad936d5309f9870d559b8015376e1faf3347a00ddb7d43a17f8c46be462573"],["bt-8ed26a56cd56.bin",2097152,"8ed26a56cd569295f4015e334d4bdf55410bf12b366c1576a26400d99bbf78e7"],["bt-e84da7102c12.bin",2097152,"e84da7102c1244bd97dafd7b3324d1debe6d0b675d1c4312db05305c388c9c80"],["bt-38a47fb17f28.bin",2097152,"38a47fb17f289c55b6d6d0c075d430589a5bdcea8f076eb44f0075b54fbd5915"],["bt-0ef6cf030bd4.bin",2097152,"0ef6cf030bd42e5fb11254fce97d8d5d6ac245d822a032319b2c40d768bdcd56"],["bt-05a1b044b901.bin",2097152,"05a1b044b90198cd8054072f2836b279ffe08978203b2362c81f94ccf0de0fdb"],["bt-d71b6a8b7f36.bin",2097152,"d71b6a8b7f36ec56e6184a68603fa03773c451c7f22a8386ba075557e2dcc1c6"],["bt-1d83cd0efccf.bin",2097152,"1d83cd0efccf9823bf69e0990b2073befbe52f8e8d80dbbc062e5376f51be994"],["bt-6de2e22756d2.bin",2097152,"6de2e22756d2d283a5a9f52098b5ebac3071da402ce698ba3b71aeb5d88f2da7"],["bt-7fb490e857d1.bin",2059766,"7fb490e857d12c1c179b4c993a34ee4732756b975ab2bf8caed419b59e0fc699"],["bt-7e9a1146dc40.bin",2097152,"7e9a1146dc40905f33a6d5eeb989b5e1494e8f014994850a016a117ccc4dff86"],["bt-1d974008a86e.bin",2097152,"1d974008a86e88402ef3b19492b74eb2ef6e5603b244a7000187565e69510623"],["bt-f53dea12a9a6.bin",1327630,"f53dea12a9a6fbb5d357dca9890f379252e867cbe01fbed924f203abb527becd"]],"face":["bf-c92b8da60d29.webp",6744292,"c92b8da60d29d8b63f7ac37d610ec0b257e5bb96f3fc41d4f0883a123f99e0e7"],"n":191505,"m":1027473,"headCount":13}}
  const key=s=>(s.girl?'g':'b')+s.kit[0]
  const active=s=>key(s)==='bt'||!!kits[key(s)]
+ let diagnostic80='',resume80=false
+ // Invalidate callbacks before aborting outstanding requests. Keep decoded
+ // assets and verified cache entries for the restored renderer.
+ function suspend80(){
+  generation++;stop41('');resume80=true
+  globalThis.early44?.ctl.abort();delete globalThis.early44
+  studio=free43=mirror=null
+ }
  let selected='bt',generation=0
  const pending=new Map();let lastHead
  function select(s){
   const next=key(s)
   if(selected===next)return
-  stop41(next);if(detail56)globalThis.trace56=[];selected=next;generation++;failed=false;data=resident41.get(next)||drafts.get(next)||null
+  stop41(next);resume80=false;diagnostic80="";if(detail56)globalThis.trace56=[];selected=next;generation++;failed=false;data=resident41.get(next)||drafts.get(next)||null
  }
  // Model axes: +Z forward, +X character left, Y measured from soles.
  // The shared rig runs once per pose. Both cameras, shadows and terrain use its footprints.
@@ -1207,23 +1215,28 @@ function unpack76(bytes,p,out,start,n,nv){
    if(buf.byteLength!==size)throw Error('资源长度错误')
    return verified(buf,hash)
   }
-  if(!cold41&&cache)try{
+  if((!cold41||resume80)&&cache)try{
    const buf=await timeout41(cache.match(url).then(check),1000)
    ahead?.ctl.abort();progress(size);return buf
   }catch{}
   return scheduleIO(signal,async()=>{
-   const routes=[url,url,url]
+   const routes=[url,url,url],began=performance.now()
+   const part=kits[k].parts.findIndex(p=>p[0]===name)+1
+   const item=raw?'预览':part?'分片'+part:'贴图'
    let pos=0
    const bytes=new Uint8Array(size)
    for(let i=0;i<routes.length;i++){
     if(signal.aborted)throw Error('已切换')
     const ctl=(i===0&&ahead)?ahead.ctl:new AbortController(),abort=()=>ctl.abort()
     signal.addEventListener('abort',abort)
+    let stage='响应头',code=0
     try{
      const t56=i===0&&ahead?.start||performance.now()
      let r=await timeout41(i===0&&ahead?ahead.response:fetch(routes[i],{headers:pos?{Range:'bytes='+pos+'-'}:{},priority:raw?'high':'auto',cache:i||cold41?'reload':'force-cache',credentials:'omit',referrerPolicy:'no-referrer',signal:ctl.signal}),Math.min(60000,15000+size/200+(raw?0:i*9000)))
      const headers56=i===0&&ahead?.headers||performance.now()
-     if(!r.ok)throw Error(name+' '+r.status)
+     code=r?.status||0
+     if(!r?.ok)throw Error('资源请求失败')
+     stage='传输'
      let result44
      if(r.body?.getReader){
       if(r.status===206){
@@ -1236,6 +1249,7 @@ function unpack76(bytes,p,out,start,n,nv){
        buf.set(value,pos);pos+=value.length;progress(pos)
       }
       if(pos!==size)throw Error('资源不完整')
+      stage='校验'
       await timeout41(verified(buf.buffer,hash),45000)
       result44=buf.buffer
      }else result44=await timeout41(check(r),45000)
@@ -1249,7 +1263,16 @@ function unpack76(bytes,p,out,start,n,nv){
      if(!signal.aborted&&e.message==='下载超时')congestedUntil79=Date.now()+30000
      if(detail56&&!signal.aborted)record56('retry-'+name.slice(0,7)+'.'+i+'-'+pos,performance.now())
      if(pos>=size)pos=0
-     if(signal.aborted||i===routes.length-1)throw e
+     if(signal.aborted)throw e
+     if(i===routes.length-1){
+      // Only fixed labels, status codes and elapsed time are shown locally.
+      const net=globalThis.navigator,kind=net?.connection?.effectiveType
+      const hint=net?.onLine===false?'离线':['slow-2g','2g','3g','4g'].includes(kind)?'估计'+kind:'网络未知'
+      const reason=e.message==='下载超时'?'超时':code>=400?' HTTP '+code:'失败'
+      const err=Error('加载失败')
+      err.summary80=k+' '+item+' '+stage+reason+' · '+(i+1)+'次 · '+Math.round(performance.now()-began)+'毫秒 · '+hint
+      throw err
+     }
     }finally{signal.removeEventListener('abort',abort)}
    }
   })
@@ -1340,7 +1363,8 @@ function unpack76(bytes,p,out,start,n,nv){
  }
  async function load(done,progress=()=>{}){
   failed=false
-  const ticket=++generation,keys=required41(selected)
+  const ticket=++generation,keys=required41(selected),started=performance.now()
+  diagnostic80=''
   // Only publish a verified, complete mesh. A partial outfit never enters the renderer.
   async function pair(fast){
    let last=-1
@@ -1357,7 +1381,9 @@ function unpack76(bytes,p,out,start,n,nv){
    try{await pair(true)}catch(e){if(ticket===generation)console.warn(e)}
   }
   if(ticket!==generation)return
-  try{await pair(false)}catch(e){if(ticket===generation){failed=true;console.warn(e)}}
+  try{await pair(false)}catch(e){if(ticket===generation){failed=true;resume80=true
+   diagnostic80=e.summary80||selected+' 资源处理失败 · '+((performance.now()-started)/1000).toFixed(1)+'秒'
+   console.warn(diagnostic80)}}
   if(ticket===generation)done()
  }
 
@@ -1380,5 +1406,5 @@ function unpack76(bytes,p,out,start,n,nv){
   let scale=portrait?1.47:.463
   return studio({yaw:angle,x:0,z:0,base:0,walk:0,run:0,phase:0,side:0,forward:1,look:0,jumping:0,seat:0},[scale*canvas.height/canvas.width,scale,portrait?3.41:2,0])
  }
- return {motion,load,renderer,get reduced(){return !!data?.reduced},select,fit,closeFit,rebind(){if(data)data={...data}},active,get ready(){return !!data&&!data.draft},get visible(){return !!data},get failed(){return failed}}
+ return {motion,load,renderer,suspend80,get diagnostic80(){return diagnostic80},get reduced(){return !!data?.reduced},select,fit,closeFit,rebind(){if(data)data={...data}},active,get ready(){return !!data&&!data.draft},get visible(){return !!data},get failed(){return failed}}
 })()
