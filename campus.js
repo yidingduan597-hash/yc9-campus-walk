@@ -3249,6 +3249,9 @@ function terrain(x,z){
  }
  if(x>=355.4&&x<=418.6&&z>=527.3&&z<544.55){
   if(x<356.4||x>417.55||z<528.55)return -1
+  if(x>=406.4&&z>=539.9&&z<541.68){
+   if((level>17&&x<413.2)||(level<3&&x>412.0))return -1
+  }
   if(x>=406.4&&z<541){
    if(x<407.8||(Math.abs(x-412.6)<.84&&z>531.33))return -1
    const j=Math.min(12,Math.ceil((541-z)/.75))
