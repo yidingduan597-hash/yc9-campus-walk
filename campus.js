@@ -2165,7 +2165,7 @@ function requestLighting(upload){
  });
  const deadline=performance.now()+25000
  function afterModel(){
-  if(typeof Image!=='undefined'&&walking&&!Track36.ready&&!Track36.failed&&performance.now()<deadline){setTimeout(afterModel,400);return}
+  if(typeof Image!=='undefined'&&walking&&gpu&&trackDraw&&!Track36.ready&&!Track36.failed&&performance.now()<deadline){setTimeout(afterModel,400);return}
   begin()
  }
  if(firstDraw)details.push(afterModel);else afterModel();
@@ -2955,9 +2955,9 @@ gl.activeTexture(gl.TEXTURE0)
   gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.vertexAttribPointer(a,4,gl.FLOAT,false,0,0)
  for(let [start,end] of ranges)gl.drawArrays(gl.TRIANGLES,start/4,(end-start)/4)
  if(walking&&trackPose){
-  if(trackDraw(trackPose,[cx,eye,cz,0],[cos(angle),sin(angle),sin(pitch),cos(pitch)],[2*f/w,2*f/h,.33,trackPose.full?0:1],program))
+  if(trackDraw(trackPose,[cx,eye,cz,0],[cos(angle),sin(angle),sin(pitch),cos(pitch)],[2*f/w,2*f/h,.33,trackPose.full?0:1],program)&&!gl.isContextLost())
    stamp38(Track36.reduced?'兼容贴图':Track36.ready?'高清绘制':'首显')
-  else if(Track36.ready)textureIssue43()
+  else if(!gl.isContextLost())textureIssue43()
   gl.enableVertexAttribArray(a)
  }
  if(walking&&renderedBody){
@@ -2980,13 +2980,34 @@ gl.activeTexture(gl.TEXTURE0)
 
 const $=s=>document.querySelector(s),scene=$('#scene'),nav=$('nav'),labels=$('#labels')
 let canvas=$('canvas'),gpu,ctx
-try{
- const gl=canvas.getContext('webgl',{antialias:!window.yc9SafeMode,alpha:false,preserveDrawingBuffer:false,powerPreference:window.yc9SafeMode?'default':'high-performance'})||canvas.getContext('webgl',{antialias:false,alpha:false})
- if(gl){
- gpu=gpuStart(gl)
- canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();trackDraw=null;fallback();schedule();ensureTrack()})
- }
-}catch(e){console.warn(e)}
+let lost80=null,safeTried80=!!window.yc9SafeMode
+function start80(target,safe,existing){
+ try{
+  const gl=existing||target.getContext('webgl',{antialias:!safe,alpha:false,preserveDrawingBuffer:false,powerPreference:safe?'default':'high-performance'})||target.getContext('webgl',{antialias:false,alpha:false})
+  if(!gl||gl.isContextLost())return false
+  trackDraw=null
+  const draw=gpuStart(gl)
+  if(gl.isContextLost())return false
+  if(target!==canvas){canvas.replaceWith(target);canvas=target}
+  gpu=draw;ctx=null;lost80=null
+  if(!existing){
+   target.addEventListener('webglcontextlost',e=>{
+    e.preventDefault()
+    if(target!==canvas)return
+    lost80=target;trackDraw=null
+    pauseActor80()
+    fallback();ensureTrack();refreshStudent();schedule()
+   })
+   target.addEventListener('webglcontextrestored',()=>{
+    if(lost80!==target)return
+    if(!start80(target,window.yc9SafeMode,gl))lost80=null
+    ensureTrack();refreshStudent();schedule()
+   })
+  }
+  return true
+ }catch(e){trackDraw=null;console.warn(e);return false}
+}
+start80(canvas,window.yc9SafeMode)
 function fallback(){
  if(typeof Image!=='undefined'){
  let im=new Image();im.onload=()=>{let c=document.createElement('canvas');c.width=c.height=2048;let g=c.getContext('2d');g.drawImage(im,0,0);inks=new Uint32Array(g.getImageData(0,0,2048,2048).data.buffer);schedule()};detailImage(im,'./media1.png')}
@@ -3602,7 +3623,7 @@ function fitting(){
  if(!g?.putImageData)return
  if(awaitingTrack()){
   g.clearRect(0,0,W,H);g.fillStyle='#21564c';g.textAlign='center';g.font='24px sans-serif'
-  g.fillText($('#trackStatus').textContent,W/2,H/2)
+  g.fillText(gpu&&trackDraw?'校服预览加载中':'暂时无法绘制人物',W/2,H/2)
   return
  }
  try{
@@ -3614,11 +3635,9 @@ function fitting(){
 
 }
 function textureIssue43(){
- for(const id of ['#wardrobeStatus','#trackStatus']){
-  const e=$(id);e.hidden=false;e.textContent='角色纹理未显示 · 点击重试'
- }
+ status80('人物绘制失败 · 点击重试')
 }
-let loadingTrack=false
+let loadingTrack=false,onlineRetry80=true
 const times38={}
 let switchClock=0
 function allowed41(){
@@ -3631,9 +3650,22 @@ function stamp38(key){
  if(Track36.ready&&globalThis.trace56?.length)times38.trace=globalThis.trace56.join(' ')
  const el=$('#timing38')
  el.hidden=false
- el.textContent='v79 '+((student.girl?'g':'b')+student.kit[0])+(switchClock?' 换装':'')+' · '+Object.entries(times38).map(([k,v])=>k+' '+v).join(' · ')
+ el.textContent='v80 '+((student.girl?'g':'b')+student.kit[0])+(switchClock?' 换装':'')+' · '+Object.entries(times38).map(([k,v])=>k+' '+v).join(' · ')
 }
 let selectedKit=''
+function status80(message,percent=0){
+ for(const id of ['#trackStatus','#wardrobeStatus']){
+  const el=$(id)
+  el.hidden=!message
+  el.textContent=message
+  el.style.setProperty?.('--progress',percent+'%')
+ }
+}
+function pauseActor80(){
+ Track36.suspend80();loadingTrack=false
+ for(const key of ['首显','高清绘制','兼容贴图','trace'])delete times38[key]
+ $('#timing38').hidden=true;$('#timing38').textContent=''
+}
 function ensureTrack(retry=false){
  const selection=student.kit+student.girl
  if(selectedKit!==selection){
@@ -3642,38 +3674,47 @@ function ensureTrack(retry=false){
    for(const k of Object.keys(times38))delete times38[k]
    $('#timing38').hidden=true
   }
-  selectedKit=selection;loadingTrack=false;Track36.select(student)
+  selectedKit=selection;onlineRetry80=true;loadingTrack=false;Track36.select(student)
  }
- const status=$('#trackStatus')
- status.hidden=!Track36.active(student)||(Track36.ready&&!!trackDraw&&!!gpu)
- if(status.hidden||loadingTrack||typeof Image==='undefined')return
- if(!gpu||!trackDraw){status.textContent='WebGL 不可用 · 点此尝试兼容模式';return}
- if(Track36.failed&&!retry)return
+ if(typeof Image==='undefined')return
+ if(!Track36.active(student)){status80('');return}
+ if(!gpu||!trackDraw){
+  if(loadingTrack||globalThis.early44)pauseActor80()
+  status80(lost80?'图形连接中断 · 仅显示地图 · 点此重试':safeTried80?'WebGL 仍不可用 · 仅显示地图 · 点此重试':'WebGL 不可用 · 仅显示地图 · 点此尝试兼容模式')
+  return
+ }
+ if(Track36.ready){status80('');return}
+ if(loadingTrack)return
+ if(Track36.failed&&!retry){status80('高清加载失败 · 点击重试\n'+Track36.diagnostic80);return}
  loadingTrack=true
- status.textContent='正在加载高清校服 · 可先走动'
+ status80('正在加载高清校服 · 可先走动')
  Track36.load(()=>{
   loadingTrack=false
-  status.hidden=!Track36.active(student)||(Track36.ready&&!!trackDraw&&!!gpu)
-  if(Track36.failed)status.textContent='高清人物加载失败 · 点击重试'
-  else {stamp38('解码');startDemo?.()}
+  if(!gpu||!trackDraw){ensureTrack();return}
+  if(Track36.failed)status80('高清加载失败 · 点击重试\n'+Track36.diagnostic80)
+  else {status80('');stamp38('解码');startDemo?.()}
   refreshStudent();schedule()
  },(percent,fast)=>{
-  status.textContent=(fast?'载入预览':Track36.visible?'预览中 · 高清加载':'载入高清校服')+' '+percent+'%'
-  status.style.setProperty('--progress',percent+'%')
+  if(!gpu||!trackDraw||!loadingTrack)return
+  status80(percent===99&&!fast?'高清资源处理中':(fast?'载入预览':Track36.visible?'预览中 · 高清加载':'载入高清校服')+' '+percent+'%',percent)
   if(percent===0&&!fast&&Track36.visible){schedule();if(outfitDialog.open)fitting()}
   if(!Track36.visible&&outfitDialog.open&&percent===0)fitting()
-  $('#wardrobeStatus').textContent=status.textContent
  })
 }
 $('#wardrobeStatus').onclick=$('#trackStatus').onclick=()=>{
- if(!gpu||!trackDraw){const u=new URL(location.href);u.searchParams.set('safe','1');u.searchParams.set('yc9rev',Date.now());location.replace(u.href);return}
- if(Track36.ready){Track36.rebind();$('#trackStatus').hidden=$('#wardrobeStatus').hidden=true;schedule();if(outfitDialog.open)fitting();return}
- if(Track36.failed)ensureTrack(true)
+ if(!gpu||!trackDraw){
+  onlineRetry80=true
+  safeTried80=window.yc9SafeMode=true
+  start80(document.createElement('canvas'),true)
+  ensureTrack(true);refreshStudent();schedule()
+  return
+ }
+ if(Track36.ready){Track36.rebind();status80('');schedule();if(outfitDialog.open)fitting();return}
+ if(Track36.failed){onlineRetry80=true;ensureTrack(true)}
+ else if(Track36.visible){Track36.rebind();schedule();if(outfitDialog.open)fitting()}
 }
 window.addEventListener?.('online',()=>{
- if(!gpu||!trackDraw){const u=new URL(location.href);u.searchParams.set('safe','1');u.searchParams.set('yc9rev',Date.now());location.replace(u.href);return}
- if(Track36.ready){Track36.rebind();$('#trackStatus').hidden=$('#wardrobeStatus').hidden=true;schedule();if(outfitDialog.open)fitting();return}
- if(Track36.failed)ensureTrack(true)
+ if(onlineRetry80&&gpu&&trackDraw&&Track36.failed&&!loadingTrack){onlineRetry80=false;ensureTrack(true)}
 })
 function refreshStudent(){
  for(const k of swatches)$('#'+k).hidden=false

@@ -91,6 +91,7 @@ nav.tucked{opacity:0;pointer-events:none}nav.tucked:focus-within{opacity:1;point
 @media(max-width:680px){#trackStatus{top:auto;bottom:calc(11rem + env(safe-area-inset-bottom,0px));font-size:12px;padding:7px 11px;max-width:92vw}#closet .uniforms button{min-height:38px}#closet .chooseOutfit{max-height:86dvh;overflow:auto}}
 @media(max-height:480px){#trackStatus{bottom:58px;top:auto;font-size:11px;padding:6px 10px}}
 </style><style>
+body #trackStatus{width:max-content}#closet #wardrobeStatus,body #trackStatus{white-space:pre-line;line-height:1.4;height:auto;overflow-wrap:anywhere}
 #trackStatus{position:fixed!important;inset:auto auto 15% 50%!important;transform:translateX(-50%)!important;height:auto!important;min-height:0!important;max-width:94vw;white-space:normal}
 @media(max-width:680px){#trackStatus{bottom:calc(11rem + env(safe-area-inset-bottom,0px))!important}}
 @media(max-height:480px){#trackStatus{bottom:58px!important}}
@@ -145,9 +146,9 @@ nav.tucked{opacity:0;pointer-events:none}nav.tucked:focus-within{opacity:1;point
 </dialog>
 <dialog id="closet" aria-labelledby="closetTitle">
 <div class="fitting"><canvas id="mirror" width="420" height="840" aria-label="校服预览，左右拖动可旋转"></canvas><div><button id="reverse">↻ 翻面</button><button id="detail">近看</button></div></div>
-<div class="chooseOutfit"><small>银川九中　/　校园漫游 · V79</small><h2 id="closetTitle">我的校服</h2>
+<div class="chooseOutfit"><small>银川九中　/　校园漫游 · V80</small><h2 id="closetTitle">我的校服</h2>
 <div class="pair"><button id="boy">男生</button><button id="girl">女生</button></div>
-<button id="wardrobeStatus" type="button" hidden></button><div class="uniforms"><button id="tracksuit">日常运动服</button><button id="polo" hidden>夏季短袖</button><button id="formal" hidden>西装制服</button></div>
+<button aria-live="polite" id="wardrobeStatus" type="button" hidden></button><div class="uniforms"><button id="tracksuit">日常运动服</button><button id="polo" hidden>夏季短袖</button><button id="formal" hidden>西装制服</button></div>
 <button id="outfitDone">回到校园</button></div></dialog>
 
 <style>
@@ -163,7 +164,7 @@ nav.tucked{opacity:0;pointer-events:none}nav.tucked:focus-within{opacity:1;point
 .uniforms button[hidden],#wardrobeStatus[hidden]{display:none!important}#wardrobeStatus{font-size:12px;padding:5px;color:#17604e}#trackStatus{position:fixed;z-index:20;top:5%;left:50%;transform:translateX(-50%);font-size:14px;border-radius:12px;padding:10px 16px;color:#134c41;background:#fffff8}
 @media(min-width:760px) and (min-height:600px){#closet{width:min(750px,89vw);grid-template-columns:52% 48%}#closet #mirror{height:min(680px,78dvh)}.chooseOutfit{align-self:center}}
 </style>
-<output id="timing38" hidden style="position:fixed;z-index:40;top:16%;left:1%;background:white;color:#134c41;font:12px sans-serif;padding:5px;pointer-events:none"></output><button id="trackStatus" type="button" hidden>正在载入角色…</button>
+<output id="timing38" hidden style="position:fixed;z-index:40;top:16%;left:1%;background:white;color:#134c41;font:12px sans-serif;padding:5px;pointer-events:none"></output><button aria-live="polite" id="trackStatus" type="button" hidden>正在载入角色…</button>
 <script type="text/plain" id="campus-source">
 "use strict";
 {% include_relative scene-cache.js %}
