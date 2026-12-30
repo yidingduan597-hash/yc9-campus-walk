@@ -675,7 +675,8 @@ const Track36=(()=>{
  function closeFit(){
   if(limited43)free43?.()
  }
- const kits={"bp":{"nv":197792,"ni":1020000,"mesh":"ffd42267d2acb04074c105b63ed653e0867630a733e01f4293a8a34c92a247c4","image":"bp-dd1160307720.jpg","jpgBytes":2354973,"jpg":"dd11603077200be37aaa5fe8b561ed493ce79c4396c07507313b96533b5e3b89","parts":[["bp-347dab0d0eee.bin",2097152,"347dab0d0eee1acc55f0fb419c5b7ad392fdfa906c0971d442089af66bd2aef7"],["bp-013e014d87b2.bin",2097152,"013e014d87b283a1811a09f8f8191f67fe8064b34cb906b229d4c9d4ec763944"],["bp-b066e0697c9e.bin",470659,"b066e0697c9ea8ee093b912623ba891d4e24834f7a4353fca6d01f5829c6c8a4"]],"face":null},"gt":{"nv":206455,"ni":1020000,"mesh":"f79c0773a93d6363c994b089f84e6e30111d25b30304d35a1e80beebbd120917","image":"gt-f13c502bd121.jpg","jpgBytes":2999349,"jpg":"f13c502bd121548814d1f95f0eaa4ddd5d493a808f3fed87d0fad337daed374a","parts":[["gt-7ddb0983ebbf.bin",2097152,"7ddb0983ebbf6b8645f2eb715219074bc8c1a139590da9f859665174990f2108"],["gt-ba6898ff1a97.bin",2097152,"ba6898ff1a9708d840aa5fad3a8945e11a1014020e3bc812230cb33c1d8526ff"],["gt-43a502d480ca.bin",722962,"43a502d480ca65f505a898bb64f950d70e1a2ac0aa2566b2f45b3ea89394d866"]],"face":null},"gf":{"nv":215411,"ni":1020000,"mesh":"d845740c600d5c54ff28d48fec68bdf51987fffeb6f31bae07c4c4a8a6ea5b0b","image":"gf-5f33e25e52d3.jpg","jpgBytes":2257143,"jpg":"5f33e25e52d374fad42071a4caf08812a87588da6d257409c4f0a739ce1a60f3","parts":[["gf-07ea7809165a.bin",2097152,"07ea7809165a84f2b7b752246e34bae7457727dac7ffd58a27f1e77110104395"],["gf-0d45fd840d6c.bin",2097152,"0d45fd840d6c071790b8428072776fa30f7a82ed0e350ca647d326c64e556400"],["gf-5d9041f6c07f.bin",914714,"5d9041f6c07fdc4316edb0eb42e4b0b8a4396f0a79b20a60f614774e76515d1a"]],"face":null},"gp":{"nv":1032780,"ni":5995362,"mesh":"5051a5fa28ea6ad028550e23305432b9454dd6c69425f37f5c29af6e1f537d48","image":"gp-43971b52d4e9.webp","jpgBytes":6472070,"jpg":"43971b52d4e987b44a2ddf221ac94619f0d6a78350dd552b0795c289705d04b3","parts":[["gp-f9f26ea9a613.bin",2097152,"f9f26ea9a6134fb76c4eaa3300ac2dd02735e3023f2479ff5289363d75e7abce"],["gp-6cab2cd84a0a.bin",2097152,"6cab2cd84a0a9f4275eb35b2b98c471480e6fd275618f0d170bc91b62a583632"],["gp-eb7d868a3b03.bin",2097152,"eb7d868a3b034bbfdb4469191fc31975125ff2f3c998a8b73852cdc7415ff8a2"],["gp-556a89d5eeb8.bin",2097152,"556a89d5eeb80b0ec1a67648695729bb7198402ba5b1c16c3420efc8f586c741"],["gp-7a5c5bc0a179.bin",2097152,"7a5c5bc0a17943519a2f8a91f0fbb76799c124eb9c89e70c9f3f5141105000d3"],["gp-eab42b9111cb.bin",2097152,"eab42b9111cb966e645822af621d50f0a493cafbd0826d86a8cdfca64a123ed5"],["gp-96c74b322ba9.bin",2097152,"96c74b322ba94cd19b16ee71cffcff370fd8b2aa5e860d1d57d485defa6ab068"],["gp-fe489485a2fb.bin",2097152,"fe489485a2fb16dc6211763737cb9e4a9caa35fc0946807227492a73a6c23044"],["gp-cac046f3f1f8.bin",2097152,"cac046f3f1f88e4c2ed9f5855396b8c7700df14a1e6971748bac6384f7e6b04e"],["gp-96dede560efc.bin",2097152,"96dede560efc53a35ec17edecfe204a0f4ca5213a7d028349efd0f5dbdd2553f"],["gp-c686bc2739a2.bin",2097152,"c686bc2739a269fb6f121f7e6dd734b42c2883dd21e0d34af19290df70743a99"],["gp-2ae9e1b3778b.bin",2097152,"2ae9e1b3778b4b5c448534afd2e19616a83f47c7fcabcdd88d0ecdb8d9ab6d71"],["gp-8457f56c1ea7.bin",2097152,"8457f56c1ea7bed160f369236e0e7bc2caecaf237c1ac8b9690973742b51bcf9"],["gp-d08e1929e18b.bin",287168,"d08e1929e18b49d63a2a9f6f953bd254827526b53a0378b430360ea537b680dc"]],"face":null},"bf":{"nv":1166495,"ni":6206811,"mesh":"074fdb62c412e7899510f01bfd2cc4fdbf428d52d1461e9e347752b20d4fa446","image":"bf-e536cafd84ff.webp","jpgBytes":6119000,"jpg":"e536cafd84ff6bf499f49203860cab4d728f8da63075743863a045d50717c077","parts":[["bt-fb48ccdeb14e.bin",2097152,"fb48ccdeb14e72d10b200362ea2074981c6adb361942f4a0fb5c003e24934778"],["bt-9f639b361bda.bin",2097152,"9f639b361bda2dde6f15da696a7429496071566d03326347bdbbe88a2db52f24"],["bt-d0e3b445c982.bin",2097152,"d0e3b445c982c396ccdac237f200670b186cfe7ea0aaccc1fc29ab8cf9e28f14"],["bt-d0ad936d5309.bin",2097152,"d0ad936d5309f9870d559b8015376e1faf3347a00ddb7d43a17f8c46be462573"],["bt-8ed26a56cd56.bin",2097152,"8ed26a56cd569295f4015e334d4bdf55410bf12b366c1576a26400d99bbf78e7"],["bt-e84da7102c12.bin",2097152,"e84da7102c1244bd97dafd7b3324d1debe6d0b675d1c4312db05305c388c9c80"],["bt-38a47fb17f28.bin",2097152,"38a47fb17f289c55b6d6d0c075d430589a5bdcea8f076eb44f0075b54fbd5915"],["bt-0ef6cf030bd4.bin",2097152,"0ef6cf030bd42e5fb11254fce97d8d5d6ac245d822a032319b2c40d768bdcd56"],["bt-05a1b044b901.bin",2097152,"05a1b044b90198cd8054072f2836b279ffe08978203b2362c81f94ccf0de0fdb"],["bt-d71b6a8b7f36.bin",2097152,"d71b6a8b7f36ec56e6184a68603fa03773c451c7f22a8386ba075557e2dcc1c6"],["bt-1d83cd0efccf.bin",2097152,"1d83cd0efccf9823bf69e0990b2073befbe52f8e8d80dbbc062e5376f51be994"],["bt-6de2e22756d2.bin",2097152,"6de2e22756d2d283a5a9f52098b5ebac3071da402ce698ba3b71aeb5d88f2da7"],["bt-7fb490e857d1.bin",2059766,"7fb490e857d12c1c179b4c993a34ee4732756b975ab2bf8caed419b59e0fc699"],["bf-2356e045c6dc.bin",2097152,"2356e045c6dcd7b5e2c214657d21295694fb89620e3afe3e801b25acbaab994a"],["bf-313da150a3fa.bin",1119109,"313da150a3faf252e7dab01d0df69ad895b47bf9aa442df05b70b15dc29665a1"],["bf-97d58c841c96.bin",1949316,"97d58c841c96d9eac74c68a1d7c1e98b7b0408116ef689a184178af9fc3ca0a2"]],"face":["bf-c92b8da60d29.webp",6744292,"c92b8da60d29d8b63f7ac37d610ec0b257e5bb96f3fc41d4f0883a123f99e0e7"],"n":137394,"m":583743,"headCount":13},"bt":{"nv":1223646,"ni":6667821,"mesh":"084b3eac88583d1e7d053a7de1340405af706ded01189a6c6b77de6ff18d0e60","image":"bt-a17fb12aca91.webp","jpgBytes":6259422,"jpg":"a17fb12aca916efaa7642312975f0d02d9a87295d1e8733f522c9f98d0ab0381","parts":[["bt-fb48ccdeb14e.bin",2097152,"fb48ccdeb14e72d10b200362ea2074981c6adb361942f4a0fb5c003e24934778"],["bt-9f639b361bda.bin",2097152,"9f639b361bda2dde6f15da696a7429496071566d03326347bdbbe88a2db52f24"],["bt-d0e3b445c982.bin",2097152,"d0e3b445c982c396ccdac237f200670b186cfe7ea0aaccc1fc29ab8cf9e28f14"],["bt-d0ad936d5309.bin",2097152,"d0ad936d5309f9870d559b8015376e1faf3347a00ddb7d43a17f8c46be462573"],["bt-8ed26a56cd56.bin",2097152,"8ed26a56cd569295f4015e334d4bdf55410bf12b366c1576a26400d99bbf78e7"],["bt-e84da7102c12.bin",2097152,"e84da7102c1244bd97dafd7b3324d1debe6d0b675d1c4312db05305c388c9c80"],["bt-38a47fb17f28.bin",2097152,"38a47fb17f289c55b6d6d0c075d430589a5bdcea8f076eb44f0075b54fbd5915"],["bt-0ef6cf030bd4.bin",2097152,"0ef6cf030bd42e5fb11254fce97d8d5d6ac245d822a032319b2c40d768bdcd56"],["bt-05a1b044b901.bin",2097152,"05a1b044b90198cd8054072f2836b279ffe08978203b2362c81f94ccf0de0fdb"],["bt-d71b6a8b7f36.bin",2097152,"d71b6a8b7f36ec56e6184a68603fa03773c451c7f22a8386ba075557e2dcc1c6"],["bt-1d83cd0efccf.bin",2097152,"1d83cd0efccf9823bf69e0990b2073befbe52f8e8d80dbbc062e5376f51be994"],["bt-6de2e22756d2.bin",2097152,"6de2e22756d2d283a5a9f52098b5ebac3071da402ce698ba3b71aeb5d88f2da7"],["bt-7fb490e857d1.bin",2059766,"7fb490e857d12c1c179b4c993a34ee4732756b975ab2bf8caed419b59e0fc699"],["bt-7e9a1146dc40.bin",2097152,"7e9a1146dc40905f33a6d5eeb989b5e1494e8f014994850a016a117ccc4dff86"],["bt-1d974008a86e.bin",2097152,"1d974008a86e88402ef3b19492b74eb2ef6e5603b244a7000187565e69510623"],["bt-f53dea12a9a6.bin",1327630,"f53dea12a9a6fbb5d357dca9890f379252e867cbe01fbed924f203abb527becd"]],"face":["bf-c92b8da60d29.webp",6744292,"c92b8da60d29d8b63f7ac37d610ec0b257e5bb96f3fc41d4f0883a123f99e0e7"],"n":191505,"m":1027473,"headCount":13}}
+ const kits={"bp":{"nv":197792,"ni":1020000,"mesh":"ffd42267d2acb04074c105b63ed653e0867630a733e01f4293a8a34c92a247c4","image":"bp-dd1160307720.jpg","jpgBytes":2354973,"jpg":"dd11603077200be37aaa5fe8b561ed493ce79c4396c07507313b96533b5e3b89","parts":[["bp-0a1b5b243cb5.bin",2097152,"0a1b5b243cb5a23bdf7faf15c5143e20d4a7f713ebb4613056ca2e398230577a"],["bp-b10ceaa9a32f.bin",2097152,"b10ceaa9a32f1ca5ed7e1883b2651c5c9014fa34dbe826e220316faa376e4a02"],["bp-83e66e23e63e.bin",218671,"83e66e23e63e9d1a3ba97e3baaafba8ac87e6df96c7993c68625a6567793c0eb"]],"face":null},"gt":{"nv":206455,"ni":1020000,"mesh":"f79c0773a93d6363c994b089f84e6e30111d25b30304d35a1e80beebbd120917","image":"gt-f13c502bd121.jpg","jpgBytes":2999349,"jpg":"f13c502bd121548814d1f95f0eaa4ddd5d493a808f3fed87d0fad337daed374a","parts":[["gt-c94f62d413a3.bin",2097152,"c94f62d413a3e9b82a2a3edfa14e8981a1fe6ef762329fd832206c53804b1bae"],["gt-89ad46b46fdf.bin",2097152,"89ad46b46fdf698b587d00fe0a98eee592ee341a20b4757052d0bb5fd599246c"],["gt-987d345342ff.bin",453258,"987d345342ff257695b475b23becd708f7516d33991d8cb450dd0d8509b27c07"]],"face":null},"gf":{"nv":215411,"ni":1020000,"mesh":"d845740c600d5c54ff28d48fec68bdf51987fffeb6f31bae07c4c4a8a6ea5b0b","image":"gf-5f33e25e52d3.jpg","jpgBytes":2257143,"jpg":"5f33e25e52d374fad42071a4caf08812a87588da6d257409c4f0a739ce1a60f3","parts":[["gf-a962960cbffc.bin",2097152,"a962960cbffce23987beb15ada1dac9836e871554e376ceab0e0f6348fbf195b"],["gf-589f47aa416a.bin",2097152,"589f47aa416ac635a51ba7a16ca72cccf95c8c27b3aabb56326abea711684a47"],["gf-9b34ff4ead21.bin",635319,"9b34ff4ead216bc1f9a92d69d6238e7f9f8b8b1e2f1f78d43edbcdf49abf95c5"]],"face":null},"gp":{"nv":1032780,"ni":5995362,"mesh":"5051a5fa28ea6ad028550e23305432b9454dd6c69425f37f5c29af6e1f537d48","image":"gp-43971b52d4e9.webp","jpgBytes":6472070,"jpg":"43971b52d4e987b44a2ddf221ac94619f0d6a78350dd552b0795c289705d04b3","parts":[["gp-e9f110c44f4a.bin",2097152,"e9f110c44f4a84408b55534a17ad70a3ad48fb6bfa95e84c443d66f671136353"],["gp-25767c9ac3a7.bin",2097152,"25767c9ac3a74ac6588a2a6ebc66f0057077c941e98a8bebe49a5693f1844585"],["gp-d91256e31aa3.bin",2097152,"d91256e31aa33d16bdba6b5c6ffd87db5141525ae04d45d4d3ac32597e786d59"],["gp-d58c3c7b1460.bin",2097152,"d58c3c7b1460e0e8dc7b066cc6120c1fe0877a362407181ef6c5704fa88e7cb4"],["gp-c8f1e48d2d6d.bin",2097152,"c8f1e48d2d6d3bbbd577f2ebec44d0fe0c2886495840ce5f5542f12fe238b384"],["gp-2414010f8468.bin",2097152,"2414010f8468fb57d70c9a3c2a3d831cdfc5d7057133379277702bba38a8b5ea"],["gp-4595f5a3fc0f.bin",2097152,"4595f5a3fc0f2b5ddfad5c05a9f6f6cd19ad31b76e736a670f101211718676b4"],["gp-abf79fb07f3a.bin",2097152,"abf79fb07f3aeba2627a434a98ca91f10b639c98c2ffdb706112f25411e2fd85"],["gp-6444a62b2d1c.bin",2097152,"6444a62b2d1c035e2e5535a679dcab2899789c9230a6764bf707aad8dce332ab"],["gp-8432a3441615.bin",2097152,"8432a3441615a37ab828a88ebacbf376762bb75abfd160b593319809aa30b60b"],["gp-8602dfa3b76a.bin",2097152,"8602dfa3b76ad78c2a42ffdaf7077bb2469b7d60cd3df52b6088c4c7d59f3ab5"],["gp-ed42fb7c94cf.bin",1832847,"ed42fb7c94cfb29ac15825a4a2e2423d1f11b5b2d0b381fd0e78b53a1a495334"]],"face":null},"bf":{"nv":1166495,"ni":6206811,"mesh":"074fdb62c412e7899510f01bfd2cc4fdbf428d52d1461e9e347752b20d4fa446","image":"bf-e536cafd84ff.webp","jpgBytes":6119000,"jpg":"e536cafd84ff6bf499f49203860cab4d728f8da63075743863a045d50717c077","parts":[["bt-fb48ccdeb14e.bin",2097152,"fb48ccdeb14e72d10b200362ea2074981c6adb361942f4a0fb5c003e24934778"],["bt-9f639b361bda.bin",2097152,"9f639b361bda2dde6f15da696a7429496071566d03326347bdbbe88a2db52f24"],["bt-d0e3b445c982.bin",2097152,"d0e3b445c982c396ccdac237f200670b186cfe7ea0aaccc1fc29ab8cf9e28f14"],["bt-d0ad936d5309.bin",2097152,"d0ad936d5309f9870d559b8015376e1faf3347a00ddb7d43a17f8c46be462573"],["bt-8ed26a56cd56.bin",2097152,"8ed26a56cd569295f4015e334d4bdf55410bf12b366c1576a26400d99bbf78e7"],["bt-e84da7102c12.bin",2097152,"e84da7102c1244bd97dafd7b3324d1debe6d0b675d1c4312db05305c388c9c80"],["bt-68fb1157c01b.bin",2097152,"68fb1157c01b4fb0ae9bf52d4a0aaab09b043481fd9340c37ff169fa4a23eb37"],["bt-975a39887ae7.bin",2097152,"975a39887ae7d08c482558949ace0f5b531617fa132d4f84880c4ee1ab960ede"],["bt-cf4853bf661a.bin",2097152,"cf4853bf661ac744b88a13bd7a542f67a6a4e93e4629c10189825ececff15843"],["bt-f9fff2141bad.bin",2097152,"f9fff2141bad3ed5aa15ec9194692f1549e61c9dc1048ec61e82153a1e762a86"],["bt-7a08ae08c70b.bin",2097152,"7a08ae08c70bd20e15822c7bf2e16cedfa0277218e0baf3ffb75ad99d86282f8"],["bt-a1fec62a6c31.bin",1663577,"a1fec62a6c315670c9fd9985370cbc45f595317b69956f55f62c490c6a9efc3b"],["bf-2356e045c6dc.bin",2097152,"2356e045c6dcd7b5e2c214657d21295694fb89620e3afe3e801b25acbaab994a"],["bf-313da150a3fa.bin",1119109,"313da150a3faf252e7dab01d0df69ad895b47bf9aa442df05b70b15dc29665a1"],["bf-97d58c841c96.bin",1949316,"97d58c841c96d9eac74c68a1d7c1e98b7b0408116ef689a184178af9fc3ca0a2"]],"face":["bf-c92b8da60d29.webp",6744292,"c92b8da60d29d8b63f7ac37d610ec0b257e5bb96f3fc41d4f0883a123f99e0e7"],"n":137394,"m":583743,"headCount":12},"bt":{"nv":1223646,"ni":6667821,"mesh":"084b3eac88583d1e7d053a7de1340405af706ded01189a6c6b77de6ff18d0e60","image":"bt-a17fb12aca91.webp","jpgBytes":6259422,"jpg":"a17fb12aca916efaa7642312975f0d02d9a87295d1e8733f522c9f98d0ab0381","parts":[["bt-fb48ccdeb14e.bin",2097152,"fb48ccdeb14e72d10b200362ea2074981c6adb361942f4a0fb5c003e24934778"],["bt-9f639b361bda.bin",2097152,"9f639b361bda2dde6f15da696a7429496071566d03326347bdbbe88a2db52f24"],["bt-d0e3b445c982.bin",2097152,"d0e3b445c982c396ccdac237f200670b186cfe7ea0aaccc1fc29ab8cf9e28f14"],["bt-d0ad936d5309.bin",2097152,"d0ad936d5309f9870d559b8015376e1faf3347a00ddb7d43a17f8c46be462573"],["bt-8ed26a56cd56.bin",2097152,"8ed26a56cd569295f4015e334d4bdf55410bf12b366c1576a26400d99bbf78e7"],["bt-e84da7102c12.bin",2097152,"e84da7102c1244bd97dafd7b3324d1debe6d0b675d1c4312db05305c388c9c80"],["bt-68fb1157c01b.bin",2097152,"68fb1157c01b4fb0ae9bf52d4a0aaab09b043481fd9340c37ff169fa4a23eb37"],["bt-975a39887ae7.bin",2097152,"975a39887ae7d08c482558949ace0f5b531617fa132d4f84880c4ee1ab960ede"],["bt-cf4853bf661a.bin",2097152,"cf4853bf661ac744b88a13bd7a542f67a6a4e93e4629c10189825ececff15843"],["bt-f9fff2141bad.bin",2097152,"f9fff2141bad3ed5aa15ec9194692f1549e61c9dc1048ec61e82153a1e762a86"],["bt-7a08ae08c70b.bin",2097152,"7a08ae08c70bd20e15822c7bf2e16cedfa0277218e0baf3ffb75ad99d86282f8"],["bt-a1fec62a6c31.bin",1663577,"a1fec62a6c315670c9fd9985370cbc45f595317b69956f55f62c490c6a9efc3b"],["bt-7e9a1146dc40.bin",2097152,"7e9a1146dc40905f33a6d5eeb989b5e1494e8f014994850a016a117ccc4dff86"],["bt-1d974008a86e.bin",2097152,"1d974008a86e88402ef3b19492b74eb2ef6e5603b244a7000187565e69510623"],["bt-f53dea12a9a6.bin",1327630,"f53dea12a9a6fbb5d357dca9890f379252e867cbe01fbed924f203abb527becd"]],"face":["bf-c92b8da60d29.webp",6744292,"c92b8da60d29d8b63f7ac37d610ec0b257e5bb96f3fc41d4f0883a123f99e0e7"],"n":191505,"m":1027473,"headCount":12}}
+ const legacy81={"bp":[["bp-347dab0d0eee.bin",2097152,"347dab0d0eee1acc55f0fb419c5b7ad392fdfa906c0971d442089af66bd2aef7"],["bp-013e014d87b2.bin",2097152,"013e014d87b283a1811a09f8f8191f67fe8064b34cb906b229d4c9d4ec763944"],["bp-b066e0697c9e.bin",470659,"b066e0697c9ea8ee093b912623ba891d4e24834f7a4353fca6d01f5829c6c8a4"]],"gt":[["gt-7ddb0983ebbf.bin",2097152,"7ddb0983ebbf6b8645f2eb715219074bc8c1a139590da9f859665174990f2108"],["gt-ba6898ff1a97.bin",2097152,"ba6898ff1a9708d840aa5fad3a8945e11a1014020e3bc812230cb33c1d8526ff"],["gt-43a502d480ca.bin",722962,"43a502d480ca65f505a898bb64f950d70e1a2ac0aa2566b2f45b3ea89394d866"]],"gf":[["gf-07ea7809165a.bin",2097152,"07ea7809165a84f2b7b752246e34bae7457727dac7ffd58a27f1e77110104395"],["gf-0d45fd840d6c.bin",2097152,"0d45fd840d6c071790b8428072776fa30f7a82ed0e350ca647d326c64e556400"],["gf-5d9041f6c07f.bin",914714,"5d9041f6c07fdc4316edb0eb42e4b0b8a4396f0a79b20a60f614774e76515d1a"]],"gp":[["gp-f9f26ea9a613.bin",2097152,"f9f26ea9a6134fb76c4eaa3300ac2dd02735e3023f2479ff5289363d75e7abce"],["gp-6cab2cd84a0a.bin",2097152,"6cab2cd84a0a9f4275eb35b2b98c471480e6fd275618f0d170bc91b62a583632"],["gp-eb7d868a3b03.bin",2097152,"eb7d868a3b034bbfdb4469191fc31975125ff2f3c998a8b73852cdc7415ff8a2"],["gp-556a89d5eeb8.bin",2097152,"556a89d5eeb80b0ec1a67648695729bb7198402ba5b1c16c3420efc8f586c741"],["gp-7a5c5bc0a179.bin",2097152,"7a5c5bc0a17943519a2f8a91f0fbb76799c124eb9c89e70c9f3f5141105000d3"],["gp-eab42b9111cb.bin",2097152,"eab42b9111cb966e645822af621d50f0a493cafbd0826d86a8cdfca64a123ed5"],["gp-96c74b322ba9.bin",2097152,"96c74b322ba94cd19b16ee71cffcff370fd8b2aa5e860d1d57d485defa6ab068"],["gp-fe489485a2fb.bin",2097152,"fe489485a2fb16dc6211763737cb9e4a9caa35fc0946807227492a73a6c23044"],["gp-cac046f3f1f8.bin",2097152,"cac046f3f1f88e4c2ed9f5855396b8c7700df14a1e6971748bac6384f7e6b04e"],["gp-96dede560efc.bin",2097152,"96dede560efc53a35ec17edecfe204a0f4ca5213a7d028349efd0f5dbdd2553f"],["gp-c686bc2739a2.bin",2097152,"c686bc2739a269fb6f121f7e6dd734b42c2883dd21e0d34af19290df70743a99"],["gp-2ae9e1b3778b.bin",2097152,"2ae9e1b3778b4b5c448534afd2e19616a83f47c7fcabcdd88d0ecdb8d9ab6d71"],["gp-8457f56c1ea7.bin",2097152,"8457f56c1ea7bed160f369236e0e7bc2caecaf237c1ac8b9690973742b51bcf9"],["gp-d08e1929e18b.bin",287168,"d08e1929e18b49d63a2a9f6f953bd254827526b53a0378b430360ea537b680dc"]],"bt":[["bt-fb48ccdeb14e.bin",2097152,"fb48ccdeb14e72d10b200362ea2074981c6adb361942f4a0fb5c003e24934778"],["bt-9f639b361bda.bin",2097152,"9f639b361bda2dde6f15da696a7429496071566d03326347bdbbe88a2db52f24"],["bt-d0e3b445c982.bin",2097152,"d0e3b445c982c396ccdac237f200670b186cfe7ea0aaccc1fc29ab8cf9e28f14"],["bt-d0ad936d5309.bin",2097152,"d0ad936d5309f9870d559b8015376e1faf3347a00ddb7d43a17f8c46be462573"],["bt-8ed26a56cd56.bin",2097152,"8ed26a56cd569295f4015e334d4bdf55410bf12b366c1576a26400d99bbf78e7"],["bt-e84da7102c12.bin",2097152,"e84da7102c1244bd97dafd7b3324d1debe6d0b675d1c4312db05305c388c9c80"],["bt-38a47fb17f28.bin",2097152,"38a47fb17f289c55b6d6d0c075d430589a5bdcea8f076eb44f0075b54fbd5915"],["bt-0ef6cf030bd4.bin",2097152,"0ef6cf030bd42e5fb11254fce97d8d5d6ac245d822a032319b2c40d768bdcd56"],["bt-05a1b044b901.bin",2097152,"05a1b044b90198cd8054072f2836b279ffe08978203b2362c81f94ccf0de0fdb"],["bt-d71b6a8b7f36.bin",2097152,"d71b6a8b7f36ec56e6184a68603fa03773c451c7f22a8386ba075557e2dcc1c6"],["bt-1d83cd0efccf.bin",2097152,"1d83cd0efccf9823bf69e0990b2073befbe52f8e8d80dbbc062e5376f51be994"],["bt-6de2e22756d2.bin",2097152,"6de2e22756d2d283a5a9f52098b5ebac3071da402ce698ba3b71aeb5d88f2da7"],["bt-7fb490e857d1.bin",2059766,"7fb490e857d12c1c179b4c993a34ee4732756b975ab2bf8caed419b59e0fc699"]]}
  const key=s=>(s.girl?'g':'b')+s.kit[0]
  const active=s=>key(s)==='bt'||!!kits[key(s)]
  let diagnostic80='',resume80=false
@@ -1117,47 +1118,48 @@ const Track36=(()=>{
   const a=globalThis.inflate76(new Uint8Array(await blob.arrayBuffer()))
   return a.buffer.slice(a.byteOffset,a.byteOffset+a.byteLength)
  }
-function unpack76(bytes,p,out,start,n,nv){
+function unpack76(bytes,p,out,start,n,nv,base=0){
  let high=0,prev=0
  for(let j=0;j<n;j++){
   let code=bytes[p++],x
   if(code===0)x=high
-  else if(code<=32){if(code>j)throw Error('index');x=out[start+j-code]}
+  else if(code<=32){if(code>j)throw Error('index');x=out[start+j-code]-base}
   else{
    let q=code-33
    if(code===255){let shift=0,u;do{if(shift>28)throw Error('index');u=bytes[p++];q+=(u&127)<<shift;shift+=7}while(u&128)}
    x=prev+((q>>>1)^-(q&1))
   }
   if(!(x>=0&&x<nv))throw Error('index')
-  high=Math.max(high,x+1);out[start+j]=prev=x
+  high=Math.max(high,x+1);out[start+j]=x+base;prev=x
  }
  return p
 }
- async function unpack(parts,transport){
+ async function unpack(parts,transport,dest=null,predict=true){
   const {nv,ni}=transport
   if(transport.headCount){
    const {n,m,headCount}=transport,H=1029101,T=1874356*3
    const patch=nv===n+H
-   const head=new Uint32Array(await unpack(parts.slice(0,headCount),{nv:H,ni:T}))
-   if(patch){
-    const edits=new Uint32Array(await inflateMesh76(parts.slice(-1)))
-    for(let j=0;j<edits.length;j+=2)head[2+edits[j]]=edits[j+1]
-   }
-   const body=new Uint32Array(await unpack(parts.slice(headCount,patch?-1:undefined),{nv:nv-H,ni:ni-T}))
+   // Decode into the final vertex and index ranges; no duplicate 55 MB head.
    const result=new Uint32Array(2+nv*8+ni)
    result.set([nv,ni])
+   await unpack(parts.slice(0,headCount),{nv:H,ni:T},{result,vertex:2+n*8,index:2+nv*8+m,base:n},predict)
+   parts.fill(null,0,headCount)
+   if(patch){
+    const edits=new Uint32Array(await inflateMesh76(parts.slice(-1)))
+    for(let j=0;j<edits.length;j+=2)result[2+n*8+edits[j]]=edits[j+1]
+   }
+   const body=new Uint32Array(await unpack(parts.slice(headCount,patch?-1:undefined),{nv:nv-H,ni:ni-T},null,false))
    result.set(body.subarray(2,2+n*8),2)
-   result.set(head.subarray(2,2+H*8),2+n*8)
+   
    result.set(body.subarray(2+n*8,2+(nv-H)*8+m),2+(n+H)*8)
-   const start=2+nv*8+m
-   for(let j=0;j<T;j++)result[start+j]=head[2+H*8+j]+n
+   
    for(let j=m;j<ni-T;j++)result[2+nv*8+T+j]=body[2+(nv-H)*8+j]+H
    return verified(result.buffer,transport.mesh)
   }
   const bytes=new Uint8Array(await inflateMesh76(parts))
   if(bytes.length<32*nv+ni)throw Error('模型数据不完整')
-  const out=new Uint32Array(2+8*nv+ni)
-  out[0]=nv;out[1]=ni
+  const out=dest?.result||new Uint32Array(2+8*nv+ni)
+  if(!dest){out[0]=nv;out[1]=ni}
   let p=0
   function plane(start,stride,n){
    let v=0
@@ -1168,11 +1170,25 @@ function unpack76(bytes,p,out,start,n,nv){
    }
    p+=4*n
   }
-  for(let i=0;i<8;i++)plane(2+i,8,nv)
-  if(unpack76(bytes,p,out,2+8*nv,ni,nv)!==bytes.length)throw Error("index")
+  const vertex=dest?.vertex??2
+  for(let i=0;i<8;i++){
+   if(i===5&&predict){
+    // Restore the exact Float32 bits with a signed residual and original sign.
+    const f=new Float32Array(out.buffer),one=new Float32Array(1),bits=new Uint32Array(one.buffer)
+    for(let t=0;t<nv;t++){
+     const j=p+t,a=bytes[j]|bytes[j+nv]<<8|bytes[j+2*nv]<<16|bytes[j+3*nv]<<24
+     const k=vertex+t*8,X=f[k+3],Y=f[k+4]
+     one[0]=Math.sqrt(Math.max(0,1-X*X-Y*Y))
+     out[k+5]=(bits[0]+((a>>>2)^-((a>>>1)&1)))|(a<<31)
+    }
+    p+=4*nv
+   }else plane(vertex+i,8,nv)
+   if(limited43&&(i===3||i===5||i===7)&&nv>500000)await new Promise(ok=>setTimeout(ok,0))
+  }
+  if(unpack76(bytes,p,out,dest?.index??(2+8*nv),ni,nv,dest?.base??0)!==bytes.length)throw Error("index")
   return transport.mesh?verified(out.buffer,transport.mesh):out.buffer
  }
- const stages={"bp": ["bp-1229a02ac35a.bin", 454898, "1229a02ac35a6aca2a7dd39e511278e49b2a3880f1e746f4ad5961cf0ad100ab"], "gt": ["gt-f065765ed712.bin", 480022, "f065765ed712fa17a814674c09570fdef9f3d336581c33db6e7709015c9847cf"], "gf": ["gf-592c82cd6611.bin", 473870, "592c82cd661115674e880d466dc03221414106440ee4edce69e6f1168422951b"], "gp": ["gp-64e9f02c9ee3.bin", 460960, "64e9f02c9ee367be438589841a19be69f5a97add7b8d042f5f3137a2e077d410"], "bf": ["bf-492ce0ad0727.bin", 983909, "492ce0ad0727a45d0d4f259b44d5a59aa70be71c569a04d19e1fbdf94178ab51"], "bt": ["bt-8e67f96afa08.bin", 1310602, "8e67f96afa088514506439c010bf0da912d6573d9e1f30a0c7de60300af98f2e"]}
+ const stages={"bp": ["bp-b9d5ae5f7355.bin", 378324, "b9d5ae5f7355c998f5cbafc1a718bfc68177136f5aee78e3542ac43fa25a0b08"], "gt": ["gt-eb37a50c01dd.bin", 409375, "eb37a50c01dd7fee7c7fa5bcffa0d740f8a25141a01884b7175062271603c691"], "gf": ["gf-2fb5b4549f5a.bin", 406592, "2fb5b4549f5a2631be0d1f4a93556f1ceef8dce0f84cde83189a0fab36ca8091"], "gp": ["gp-f8ae0f2a144e.bin", 387340, "f8ae0f2a144e723b6814b0c8525c50f6caecc88365702839e03bf565e909736d"], "bf": ["bf-fc1ac7e8032c.bin", 843318, "fc1ac7e8032c21eb6b642a3c04fe55b61c65ae65188ae23ff9d23eb343612b24"], "bt": ["bt-69cd1289e1d2.bin", 1065155, "69cd1289e1d250bfe7bbc021a3dfc70a1ba35f363cd5fdc2514670adb65b8cda"]}
  // Keep at most two active HTTP transfers across both halves and all selections.
  const resident41=new Map(), drafts=new Map(), jobs=new Map(), waiters=[]
  let busy=0
@@ -1208,7 +1224,7 @@ function unpack76(bytes,p,out,start,n,nv){
    if(pending.url!==url)pending.ctl.abort()
   }
   const ahead=pending?.url===url?pending:null
-  const cache=await store41(name===kits.bf.face[0]?'bf':kits.bt.parts.slice(0,kits.bt.headCount).some(p=>p[0]===name)?'bt':k)
+  const cache=await store41(name===kits.bf.face[0]?'bf':[...kits.bt.parts.slice(0,kits.bt.headCount),...legacy81.bt].some(p=>p[0]===name)?'bt':k)
   async function check(r){
    if(!r?.ok)throw Error(name)
    const buf=await r.arrayBuffer()
@@ -1221,7 +1237,7 @@ function unpack76(bytes,p,out,start,n,nv){
   }catch{}
   return scheduleIO(signal,async()=>{
    const routes=[url,url,url],began=performance.now()
-   const part=kits[k].parts.findIndex(p=>p[0]===name)+1
+   const part=kits[k].parts.findIndex(p=>p[0]===name)+1||(legacy81[k]||legacy81.bt).findIndex(p=>p[0]===name)+1
    const item=raw?'预览':part?'分片'+part:'贴图'
    let pos=0
    const bytes=new Uint8Array(size)
@@ -1316,7 +1332,22 @@ function unpack76(bytes,p,out,start,n,nv){
   return {bin,img:await image41(b.slice(end)),draft:true}
  }
  async function full41(k,signal,progress){
-  const m=kits[k],{parts,nv,ni,jpgBytes,jpg,mesh}=m
+  let m=kits[k],predict=true
+  // Reuse a complete V80 cache. Cold visitors only fetch the smaller encoding.
+  if(!cold41){
+   const id=m.headCount?'bt':k,prior=legacy81[id]
+   try{
+    const store=await store41(id)
+    if(store){
+     const names=new Set((await timeout41(store.keys(),650)).map(r=>r.url.split('/').pop()))
+     if(prior.every(p=>names.has(p[0]))&&!m.parts.slice(0,m.headCount||m.parts.length).every(p=>names.has(p[0]))){
+      m={...m,parts:m.headCount?[...prior,...m.parts.slice(m.headCount)]:prior,headCount:m.headCount?prior.length:0}
+      predict=false
+     }
+    }
+   }catch{}
+  }
+  const {parts,nv,ni,jpgBytes,jpg,mesh}=m
   const total=parts.reduce((s,p)=>s+p[1],jpgBytes)+(m.face?.[1]||0),loaded=[]
   const advance=(i,n)=>{loaded[i]=n;progress(loaded.reduce((s,x)=>s+x,0)/total)}
   async function geometry(){
@@ -1333,7 +1364,7 @@ function unpack76(bytes,p,out,start,n,nv){
    }
    await Promise.all(Array.from({length:Math.min(parts.length,slots78())},lane))
    const d56=performance.now()
-   const out=await timeout41(unpack(buffers,m),30000)
+   const out=await timeout41(unpack(buffers,m,null,predict),30000)
    record56("mesh",d56);return out
   }
   const [img,bin,face]=await Promise.all([read41(k,[m.image,jpgBytes,jpg],signal,n=>advance(parts.length,n)).then(image41),geometry(),
@@ -1406,5 +1437,5 @@ function unpack76(bytes,p,out,start,n,nv){
   let scale=portrait?1.47:.463
   return studio({yaw:angle,x:0,z:0,base:0,walk:0,run:0,phase:0,side:0,forward:1,look:0,jumping:0,seat:0},[scale*canvas.height/canvas.width,scale,portrait?3.41:2,0])
  }
- return {motion,load,renderer,suspend80,get diagnostic80(){return diagnostic80},get reduced(){return !!data?.reduced},select,fit,closeFit,rebind(){if(data)data={...data}},active,get ready(){return !!data&&!data.draft},get visible(){return !!data},get failed(){return failed}}
+ return {limited81:limited43,motion,load,renderer,suspend80,get diagnostic80(){return diagnostic80},get reduced(){return !!data?.reduced},select,fit,closeFit,rebind(){if(data)data={...data}},active,get ready(){return !!data&&!data.draft},get visible(){return !!data},get failed(){return failed}}
 })()
