@@ -673,6 +673,7 @@ const Track36=(()=>{
  const limited43=typeof navigator!=="undefined"&&(navigator.maxTouchPoints>0||navigator.deviceMemory<=4)
  let data,studio,mirror,failed=false,free43
  function closeFit(){
+  cancelStock82()
   if(limited43)free43?.()
  }
  const kits={"bp":{"nv":197792,"ni":1020000,"mesh":"ffd42267d2acb04074c105b63ed653e0867630a733e01f4293a8a34c92a247c4","image":"bp-dd1160307720.jpg","jpgBytes":2354973,"jpg":"dd11603077200be37aaa5fe8b561ed493ce79c4396c07507313b96533b5e3b89","parts":[["bp-0a1b5b243cb5.bin",2097152,"0a1b5b243cb5a23bdf7faf15c5143e20d4a7f713ebb4613056ca2e398230577a"],["bp-b10ceaa9a32f.bin",2097152,"b10ceaa9a32f1ca5ed7e1883b2651c5c9014fa34dbe826e220316faa376e4a02"],["bp-83e66e23e63e.bin",218671,"83e66e23e63e9d1a3ba97e3baaafba8ac87e6df96c7993c68625a6567793c0eb"]],"face":null},"gt":{"nv":206455,"ni":1020000,"mesh":"f79c0773a93d6363c994b089f84e6e30111d25b30304d35a1e80beebbd120917","image":"gt-f13c502bd121.jpg","jpgBytes":2999349,"jpg":"f13c502bd121548814d1f95f0eaa4ddd5d493a808f3fed87d0fad337daed374a","parts":[["gt-c94f62d413a3.bin",2097152,"c94f62d413a3e9b82a2a3edfa14e8981a1fe6ef762329fd832206c53804b1bae"],["gt-89ad46b46fdf.bin",2097152,"89ad46b46fdf698b587d00fe0a98eee592ee341a20b4757052d0bb5fd599246c"],["gt-987d345342ff.bin",453258,"987d345342ff257695b475b23becd708f7516d33991d8cb450dd0d8509b27c07"]],"face":null},"gf":{"nv":215411,"ni":1020000,"mesh":"d845740c600d5c54ff28d48fec68bdf51987fffeb6f31bae07c4c4a8a6ea5b0b","image":"gf-5f33e25e52d3.jpg","jpgBytes":2257143,"jpg":"5f33e25e52d374fad42071a4caf08812a87588da6d257409c4f0a739ce1a60f3","parts":[["gf-a962960cbffc.bin",2097152,"a962960cbffce23987beb15ada1dac9836e871554e376ceab0e0f6348fbf195b"],["gf-589f47aa416a.bin",2097152,"589f47aa416ac635a51ba7a16ca72cccf95c8c27b3aabb56326abea711684a47"],["gf-9b34ff4ead21.bin",635319,"9b34ff4ead216bc1f9a92d69d6238e7f9f8b8b1e2f1f78d43edbcdf49abf95c5"]],"face":null},"gp":{"nv":1032780,"ni":5995362,"mesh":"5051a5fa28ea6ad028550e23305432b9454dd6c69425f37f5c29af6e1f537d48","image":"gp-43971b52d4e9.webp","jpgBytes":6472070,"jpg":"43971b52d4e987b44a2ddf221ac94619f0d6a78350dd552b0795c289705d04b3","parts":[["gp-e9f110c44f4a.bin",2097152,"e9f110c44f4a84408b55534a17ad70a3ad48fb6bfa95e84c443d66f671136353"],["gp-25767c9ac3a7.bin",2097152,"25767c9ac3a74ac6588a2a6ebc66f0057077c941e98a8bebe49a5693f1844585"],["gp-d91256e31aa3.bin",2097152,"d91256e31aa33d16bdba6b5c6ffd87db5141525ae04d45d4d3ac32597e786d59"],["gp-d58c3c7b1460.bin",2097152,"d58c3c7b1460e0e8dc7b066cc6120c1fe0877a362407181ef6c5704fa88e7cb4"],["gp-c8f1e48d2d6d.bin",2097152,"c8f1e48d2d6d3bbbd577f2ebec44d0fe0c2886495840ce5f5542f12fe238b384"],["gp-2414010f8468.bin",2097152,"2414010f8468fb57d70c9a3c2a3d831cdfc5d7057133379277702bba38a8b5ea"],["gp-4595f5a3fc0f.bin",2097152,"4595f5a3fc0f2b5ddfad5c05a9f6f6cd19ad31b76e736a670f101211718676b4"],["gp-abf79fb07f3a.bin",2097152,"abf79fb07f3aeba2627a434a98ca91f10b639c98c2ffdb706112f25411e2fd85"],["gp-6444a62b2d1c.bin",2097152,"6444a62b2d1c035e2e5535a679dcab2899789c9230a6764bf707aad8dce332ab"],["gp-8432a3441615.bin",2097152,"8432a3441615a37ab828a88ebacbf376762bb75abfd160b593319809aa30b60b"],["gp-8602dfa3b76a.bin",2097152,"8602dfa3b76ad78c2a42ffdaf7077bb2469b7d60cd3df52b6088c4c7d59f3ab5"],["gp-ed42fb7c94cf.bin",1832847,"ed42fb7c94cfb29ac15825a4a2e2423d1f11b5b2d0b381fd0e78b53a1a495334"]],"face":null},"bf":{"nv":1166495,"ni":6206811,"mesh":"074fdb62c412e7899510f01bfd2cc4fdbf428d52d1461e9e347752b20d4fa446","image":"bf-e536cafd84ff.webp","jpgBytes":6119000,"jpg":"e536cafd84ff6bf499f49203860cab4d728f8da63075743863a045d50717c077","parts":[["bt-fb48ccdeb14e.bin",2097152,"fb48ccdeb14e72d10b200362ea2074981c6adb361942f4a0fb5c003e24934778"],["bt-9f639b361bda.bin",2097152,"9f639b361bda2dde6f15da696a7429496071566d03326347bdbbe88a2db52f24"],["bt-d0e3b445c982.bin",2097152,"d0e3b445c982c396ccdac237f200670b186cfe7ea0aaccc1fc29ab8cf9e28f14"],["bt-d0ad936d5309.bin",2097152,"d0ad936d5309f9870d559b8015376e1faf3347a00ddb7d43a17f8c46be462573"],["bt-8ed26a56cd56.bin",2097152,"8ed26a56cd569295f4015e334d4bdf55410bf12b366c1576a26400d99bbf78e7"],["bt-e84da7102c12.bin",2097152,"e84da7102c1244bd97dafd7b3324d1debe6d0b675d1c4312db05305c388c9c80"],["bt-68fb1157c01b.bin",2097152,"68fb1157c01b4fb0ae9bf52d4a0aaab09b043481fd9340c37ff169fa4a23eb37"],["bt-975a39887ae7.bin",2097152,"975a39887ae7d08c482558949ace0f5b531617fa132d4f84880c4ee1ab960ede"],["bt-cf4853bf661a.bin",2097152,"cf4853bf661ac744b88a13bd7a542f67a6a4e93e4629c10189825ececff15843"],["bt-f9fff2141bad.bin",2097152,"f9fff2141bad3ed5aa15ec9194692f1549e61c9dc1048ec61e82153a1e762a86"],["bt-7a08ae08c70b.bin",2097152,"7a08ae08c70bd20e15822c7bf2e16cedfa0277218e0baf3ffb75ad99d86282f8"],["bt-a1fec62a6c31.bin",1663577,"a1fec62a6c315670c9fd9985370cbc45f595317b69956f55f62c490c6a9efc3b"],["bf-2356e045c6dc.bin",2097152,"2356e045c6dcd7b5e2c214657d21295694fb89620e3afe3e801b25acbaab994a"],["bf-313da150a3fa.bin",1119109,"313da150a3faf252e7dab01d0df69ad895b47bf9aa442df05b70b15dc29665a1"],["bf-97d58c841c96.bin",1949316,"97d58c841c96d9eac74c68a1d7c1e98b7b0408116ef689a184178af9fc3ca0a2"]],"face":["bf-c92b8da60d29.webp",6744292,"c92b8da60d29d8b63f7ac37d610ec0b257e5bb96f3fc41d4f0883a123f99e0e7"],"n":137394,"m":583743,"headCount":12},"bt":{"nv":1223646,"ni":6667821,"mesh":"084b3eac88583d1e7d053a7de1340405af706ded01189a6c6b77de6ff18d0e60","image":"bt-a17fb12aca91.webp","jpgBytes":6259422,"jpg":"a17fb12aca916efaa7642312975f0d02d9a87295d1e8733f522c9f98d0ab0381","parts":[["bt-fb48ccdeb14e.bin",2097152,"fb48ccdeb14e72d10b200362ea2074981c6adb361942f4a0fb5c003e24934778"],["bt-9f639b361bda.bin",2097152,"9f639b361bda2dde6f15da696a7429496071566d03326347bdbbe88a2db52f24"],["bt-d0e3b445c982.bin",2097152,"d0e3b445c982c396ccdac237f200670b186cfe7ea0aaccc1fc29ab8cf9e28f14"],["bt-d0ad936d5309.bin",2097152,"d0ad936d5309f9870d559b8015376e1faf3347a00ddb7d43a17f8c46be462573"],["bt-8ed26a56cd56.bin",2097152,"8ed26a56cd569295f4015e334d4bdf55410bf12b366c1576a26400d99bbf78e7"],["bt-e84da7102c12.bin",2097152,"e84da7102c1244bd97dafd7b3324d1debe6d0b675d1c4312db05305c388c9c80"],["bt-68fb1157c01b.bin",2097152,"68fb1157c01b4fb0ae9bf52d4a0aaab09b043481fd9340c37ff169fa4a23eb37"],["bt-975a39887ae7.bin",2097152,"975a39887ae7d08c482558949ace0f5b531617fa132d4f84880c4ee1ab960ede"],["bt-cf4853bf661a.bin",2097152,"cf4853bf661ac744b88a13bd7a542f67a6a4e93e4629c10189825ececff15843"],["bt-f9fff2141bad.bin",2097152,"f9fff2141bad3ed5aa15ec9194692f1549e61c9dc1048ec61e82153a1e762a86"],["bt-7a08ae08c70b.bin",2097152,"7a08ae08c70bd20e15822c7bf2e16cedfa0277218e0baf3ffb75ad99d86282f8"],["bt-a1fec62a6c31.bin",1663577,"a1fec62a6c315670c9fd9985370cbc45f595317b69956f55f62c490c6a9efc3b"],["bt-7e9a1146dc40.bin",2097152,"7e9a1146dc40905f33a6d5eeb989b5e1494e8f014994850a016a117ccc4dff86"],["bt-1d974008a86e.bin",2097152,"1d974008a86e88402ef3b19492b74eb2ef6e5603b244a7000187565e69510623"],["bt-f53dea12a9a6.bin",1327630,"f53dea12a9a6fbb5d357dca9890f379252e867cbe01fbed924f203abb527becd"]],"face":["bf-c92b8da60d29.webp",6744292,"c92b8da60d29d8b63f7ac37d610ec0b257e5bb96f3fc41d4f0883a123f99e0e7"],"n":191505,"m":1027473,"headCount":12}}
@@ -684,6 +685,7 @@ const Track36=(()=>{
  // Invalidate callbacks before aborting outstanding requests. Keep decoded
  // assets and verified cache entries for the restored renderer.
  function suspend80(){
+  cancelStock82()
   generation++;stop41('');resume80=true
   globalThis.early44?.ctl.abort();delete globalThis.early44
   studio=free43=mirror=null
@@ -693,6 +695,7 @@ const Track36=(()=>{
  function select(s){
   const next=key(s)
   if(selected===next)return
+  cancelStock82()
   stop41(next);resume80=false;diagnostic80="";if(detail56)globalThis.trace56=[];selected=next;generation++;failed=false;data=resident41.get(next)||drafts.get(next)||null
  }
  // Model axes: +Z forward, +X character left, Y measured from soles.
@@ -1032,6 +1035,7 @@ const Track36=(()=>{
     }
     upload62(texture,data.img)
     record56(data.draft?"previewGPU":reduced76?"compatGPU":"hdGPU",begin56)
+    if(data.draft&&globalThis.preview82&&!globalThis.preview82.gpu)globalThis.preview82.gpu=performance.now()-begin56
     count=ni;resident=data;render43.reduced=reduced76
 
    }
@@ -1189,7 +1193,8 @@ function unpack76(bytes,p,out,start,n,nv,base=0){
   if(unpack76(bytes,p,out,dest?.index??(2+8*nv),ni,nv,dest?.base??0)!==bytes.length)throw Error("index")
   return transport.mesh?verified(out.buffer,transport.mesh):out.buffer
  }
- const stages={"bp": ["bp-b9d5ae5f7355.bin", 378324, "b9d5ae5f7355c998f5cbafc1a718bfc68177136f5aee78e3542ac43fa25a0b08"], "gt": ["gt-eb37a50c01dd.bin", 409375, "eb37a50c01dd7fee7c7fa5bcffa0d740f8a25141a01884b7175062271603c691"], "gf": ["gf-2fb5b4549f5a.bin", 406592, "2fb5b4549f5a2631be0d1f4a93556f1ceef8dce0f84cde83189a0fab36ca8091"], "gp": ["gp-f8ae0f2a144e.bin", 387340, "f8ae0f2a144e723b6814b0c8525c50f6caecc88365702839e03bf565e909736d"], "bf": ["bf-fc1ac7e8032c.bin", 843318, "fc1ac7e8032c21eb6b642a3c04fe55b61c65ae65188ae23ff9d23eb343612b24"], "bt": ["bt-69cd1289e1d2.bin", 1065155, "69cd1289e1d250bfe7bbc021a3dfc70a1ba35f363cd5fdc2514670adb65b8cda"]}
+ const draft81={"bp":["bp-b9d5ae5f7355.bin",378324,"b9d5ae5f7355c998f5cbafc1a718bfc68177136f5aee78e3542ac43fa25a0b08"],"gt":["gt-eb37a50c01dd.bin",409375,"eb37a50c01dd7fee7c7fa5bcffa0d740f8a25141a01884b7175062271603c691"],"gf":["gf-2fb5b4549f5a.bin",406592,"2fb5b4549f5a2631be0d1f4a93556f1ceef8dce0f84cde83189a0fab36ca8091"],"gp":["gp-f8ae0f2a144e.bin",387340,"f8ae0f2a144e723b6814b0c8525c50f6caecc88365702839e03bf565e909736d"],"bf":["bf-fc1ac7e8032c.bin",843318,"fc1ac7e8032c21eb6b642a3c04fe55b61c65ae65188ae23ff9d23eb343612b24"],"bt":["bt-69cd1289e1d2.bin",1065155,"69cd1289e1d250bfe7bbc021a3dfc70a1ba35f363cd5fdc2514670adb65b8cda"]}
+ const stages={"bt":["bt-eb1591ac1a21.bin",609428,"eb1591ac1a2146f270e24bdd2ca22d0073f0a4ab6d0b153d868d8606ffa76d93"],"bf":["bf-fa7995252319.bin",373795,"fa799525231915dfb2afc51d384e8c3daae85929a2387bdc899e80e4d6eb2fee"],"gp":["gp-449d4ef8b11f.bin",180816,"449d4ef8b11f91f448fe992da7c3414ba6f0e86c329d7be1bbd6da57fa4907e7"],"gf":["gf-f0d44990a993.bin",185293,"f0d44990a993401d9205b42b0c21e382798b04e44689d1984b1cfa5f0464075d"],"gt":["gt-c962bd19ba14.bin",187394,"c962bd19ba148858ceed2ba17b2b3361a9cd284b741aff884bac4854e3aa9972"],"bp":["bp-27ec576a0398.bin",172198,"27ec576a039899d2fb653476614c6cb4b320b3e462909d663d5addb32b2bd118"]}
  // Keep at most two active HTTP transfers across both halves and all selections.
  const resident41=new Map(), drafts=new Map(), jobs=new Map(), waiters=[]
  let busy=0
@@ -1203,6 +1208,7 @@ function unpack76(bytes,p,out,start,n,nv,base=0){
   return limited43?3:4
  }
  function pump(){
+  if(stocking82)return
   const limit=slots78()
   while(busy<limit&&waiters.length){
    const j=waiters.shift()
@@ -1211,13 +1217,15 @@ function unpack76(bytes,p,out,start,n,nv,base=0){
    j.fn().then(j.resolve,j.reject).finally(()=>{busy--;pump()})
   }
  }
- function scheduleIO(signal,fn){
+ function scheduleIO(signal,fn,front=false){
+  if(signal.aborted)return Promise.reject(Error("已切换"))
+  if(front)return fn()
   return new Promise((resolve,reject)=>{waiters.push({signal,fn,resolve,reject});pump()})
  }
  const detail56=typeof location!=='undefined'&&new URLSearchParams(location.search).has('trace')
  const record56=(id,t)=>{if(detail56)(globalThis.trace56??=[]).push(id+':'+Math.round(t)+'+'+Math.round(performance.now()-t))}
  const cold41=typeof location!=='undefined'&&new URLSearchParams(location.search).get('timing')==='cold'
- async function read41(k,entry,signal,progress,raw=false){
+ async function read41(k,entry,signal,progress,raw=false,stat=null){
   const [name,size,hash]=entry,url='./'+name
   const pending=globalThis.early44
   if(pending){
@@ -1225,6 +1233,11 @@ function unpack76(bytes,p,out,start,n,nv,base=0){
    if(pending.url!==url)pending.ctl.abort()
   }
   const ahead=pending?.url===url?pending:null
+  if(ahead)signal.addEventListener('abort',()=>ahead.ctl.abort(),{once:true})
+  if(raw&&!cold41&&stock82.has(k)){
+   if(stat)stat.cache=true
+   ahead?.ctl.abort();progress(size);return stock82.get(k)
+  }
   const cache=await store41(name===kits.bf.face[0]?'bf':[...kits.bt.parts.slice(0,kits.bt.headCount),...legacy81.bt].some(p=>p[0]===name)?'bt':k)
   async function check(r){
    if(!r?.ok)throw Error(name)
@@ -1238,6 +1251,12 @@ function unpack76(bytes,p,out,start,n,nv,base=0){
     if(hit||!raw)return check(hit)
     // V80 has the same ordered triangles, attributes and texture in a different packing.
     // An upgrade should not wait for a replacement preview before using cached HD.
+    const [prevName,prevSize,prevHash]=draft81[k]
+    const cached=await cache.match('./'+prevName)
+    if(cached?.ok&&globalThis.crypto?.subtle){
+     const b=await cached.arrayBuffer()
+     if(b.byteLength===prevSize)return verified(b,prevHash)
+    }
     const [oldName,oldSize,oldHash]=previousDraft81[k]
     const prior=await cache.match('./'+oldName)
     if(!prior?.ok||!globalThis.crypto?.subtle)throw Error('cache miss')
@@ -1245,7 +1264,7 @@ function unpack76(bytes,p,out,start,n,nv,base=0){
     if(bytes.byteLength!==oldSize)throw Error('cache size')
     return verified(bytes,oldHash)
    })(),1000)
-   ahead?.ctl.abort();progress(size);return buf
+   ahead?.ctl.abort();if(stat)stat.cache=true;progress(size);return buf
   }catch{}
   return scheduleIO(signal,async()=>{
    const routes=[url,url,url],began=performance.now()
@@ -1260,8 +1279,10 @@ function unpack76(bytes,p,out,start,n,nv,base=0){
     let stage='响应头',code=0
     try{
      const t56=i===0&&ahead?.start||performance.now()
-     let r=await timeout41(i===0&&ahead?ahead.response:fetch(routes[i],{headers:pos?{Range:'bytes='+pos+'-'}:{},priority:raw?'high':'auto',cache:i||cold41?'reload':'force-cache',credentials:'omit',referrerPolicy:'no-referrer',signal:ctl.signal}),Math.min(60000,15000+size/200+(raw?0:i*9000)))
+     if(stat)Object.assign(stat,{start:t56,attempt:i+1,url,headers:0})
+     let r=await timeout41(i===0&&ahead?ahead.response:fetch(routes[i],{headers:pos?{Range:'bytes='+pos+'-'}:{},priority:raw?'high':'low',cache:i||cold41?'reload':'force-cache',credentials:'omit',referrerPolicy:'no-referrer',signal:ctl.signal}),Math.min(60000,15000+size/200+(raw?0:i*9000)))
      const headers56=i===0&&ahead?.headers||performance.now()
+     if(stat)stat.headers=headers56
      code=r?.status||0
      if(!r?.ok)throw Error('资源请求失败')
      stage='传输'
@@ -1277,6 +1298,7 @@ function unpack76(bytes,p,out,start,n,nv,base=0){
        buf.set(value,pos);pos+=value.length;progress(pos)
       }
       if(pos!==size)throw Error('资源不完整')
+      if(stat)stat.end=performance.now()
       stage='校验'
       await timeout41(verified(buf.buffer,hash),45000)
       result44=buf.buffer
@@ -1284,6 +1306,7 @@ function unpack76(bytes,p,out,start,n,nv,base=0){
      record56(name.slice(0,7)+"."+i+"@"+Math.round(headers56-t56),t56)
      const buf=result44
      progress(size)
+     if(signal.aborted)throw Error('已切换')
      if(cache)try{cache.put(url,new Response(buf)).catch(()=>{})}catch{}
      return buf
     }catch(e){
@@ -1303,7 +1326,7 @@ function unpack76(bytes,p,out,start,n,nv,base=0){
      }
     }finally{signal.removeEventListener('abort',abort)}
    }
-  })
+  },raw)
  }
  async function timeout41(p,ms){
   let timer
@@ -1325,8 +1348,68 @@ function unpack76(bytes,p,out,start,n,nv,base=0){
    return img
   }finally{record56("jpeg",jpeg56);URL.revokeObjectURL(src)}
  }
+ // Opt-in only. Keep compressed previews, never six decoded HD models.
+ const stock82=new Map()
+ let stocking82
+ function cancelStock82(){
+  if(stocking82){stocking82.abort();stocking82=null;pump()}
+ }
+ async function prepare82(button){
+  if(stocking82){cancelStock82();button.textContent='预存已暂停 · 继续';return}
+  if(!globalThis.crypto?.subtle){button.textContent='当前浏览器不支持预存';return}
+  if(!data){button.textContent='当前人物显示后再点';return}
+  const ctl=stocking82=new AbortController()
+  const choices=Object.keys(stages).filter(k=>k!==selected&&!drafts.has(k)&&!resident41.has(k)&&!stock82.has(k)).sort((a,b)=>stages[a][1]-stages[b][1])
+  let left=choices.length,errors=0
+  function report(){button.textContent='预存 '+(6-left-errors)+'/6 · 点击暂停'}
+  report()
+  async function lane(){
+   while(choices.length&&!ctl.signal.aborted){
+    const k=choices.shift(),e=stages[k],storage=await store41(k)
+    if(ctl.signal.aborted)return
+    const child=new AbortController(),stop=()=>child.abort()
+    ctl.signal.addEventListener('abort',stop,{once:true})
+    const timer=setTimeout(stop,85000)
+    try{
+     let bytes
+     if(storage)try{
+      for(const [name,len,hash] of [e,draft81[k],previousDraft81[k]]){
+       const match=await timeout41(storage.match('./'+name),750)
+       if(!match?.ok)continue
+       const b=await timeout41(match.arrayBuffer(),1200)
+       if(b.byteLength===len){bytes=await verified(b,hash);break}
+      }
+     }catch{}
+     if(!bytes){
+      const u='./'+e[0]
+      const r=await fetch(u,{signal:child.signal,priority:'high',credentials:'omit',referrerPolicy:'no-referrer',cache:'force-cache'})
+      if(!r.ok)throw Error('preview')
+      const b=await r.arrayBuffer()
+      if(b.byteLength!==e[1])throw Error('size')
+      bytes=await verified(b,e[2])
+      if(storage)try{storage.put(u,new Response(bytes)).catch(()=>{})}catch{}
+     }
+     stock82.set(k,bytes)
+    }catch{errors++}
+    finally{clearTimeout(timer);ctl.signal.removeEventListener('abort',stop)}
+    if(ctl.signal.aborted)return
+    left--;report()
+   }
+  }
+  await Promise.all([lane(),lane(),lane()])
+  if(ctl.signal.aborted){
+   if(!stocking82)button.textContent='预存已暂停 · 继续'
+   return
+  }
+  stocking82=null;pump()
+  button.textContent=errors?'还有 '+errors+' 套 · 点此重试':'六套预览已就绪'
+ }
  async function first41(k,signal,progress){
-  const e=stages[k],compressed=await read41(k,e,signal,n=>progress(n/e[1]),true)
+  const stat={k,entered:performance.now()}
+  globalThis.preview82=stat
+  const e=stages[k],compressed=await read41(k,e,signal,n=>progress(n/e[1]),true,stat)
+  stat.decode=performance.now()
+  if(signal.aborted)throw Error('已切换')
   const b=await timeout41(inflateMesh76([compressed]),12000)
   const [nv,ni]=new Uint32Array(b,0,2),u=new Uint8Array(b)
   const bin=new ArrayBuffer(8+32*nv+4*ni)
@@ -1341,7 +1424,9 @@ function unpack76(bytes,p,out,start,n,nv,base=0){
    }
   }
   const end=unpack76(u,8+16*nv,new Uint32Array(bin),2+nv*8,ni,nv)
-  return {bin,img:await image41(b.slice(end)),draft:true}
+  const img=await image41(b.slice(end))
+  stat.ready=performance.now()
+  return {bin,img,draft:true}
  }
  async function full41(k,signal,progress){
   let m=kits[k],predict=true
@@ -1397,7 +1482,7 @@ function unpack76(bytes,p,out,start,n,nv,base=0){
   j.promise=(fast?first41:full41)(k,j.ctl.signal,n=>{j.n=n;j.cb(n)}).then(result=>{
    if(!j.ctl.signal.aborted){
     cache.set(k,result)
-    if(fast&&cache.size>2)cache.delete(cache.keys().next().value)
+    if(fast&&cache.size>6)cache.delete(cache.keys().next().value)
     if(!fast&&cache.size>(limited43?1:3))for(const old of cache.keys())if(!required41(selected).includes(old)){cache.delete(old);break}
    }
    return result
@@ -1406,6 +1491,7 @@ function unpack76(bytes,p,out,start,n,nv,base=0){
  }
  async function load(done,progress=()=>{}){
   failed=false
+  globalThis.preview82={k:selected,cache:true,memory:true}
   const ticket=++generation,keys=required41(selected),started=performance.now()
   diagnostic80=''
   // Only publish a verified, complete mesh. A partial outfit never enters the renderer.
@@ -1424,6 +1510,12 @@ function unpack76(bytes,p,out,start,n,nv,base=0){
    try{await pair(true)}catch(e){if(ticket===generation)console.warn(e)}
   }
   if(ticket!==generation)return
+  // When inspecting outfits on a slow link, give a second selection time to cancel.
+  const stat=globalThis.preview82
+  if(stat?.ready&&stat.ready-stat.entered>3200&&globalThis.document?.querySelector?.('#closet')?.open){
+   await new Promise(ok=>setTimeout(ok,1300))
+   if(ticket!==generation)return
+  }
   try{await pair(false)}catch(e){if(ticket===generation){failed=true;resume80=true
    diagnostic80=e.summary80||selected+' 资源处理失败 · '+((performance.now()-started)/1000).toFixed(1)+'秒'
    console.warn(diagnostic80)}}
@@ -1449,5 +1541,5 @@ function unpack76(bytes,p,out,start,n,nv,base=0){
   let scale=portrait?1.47:.463
   return studio({yaw:angle,x:0,z:0,base:0,walk:0,run:0,phase:0,side:0,forward:1,look:0,jumping:0,seat:0},[scale*canvas.height/canvas.width,scale,portrait?3.41:2,0])
  }
- return {limited81:limited43,motion,load,renderer,suspend80,get diagnostic80(){return diagnostic80},get reduced(){return !!data?.reduced},select,fit,closeFit,rebind(){if(data)data={...data}},active,get ready(){return !!data&&!data.draft},get visible(){return !!data},get failed(){return failed}}
+ return {prepare82,limited81:limited43,motion,load,renderer,suspend80,get diagnostic80(){return diagnostic80},get reduced(){return !!data?.reduced},select,fit,closeFit,rebind(){if(data)data={...data}},active,get ready(){return !!data&&!data.draft},get visible(){return !!data},get failed(){return failed}}
 })()

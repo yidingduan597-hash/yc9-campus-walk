@@ -3216,10 +3216,17 @@ function restoreCollision(maps,data){
  if(!cacheMatches(data)||data.maps?.length!==maps.length)return false;
  try{
   for(let f=0;f<maps.length;f++){
-   const map=maps[f],bytes=atob(data.maps[f]);let i=0,end=0;
+   const map=maps[f],bytes=data.rows82?data.maps[f]:atob(data.maps[f]);let i=0,end=0;
+   const codes=new Int16Array(128).fill(-1)
+   for(let t=0;t<64;t++)codes['ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'.charCodeAt(t)]=t
    function number(){
     let v=0,shift=0;
     do{if(i>=bytes.length||shift>28)throw Error('Invalid collision cache');
+     if(data.rows82){
+      const digit=codes[bytes.charCodeAt(i++)]
+      if(!(digit>=0))throw Error('Invalid collision cache')
+      v+=(digit&31)*2**shift;if(digit<32)return v;shift+=5;continue
+     }
      const b=bytes.charCodeAt(i++);v+=(b&127)*2**shift;shift+=7;if(b<128)return v;
     }while(true)
    }
@@ -3228,6 +3235,7 @@ function restoreCollision(maps,data){
     if(!len||start<0||end>map.length)throw Error('Invalid collision cache bounds');
     map.fill(1,start,end);
    }
+   if(data.rows82)for(let j=2600;j<map.length;j++)map[j]^=map[j-2600]
   }
   return true;
  }catch(e){for(const map of maps)map.fill(0);console.warn('Collision cache unavailable; rebuilding.',e);return false}
@@ -3644,6 +3652,25 @@ function textureIssue43(){
  status80('人物绘制失败 · 点击重试')
 }
 let loadingTrack=false,onlineRetry80=true
+function timing82(){
+ const fmt=t=>Number.isFinite(t)&&t>=0?(t/1000).toFixed(2)+'s':'—'
+ const lines=[],perf=performance,nav=perf.getEntriesByType?.('navigation')?.[0],boot=globalThis.boot82
+ if(!switchClock&&nav&&boot){
+  lines.push('网页 · 等首字节 '+fmt(nav.responseStart||NaN)+'  下载 '+fmt(nav.responseEnd-nav.responseStart))
+  lines.push('脚本准备 '+fmt(boot.script-nav.responseEnd)+'  构建 '+fmt(boot.built-boot.script))
+ }
+ const a=globalThis.preview82
+ if(a?.cache)lines.push('预览 · '+(a.memory?'已在内存':'本机缓存'))
+ else if(a?.headers){
+  const row=perf.getEntriesByName?.(new URL(a.url,location.href).href)?.filter(r=>r.startTime>=a.start-5).pop()
+  const detailed=row?.requestStart>0&&row.responseStart>=row.requestStart&&Math.abs(row.responseStart-a.headers)<300
+  const wait=detailed?row.requestStart-a.start:NaN,ttfb=detailed?row.responseStart-row.requestStart:a.headers-a.start
+  lines.push('预览 · '+(detailed?'排队/连接 '+fmt(Math.max(0,wait))+'  响应 ':'等响应(含连接) ')+fmt(ttfb)+'  下载 '+fmt(detailed?row.responseEnd-row.responseStart:(a.end||a.decode)-a.headers))
+  const gap=a.decode-(detailed?row.responseEnd:a.end)
+  lines.push((gap>100?'待读 '+fmt(gap)+'  ':'')+'解码 '+fmt(a.ready-a.decode)+'  GPU提交 '+fmt(a.gpu)+'  第'+a.attempt+'次')
+ }
+ return lines.length?'\n'+lines.join('\n'):''
+}
 const times38={}
 const diagnostics81=typeof location!=='undefined'&&new URLSearchParams(location.search).get('diag')==='1'
 let switchClock=0
@@ -3663,7 +3690,7 @@ function stamp38(key){
  if(Track36.ready&&globalThis.trace56?.length)times38.trace=globalThis.trace56.join(' ')
  const el=$('#timing38')
  el.hidden=false
- el.textContent='v81 '+((student.girl?'g':'b')+student.kit[0])+(switchClock?' 换装':'')+' · '+Object.entries(times38).map(([k,v])=>k+' '+v).join(' · ')
+ el.textContent='v82 '+((student.girl?'g':'b')+student.kit[0])+(switchClock?' 换装':'')+' · '+Object.entries(times38).map(([k,v])=>k+' '+v).join(' · ')+(diagnostics81?timing82():'')
 }
 let selectedKit=''
 function status80(message,percent=0){
@@ -3763,6 +3790,7 @@ function showOutfit(){
 $('#switchView').onclick=switchView
 outfitDialog.onclose=()=>{Track36.closeFit();schedule()}
 $('#dress').onclick=showOutfit
+$('#stock82').onclick=()=>Track36.prepare82($('#stock82'))
 $('#outfitDone').onclick=()=>{outfitDialog.close();window.yc9Check?.()}
 $('#boy').onclick=()=>changeStudent({girl:false})
 $('#girl').onclick=()=>changeStudent({girl:true})
