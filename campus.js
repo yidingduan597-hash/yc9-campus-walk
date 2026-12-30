@@ -14,7 +14,7 @@ const sin=Math.sin,cos=Math.cos,P=Math.PI*2,cream='#f9eed6',brick='#bb6750',blue
 const floors=[.24,9.2,17.2,25.2,33.2],benchRows=[479,515,551,587,623,659,695]
 const nearest=(v,arr)=>arr.reduce((p,h)=>Math.abs(v-h)<Math.abs(v-p)?h:p)
 
-let V=new Float32Array(14400000),groups=[],seed=113,used=0;V.push=function(...p){this.set(p,used);used+=p.length}
+let V=new Float32Array(10000000),groups=[],seed=113,used=0;V.push=function(...p){this.set(p,used);used+=p.length}
 function rnd(){seed=seed*16807%2147483647;return seed/2147483647}
 const rectangles={"glass":[2,2,380,508],"sky":[386,2,764,316],"middle":[1154,2,380,252],"copper":[1538,2,508,252],"slats":[1154,258,380,124],"art":[1538,258,508,188],"lab":[1154,386,380,188],"dorm":[1538,450,508,188],"gardens":[386,322,764,252],"city":[2,578,1148,252],"roof":[1154,578,380,252],"steel":[1538,642,508,188],"leaves":[2,834,508,252],"pale":[514,834,380,252],"clock":[898,834,188,188],"brick":[1090,834,444,252],"gym":[1538,834,508,252]};
 const texFaces=[null],hallNames=['敬业楼','笃学楼','砺志楼','修德楼']
@@ -56,7 +56,10 @@ function globe(x,y,z,r,k,n=18,h=r){
 
 
 function group(name){groups.push({name,start:used/4})}
-function tri(a,b,c,k,s=1){let h=parseInt(k.slice(1),16),col=Math.min(255,(h>>16)*s)|Math.min(255,(h>>8&255)*s)<<8|Math.min(255,(h&255)*s)<<16;V.push(...a,col,...b,col,...c,col)}
+function tri(a,b,c,k,s=1){let h=parseInt(k.slice(1),16),col=Math.min(255,(h>>16)*s)|Math.min(255,(h>>8&255)*s)<<8|Math.min(255,(h&255)*s)<<16;if(used+12>V.length)throw Error("mesh capacity")
+ V[used++]=a[0];V[used++]=a[1];V[used++]=a[2];V[used++]=col;
+V[used++]=b[0];V[used++]=b[1];V[used++]=b[2];V[used++]=col;
+V[used++]=c[0];V[used++]=c[1];V[used++]=c[2];V[used++]=col;}
 function quad(a,b,c,d,k,s){tri(a,b,c,k,s);tri(a,c,d,k,s)}
 function box(x,z,w,d,y,h,k){
 let a=x-w/2,b=x+w/2,l=z-d/2,r=z+d/2,t=y+h;
@@ -1565,7 +1568,7 @@ seed=old
  seed=prev
 }
 
-V=V.subarray(0,used);if(!V.every(Number.isFinite))throw Error("Invalid mesh")
+V=V.subarray(0,used);for(let i=0;i<V.length;i++)if(!Number.isFinite(V[i]))throw Error("Invalid mesh")
 
 
 
@@ -3045,6 +3048,8 @@ function paint(save=false){
  $('.hint').style.visibility=looking||walking&&student.third?'hidden':''
  return withCamera(()=>drawScene(save))}
 function drawScene(save=false){
+ // The dialog owns the foreground renderer on touch devices.
+ if(!save&&!firstDraw&&gpu&&outfitDialog.open&&Track36.limited81)return
  if(!save){let bottom=(Math.max(44,nav.clientHeight||44)+37)+'px';if($('.hint').style.bottom!==bottom)$('.hint').style.bottom=bottom}
  const sc=firstDraw&&!save?Math.min(renderScale(save),(gpu?1280:640)/Math.max(innerWidth,innerHeight,1)):renderScale(save);
  let w=Math.round(innerWidth*sc),h=Math.round(innerHeight*sc)
@@ -3532,6 +3537,7 @@ function advance(dt){
   else if(forward||side)transfer78=Math.max(0,transfer78-dt*3.4)
   if(!transfer78)chair78=null
  }
+ if(diagnostics81&&(forward||side)&&!switchClock)stamp38('移动输入')
  if(forward||side){
   const w=lift<.02?1:1-Math.exp(-dt*14),len=Math.hypot(forward,side)
   gaitForward+=(forward/len-gaitForward)*w
@@ -3639,18 +3645,25 @@ function textureIssue43(){
 }
 let loadingTrack=false,onlineRetry80=true
 const times38={}
+const diagnostics81=typeof location!=='undefined'&&new URLSearchParams(location.search).get('diag')==='1'
 let switchClock=0
 function allowed41(){
  if(!swatches.includes(student.kit))student.kit='tracksuit'
 }
 allowed41()
 function stamp38(key){
- if(times38[key]||!new URLSearchParams(globalThis.location?.search).has('timing'))return
+ if(times38[key]||(!diagnostics81&&!new URLSearchParams(globalThis.location?.search).has('timing')))return
  times38[key]=((performance.now()-switchClock)/1000).toFixed(2)+'s'
+ if(diagnostics81&&typeof performance.getEntriesByType==='function'){
+   const entries=performance.getEntriesByType('resource').filter(e=>e.startTime>=switchClock&&/\.(bin|webp|jpg)(\?|$)/i.test(e.name))
+   const bytes=entries.reduce((sum,e)=>sum+(e.transferSize||0),0)
+   times38['人物传输估计']=bytes?(bytes/1e6).toFixed(2)+' MB':'缓存或未知'
+   times38['请求']=entries.length
+ }
  if(Track36.ready&&globalThis.trace56?.length)times38.trace=globalThis.trace56.join(' ')
  const el=$('#timing38')
  el.hidden=false
- el.textContent='v80 '+((student.girl?'g':'b')+student.kit[0])+(switchClock?' 换装':'')+' · '+Object.entries(times38).map(([k,v])=>k+' '+v).join(' · ')
+ el.textContent='v81 '+((student.girl?'g':'b')+student.kit[0])+(switchClock?' 换装':'')+' · '+Object.entries(times38).map(([k,v])=>k+' '+v).join(' · ')
 }
 let selectedKit=''
 function status80(message,percent=0){
@@ -3745,10 +3758,10 @@ $('#detail').onclick=()=>{portrait=!portrait;$('#detail').textContent=portrait?'
 function showOutfit(){
  window.yc9Check?.()
  stopLook();pts.clear();clearInput();held=false;speed=runMix=0;lift=0
- fittingAngle=Math.PI;outfitDialog.showModal();ensureTrack();refreshStudent()
+ fittingAngle=Math.PI;outfitDialog.showModal();if(Track36.limited81)trackDraw?.release();ensureTrack();refreshStudent()
 }
 $('#switchView').onclick=switchView
-outfitDialog.onclose=Track36.closeFit
+outfitDialog.onclose=()=>{Track36.closeFit();schedule()}
 $('#dress').onclick=showOutfit
 $('#outfitDone').onclick=()=>{outfitDialog.close();window.yc9Check?.()}
 $('#boy').onclick=()=>changeStudent({girl:false})
