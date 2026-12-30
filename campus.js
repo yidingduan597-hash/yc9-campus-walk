@@ -3631,7 +3631,7 @@ function stamp38(key){
  if(Track36.ready&&globalThis.trace56?.length)times38.trace=globalThis.trace56.join(' ')
  const el=$('#timing38')
  el.hidden=false
- el.textContent='v78 '+((student.girl?'g':'b')+student.kit[0])+(switchClock?' 换装':'')+' · '+Object.entries(times38).map(([k,v])=>k+' '+v).join(' · ')
+ el.textContent='v79 '+((student.girl?'g':'b')+student.kit[0])+(switchClock?' 换装':'')+' · '+Object.entries(times38).map(([k,v])=>k+' '+v).join(' · ')
 }
 let selectedKit=''
 function ensureTrack(retry=false){

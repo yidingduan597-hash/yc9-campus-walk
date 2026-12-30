@@ -1168,9 +1168,13 @@ function unpack76(bytes,p,out,start,n,nv){
  // Keep at most two active HTTP transfers across both halves and all selections.
  const resident41=new Map(), drafts=new Map(), jobs=new Map(), waiters=[]
  let busy=0
+ // Give a stalled connection room to recover. Never loosen verification
+ // or extend a request after an outfit change.
+ let congestedUntil79=0
  function slots78(){
   const net=globalThis.navigator?.connection
   if(net?.saveData||/2g/.test(net?.effectiveType||''))return 1
+  if(Date.now()<congestedUntil79)return 2
   return limited43?3:4
  }
  function pump(){
@@ -1217,7 +1221,7 @@ function unpack76(bytes,p,out,start,n,nv){
     signal.addEventListener('abort',abort)
     try{
      const t56=i===0&&ahead?.start||performance.now()
-     let r=await timeout41(i===0&&ahead?ahead.response:fetch(routes[i],{headers:pos?{Range:'bytes='+pos+'-'}:{},priority:raw?'high':'auto',cache:i||cold41?'reload':'force-cache',credentials:'omit',referrerPolicy:'no-referrer',signal:ctl.signal}),Math.min(60000,15000+size/200))
+     let r=await timeout41(i===0&&ahead?ahead.response:fetch(routes[i],{headers:pos?{Range:'bytes='+pos+'-'}:{},priority:raw?'high':'auto',cache:i||cold41?'reload':'force-cache',credentials:'omit',referrerPolicy:'no-referrer',signal:ctl.signal}),Math.min(60000,15000+size/200+(raw?0:i*9000)))
      const headers56=i===0&&ahead?.headers||performance.now()
      if(!r.ok)throw Error(name+' '+r.status)
      let result44
@@ -1227,7 +1231,7 @@ function unpack76(bytes,p,out,start,n,nv){
       }else pos=0
       const reader=r.body.getReader(),buf=bytes
       while(true){
-       const {value,done}=await timeout41(reader.read(),14000)
+       const {value,done}=await timeout41(reader.read(),14000*(raw?1:i+1))
        if(done)break
        buf.set(value,pos);pos+=value.length;progress(pos)
       }
@@ -1242,6 +1246,8 @@ function unpack76(bytes,p,out,start,n,nv){
      return buf
     }catch(e){
      abort()
+     if(!signal.aborted&&e.message==='下载超时')congestedUntil79=Date.now()+30000
+     if(detail56&&!signal.aborted)record56('retry-'+name.slice(0,7)+'.'+i+'-'+pos,performance.now())
      if(pos>=size)pos=0
      if(signal.aborted||i===routes.length-1)throw e
     }finally{signal.removeEventListener('abort',abort)}
