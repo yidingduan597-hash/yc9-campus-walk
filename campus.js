@@ -192,7 +192,7 @@ function flight13(x,front,width,depth,n,top){
   flat(x,z+depth/2-.09,width-.08,.07,'#766e64',y+.009)
  }
 }
-function building(a,b,z,d,f=5,opt=0){
+function building(a,b,z,d,f=5,opt=0,customRoof=false){
 
 let w=b-a,x=(a+b)/2,h=f*8+1.5,c=opt===1?'#ece5d8':opt===2?'#ce936f':'#f0ddc6',end=opt===1?'#e2dbcc':tan
 flat(x,z,w+7,d+9,pave,.11)
@@ -211,14 +211,15 @@ wall(a+7,Z+side*.2,b-7,Z+side*.2,y+3.04,y+3.28,steel)
 }
 let xe=side<0?a:b
 box(xe-side*3,z,7,d+1,0,h+2,end)
-for(let i=0;i<f;i++)for(let s of [-1,1])wall(xe+side*.62,z+s*6-2,xe+side*.62,z+s*6+2,3+i*8,7+i*8,blue)
+for(let i=0;i<f;i++)for(let s of [-1,1])box(xe+side*.535,z+s*6,.19,4,3+i*8,4,blue)
 box(xe-side*8.4,z,3,d+1.2,0,h+2,end)
 box(xe-side*4,z,9,d+2,h+2,.7,cream)
 }
+if(!customRoof){
 box(x,z,w+1,d+1,h,.9,snow);box(x,z,w-2,d-2,h+.91,.22,roof)
 for(let side of [-1,1]){
 box(x,z+side*d/2,w,1,h+.9,1.4,sand)
-box(x+side*(w/2-1),z,1,d,h+.9,1.4,sand)}
+box(x+side*(w/2-1),z,1,d,h+.9,1.4,sand)}}
 for(let u of (w>140?[a+26,b-32]:[x])){
 box(u,z-d*.21,14,9,h+1,3.5,end);box(u,z-d*.21,15,10,h+4.5,.6,snow)
 box(u,z-d*.21,12,7,h+5.1,.22,roof)}
@@ -544,8 +545,10 @@ for(let i=0;i<3;i++)box(287,421+i*8,43,6,51,1.6,'#536670')
 building(373,450,405,60,3,1);building(356,419,365,20,3,1)
 building(136,186,405,44,2,1)
 group('东侧配楼与停车区')
-building(786,928,840,34,3,1);building(810,941,857,19,3,1)
-building(864,943,936,65,2,1);box(903.5,936,80,67,18,1.7,'#558bbe')
+building(786,928,840,34,3,1,true);building(810,941,857,19,3,1,true)
+// Shared roof mesh exported from QiuShi-roof.blend.
+for(const [mat,shade,A,B,C] of [["snow",0.96,[785.5,26.4,857.5],[785.5,25.5,822.5],[785.5,25.5,857.5]],["snow",0.74,[785.5,26.4,822.5],[928.5,25.5,822.5],[785.5,25.5,822.5]],["snow",0.69,[928.5,25.5,822.5],[928.5,26.4,847.0],[928.5,25.5,847.0]],["snow",0.91,[785.5,25.5,857.5],[809.5,26.4,857.5],[785.5,26.4,857.5]],["snow",0.6,[928.5,25.5,822.5],[809.5,25.5,857.5],[785.5,25.5,822.5]],["snow",0.74,[785.5,26.4,822.5],[928.5,26.4,822.5],[928.5,25.5,822.5]],["snow",1,[785.5,26.4,822.5],[785.5,26.4,857.5],[809.5,26.4,857.5]],["snow",0.96,[785.5,26.4,857.5],[785.5,26.4,822.5],[785.5,25.5,822.5]],["snow",0.96,[809.5,26.4,867.0],[809.5,25.5,857.5],[809.5,25.5,867.0]],["snow",0.74,[941.5,26.4,847.0],[928.5,25.5,847.0],[928.5,26.4,847.0]],["snow",0.69,[941.5,26.4,847.0],[941.5,25.5,867.0],[941.5,25.5,847.0]],["snow",0.91,[941.5,26.4,867.0],[809.5,25.5,867.0],[941.5,25.5,867.0]],["snow",0.6,[809.5,25.5,867.0],[809.5,25.5,857.5],[928.5,25.5,847.0]],["snow",1,[941.5,26.4,867.0],[941.5,26.4,847.0],[928.5,26.4,847.0]],["snow",0.69,[928.5,25.5,822.5],[928.5,26.4,822.5],[928.5,26.4,847.0]],["snow",0.91,[785.5,25.5,857.5],[809.5,25.5,857.5],[809.5,26.4,857.5]],["snow",0.6,[928.5,25.5,847.0],[809.5,25.5,857.5],[928.5,25.5,822.5]],["snow",0.6,[809.5,25.5,857.5],[785.5,25.5,857.5],[785.5,25.5,822.5]],["snow",1,[809.5,26.4,857.5],[928.5,26.4,847.0],[928.5,26.4,822.5]],["snow",1,[928.5,26.4,822.5],[785.5,26.4,822.5],[809.5,26.4,857.5]],["snow",0.96,[809.5,26.4,867.0],[809.5,26.4,857.5],[809.5,25.5,857.5]],["snow",0.74,[941.5,26.4,847.0],[941.5,25.5,847.0],[928.5,25.5,847.0]],["snow",0.69,[941.5,26.4,847.0],[941.5,26.4,867.0],[941.5,25.5,867.0]],["snow",0.91,[941.5,26.4,867.0],[809.5,26.4,867.0],[809.5,25.5,867.0]],["snow",0.6,[941.5,25.5,847.0],[941.5,25.5,867.0],[928.5,25.5,847.0]],["snow",0.6,[941.5,25.5,867.0],[809.5,25.5,867.0],[928.5,25.5,847.0]],["snow",1,[928.5,26.4,847.0],[809.5,26.4,857.5],[809.5,26.4,867.0]],["snow",1,[809.5,26.4,867.0],[941.5,26.4,867.0],[928.5,26.4,847.0]],["roof",0.96,[787.0,26.63,856.0],[787.0,26.41,824.0],[787.0,26.41,856.0]],["roof",0.74,[787.0,26.63,824.0],[927.0,26.41,824.0],[787.0,26.41,824.0]],["roof",0.69,[927.0,26.41,824.0],[927.0,26.63,848.5],[927.0,26.41,848.5]],["roof",0.91,[787.0,26.41,856.0],[811.0,26.63,856.0],[787.0,26.63,856.0]],["roof",0.6,[927.0,26.41,824.0],[811.0,26.41,856.0],[787.0,26.41,824.0]],["roof",0.74,[787.0,26.63,824.0],[927.0,26.63,824.0],[927.0,26.41,824.0]],["roof",1,[787.0,26.63,824.0],[787.0,26.63,856.0],[811.0,26.63,856.0]],["roof",0.96,[787.0,26.63,856.0],[787.0,26.63,824.0],[787.0,26.41,824.0]],["roof",0.96,[811.0,26.63,865.5],[811.0,26.41,856.0],[811.0,26.41,865.5]],["roof",0.74,[940.0,26.63,848.5],[927.0,26.41,848.5],[927.0,26.63,848.5]],["roof",0.69,[940.0,26.63,848.5],[940.0,26.41,865.5],[940.0,26.41,848.5]],["roof",0.91,[940.0,26.63,865.5],[811.0,26.41,865.5],[940.0,26.41,865.5]],["roof",0.6,[811.0,26.41,865.5],[811.0,26.41,856.0],[927.0,26.41,848.5]],["roof",1,[940.0,26.63,865.5],[940.0,26.63,848.5],[927.0,26.63,848.5]],["roof",0.69,[927.0,26.41,824.0],[927.0,26.63,824.0],[927.0,26.63,848.5]],["roof",0.91,[787.0,26.41,856.0],[811.0,26.41,856.0],[811.0,26.63,856.0]],["roof",0.6,[927.0,26.41,848.5],[811.0,26.41,856.0],[927.0,26.41,824.0]],["roof",0.6,[811.0,26.41,856.0],[787.0,26.41,856.0],[787.0,26.41,824.0]],["roof",1,[811.0,26.63,856.0],[927.0,26.63,848.5],[927.0,26.63,824.0]],["roof",1,[927.0,26.63,824.0],[787.0,26.63,824.0],[811.0,26.63,856.0]],["roof",0.96,[811.0,26.63,865.5],[811.0,26.63,856.0],[811.0,26.41,856.0]],["roof",0.74,[940.0,26.63,848.5],[940.0,26.41,848.5],[927.0,26.41,848.5]],["roof",0.69,[940.0,26.63,848.5],[940.0,26.63,865.5],[940.0,26.41,865.5]],["roof",0.91,[940.0,26.63,865.5],[811.0,26.63,865.5],[811.0,26.41,865.5]],["roof",0.6,[940.0,26.41,848.5],[940.0,26.41,865.5],[927.0,26.41,848.5]],["roof",0.6,[940.0,26.41,865.5],[811.0,26.41,865.5],[927.0,26.41,848.5]],["roof",1,[927.0,26.63,848.5],[811.0,26.63,856.0],[811.0,26.63,865.5]],["roof",1,[811.0,26.63,865.5],[940.0,26.63,865.5],[927.0,26.63,848.5]],["sand",0.96,[785.5,27.8,857.5],[785.5,26.4,822.5],[785.5,26.4,857.5]],["sand",0.74,[785.5,27.8,822.5],[928.5,26.4,822.5],[785.5,26.4,822.5]],["sand",0.69,[928.5,26.4,822.5],[928.5,27.8,847.0],[928.5,26.4,847.0]],["sand",0.91,[785.5,26.4,857.5],[809.5,27.8,857.5],[785.5,27.8,857.5]],["sand",0.6,[785.5,26.4,857.5],[785.5,26.4,822.5],[786.5,26.4,823.5]],["sand",0.6,[809.5,26.4,856.5],[810.5,26.4,857.5],[809.5,26.4,857.5]],["sand",0.6,[928.5,26.4,848.0],[927.5,26.4,847.0],[928.5,26.4,847.0]],["sand",1,[928.5,27.8,822.5],[785.5,27.8,822.5],[786.5,27.8,823.5]],["sand",1,[809.5,27.8,856.5],[810.5,27.8,857.5],[810.5,27.8,856.5]],["sand",1,[928.5,27.8,847.0],[927.5,27.8,848.0],[928.5,27.8,848.0]],["sand",0.96,[809.5,27.8,867.0],[809.5,26.4,857.5],[809.5,26.4,867.0]],["sand",0.74,[941.5,27.8,847.0],[928.5,26.4,847.0],[928.5,27.8,847.0]],["sand",0.69,[941.5,27.8,847.0],[941.5,26.4,867.0],[941.5,26.4,847.0]],["sand",0.91,[941.5,27.8,867.0],[809.5,26.4,867.0],[941.5,26.4,867.0]],["sand",0.6,[941.5,26.4,847.0],[941.5,26.4,867.0],[940.5,26.4,866.0]],["sand",1,[809.5,27.8,867.0],[941.5,27.8,867.0],[940.5,27.8,866.0]],["sand",0.69,[786.5,26.4,856.5],[786.5,27.8,823.5],[786.5,27.8,856.5]],["sand",0.91,[786.5,26.4,823.5],[927.5,27.8,823.5],[786.5,27.8,823.5]],["sand",0.96,[927.5,26.4,847.0],[927.5,27.8,848.0],[927.5,27.8,847.0]],["sand",0.74,[809.5,26.4,856.5],[786.5,27.8,856.5],[809.5,27.8,856.5]],["sand",0.69,[810.5,26.4,857.5],[810.5,27.8,857.5],[810.5,26.4,866.0]],["sand",0.91,[928.5,26.4,848.0],[940.5,27.8,848.0],[928.5,27.8,848.0]],["sand",0.96,[940.5,26.4,866.0],[940.5,27.8,848.0],[940.5,26.4,848.0]],["sand",0.74,[810.5,26.4,866.0],[940.5,27.8,866.0],[940.5,26.4,866.0]],["sand",0.96,[785.5,27.8,857.5],[785.5,27.8,822.5],[785.5,26.4,822.5]],["sand",0.74,[785.5,27.8,822.5],[928.5,27.8,822.5],[928.5,26.4,822.5]],["sand",0.69,[928.5,26.4,822.5],[928.5,27.8,822.5],[928.5,27.8,847.0]],["sand",0.91,[785.5,26.4,857.5],[809.5,26.4,857.5],[809.5,27.8,857.5]],["sand",0.6,[809.5,26.4,856.5],[809.5,26.4,857.5],[786.5,26.4,856.5]],["sand",0.6,[809.5,26.4,857.5],[785.5,26.4,857.5],[786.5,26.4,856.5]],["sand",0.6,[928.5,26.4,822.5],[928.5,26.4,847.0],[927.5,26.4,823.5]],["sand",0.6,[928.5,26.4,847.0],[927.5,26.4,847.0],[927.5,26.4,823.5]],["sand",0.6,[928.5,26.4,822.5],[927.5,26.4,823.5],[786.5,26.4,823.5]],["sand",0.6,[786.5,26.4,823.5],[786.5,26.4,856.5],[785.5,26.4,857.5]],["sand",0.6,[785.5,26.4,822.5],[928.5,26.4,822.5],[786.5,26.4,823.5]],["sand",0.6,[809.5,26.4,856.5],[810.5,26.4,856.5],[810.5,26.4,857.5]],["sand",0.6,[928.5,26.4,848.0],[927.5,26.4,848.0],[927.5,26.4,847.0]],["sand",1,[927.5,27.8,847.0],[928.5,27.8,847.0],[927.5,27.8,823.5]],["sand",1,[928.5,27.8,847.0],[928.5,27.8,822.5],[927.5,27.8,823.5]],["sand",1,[785.5,27.8,857.5],[809.5,27.8,857.5],[786.5,27.8,856.5]],["sand",1,[809.5,27.8,857.5],[809.5,27.8,856.5],[786.5,27.8,856.5]],["sand",1,[785.5,27.8,857.5],[786.5,27.8,856.5],[786.5,27.8,823.5]],["sand",1,[786.5,27.8,823.5],[927.5,27.8,823.5],[928.5,27.8,822.5]],["sand",1,[785.5,27.8,822.5],[785.5,27.8,857.5],[786.5,27.8,823.5]],["sand",1,[809.5,27.8,856.5],[809.5,27.8,857.5],[810.5,27.8,857.5]],["sand",1,[928.5,27.8,847.0],[927.5,27.8,847.0],[927.5,27.8,848.0]],["sand",0.96,[809.5,27.8,867.0],[809.5,27.8,857.5],[809.5,26.4,857.5]],["sand",0.74,[941.5,27.8,847.0],[941.5,26.4,847.0],[928.5,26.4,847.0]],["sand",0.69,[941.5,27.8,847.0],[941.5,27.8,867.0],[941.5,26.4,867.0]],["sand",0.91,[941.5,27.8,867.0],[809.5,27.8,867.0],[809.5,26.4,867.0]],["sand",0.6,[928.5,26.4,848.0],[928.5,26.4,847.0],[940.5,26.4,848.0]],["sand",0.6,[928.5,26.4,847.0],[941.5,26.4,847.0],[940.5,26.4,848.0]],["sand",0.6,[809.5,26.4,867.0],[809.5,26.4,857.5],[810.5,26.4,866.0]],["sand",0.6,[809.5,26.4,857.5],[810.5,26.4,857.5],[810.5,26.4,866.0]],["sand",0.6,[809.5,26.4,867.0],[810.5,26.4,866.0],[940.5,26.4,866.0]],["sand",0.6,[940.5,26.4,866.0],[940.5,26.4,848.0],[941.5,26.4,847.0]],["sand",0.6,[941.5,26.4,867.0],[809.5,26.4,867.0],[940.5,26.4,866.0]],["sand",1,[810.5,27.8,857.5],[809.5,27.8,857.5],[810.5,27.8,866.0]],["sand",1,[809.5,27.8,857.5],[809.5,27.8,867.0],[810.5,27.8,866.0]],["sand",1,[941.5,27.8,847.0],[928.5,27.8,847.0],[940.5,27.8,848.0]],["sand",1,[928.5,27.8,847.0],[928.5,27.8,848.0],[940.5,27.8,848.0]],["sand",1,[941.5,27.8,847.0],[940.5,27.8,848.0],[940.5,27.8,866.0]],["sand",1,[940.5,27.8,866.0],[810.5,27.8,866.0],[809.5,27.8,867.0]],["sand",1,[941.5,27.8,867.0],[941.5,27.8,847.0],[940.5,27.8,866.0]],["sand",0.69,[786.5,26.4,856.5],[786.5,26.4,823.5],[786.5,27.8,823.5]],["sand",0.91,[786.5,26.4,823.5],[927.5,26.4,823.5],[927.5,27.8,823.5]],["sand",0.96,[927.5,27.8,823.5],[927.5,26.4,823.5],[927.5,26.4,847.0]],["sand",0.96,[927.5,26.4,847.0],[927.5,26.4,848.0],[927.5,27.8,848.0]],["sand",0.96,[927.5,27.8,847.0],[927.5,27.8,823.5],[927.5,26.4,847.0]],["sand",0.74,[810.5,27.8,856.5],[810.5,26.4,856.5],[809.5,26.4,856.5]],["sand",0.74,[809.5,26.4,856.5],[786.5,26.4,856.5],[786.5,27.8,856.5]],["sand",0.74,[809.5,27.8,856.5],[810.5,27.8,856.5],[809.5,26.4,856.5]],["sand",0.69,[810.5,26.4,857.5],[810.5,26.4,856.5],[810.5,27.8,856.5]],["sand",0.69,[810.5,27.8,857.5],[810.5,27.8,866.0],[810.5,26.4,866.0]],["sand",0.69,[810.5,26.4,857.5],[810.5,27.8,856.5],[810.5,27.8,857.5]],["sand",0.91,[928.5,27.8,848.0],[927.5,27.8,848.0],[927.5,26.4,848.0]],["sand",0.91,[928.5,26.4,848.0],[940.5,26.4,848.0],[940.5,27.8,848.0]],["sand",0.91,[928.5,27.8,848.0],[927.5,26.4,848.0],[928.5,26.4,848.0]],["sand",0.96,[940.5,26.4,866.0],[940.5,27.8,866.0],[940.5,27.8,848.0]],["sand",0.74,[810.5,26.4,866.0],[810.5,27.8,866.0],[940.5,27.8,866.0]]])tri(A,B,C,({snow,roof,sand})[mat],shade)
+flat(903.5,936,86,74,pave,.11);for(let i=0;i<32;i++)rnd()
 for(let i=0;i<3;i++)for(let j=0;j<8;j++){
 let x=1020+j*13.4,z=987+i*102
 box(x,z,11.7,89,0,5.6,'#809696');box(x,z,12,89.5,5.6,1,'#d5e3e8');box(x+2,z,1.5,89,6.6,.33,'#a9c7ce')}
@@ -864,7 +867,8 @@ flight13(598,433,22,1,6,2.4)
    beam(edge,y0+2.57,z,edge+dir*count*d,y0+r*count+2.57,z,.094,steel)
   }
  }
- box(668.3,346,1.26,36,13,13,'#2c343d')
+ // The display must clear the top tier, including running jumps.
+ box(668.12,346,.32,36,19.4,10.8,'#2c343d')
 }
 
 
@@ -1215,17 +1219,41 @@ box(905,936,78.3,68.55,19.75,6.25,'#ce512e')
 box(905,936,78.7,68.91,26,.78,steel)
 flat(905,936,77.6,67.7,'#347dd5',26.85)
 for(let i=0;i<16;i++)box(868+i*4.9,970.11,.088,.21,1.4,18,'#838d8e')
-box(904,970.61,29,2,.4,9.1,'#283644')
+box(904,970.25,19,.52,1.65,7.7,'#202933')
+box(904,971.05,44,2.3,.12,1.58,stone)
+for(let i=-3;i<=3;i++)box(904+i*3.13,970.56,.12,.16,1.7,7.61,'#394553')
 box(904,975,42,12,10,.75,snow)
-for(let X of [890,918])beam(X,10.41,981,X,18.8,970.4,.124,steel)
+for(let X of [893,915]){
+ for(let d of [-2.8,2.8])beam(X+d,10.63,980.65,X,20.9,970.23,.115,snow)
+}
+flat(904,993.4,41,29.2,pave,.156)
 flight13(904,979.04,44,1.14,6,1.70)
 label(9,904,14,970.6,15)
-box(893,889,13,34,6,5.36,sand)
+// Provisional connector within the existing footprint. Keep the path below open.
+box(893,884.2,13.35,36.2,6,.65,cream)
+box(893,884.2,13.6,36.2,11,.48,steel)
+for(let X of [887,899]){
+ for(let Z of [870,884,898])box(X,Z,1.3,1.3,0,6.25,cream)
+ box(X,884.2,.72,36.2,6.61,1.08,sand)
+ box(X,884.2,.38,36.2,7.66,3.39,'#506c7c')
+ for(let j=0;j<10;j++)box(X,866.7+j*3.89,.5,.16,7.66,3.36,cream)
+}
 box(846,871,31,10,.2,38,'#c49481')
 box(846,871,31,10,41,3,'#c49481')
 for(let X of [832,860])box(X,871,3,10,37,6,'#c49481')
 panel(836,876.12,856,876.12,18,27,[515,1613,632,293])
-panel(809,870.91,830,870.91,.41,16,'middle')
+// Recessed entrance and canopy returns
+box(820,868.3,21,4.8,0,16.1,cream)
+for(let X of [810,830]){
+ box(X,875,1,10,15.45,.62,cream)
+ box(X,878.9,.93,.93,0,15.75,cream)
+}
+for(let X of [812,816,820,824,828]){
+ box(X,870.73,3.7,.22,9,5.55,'#50697a')
+ box(X,870.74,3.7,.22,.41,6.45,Math.abs(X-820)<5?'#314558':'#526d80')
+ box(X,870.89,.16,.16,.42,6.43,steel)
+}
+box(820,871,20.9,.8,7.3,.54,steel)
 box(820,875,25,10,16,.81,steel)
 label(7,798,14,858.28,10)
 group('教学区 · 橙红外墙及白色窗框')
@@ -1870,14 +1898,23 @@ try{
  }
 }catch{}
 function pose13(full=student.third){return buildStudent(poseState(full))}
+function gymTread77(){
+ if(Math.abs(Math.sin(angle))<.98||gaitForward<.94)return null
+ for(const t of gymRuns){
+  const u=(cx-t.edge)*t.dir
+  if(u>=0&&u<t.d*t.count&&Math.abs(cz-347)<t.dz/2)return t
+ }
+ return null
+}
 function poseState(full){
  return {...student,full,x:cx,z:cz,base:level+feet,yaw:seated?seatAngle:angle,
- phase:stride,turnLag,breath:Math.sin(performance.now()*.00162),look:pitch,walk:lift,run:runMix*lift,landing:squash,stairs:isStep(level),side:gaitSide,forward:gaitForward,
+ tread77:gymTread77()?(.75+(14/12-.75)*runMix):0,phase:stride,turnLag,breath:Math.sin(performance.now()*.00162),look:pitch,walk:lift,run:runMix*lift,landing:squash,stairs:isStep(level),side:gaitSide,forward:gaitForward,
  crouch,seat:seated?occupied.top-level:0,jumping:air?clamp(feet*1.4,0,1):0,ground:groundAt}
 }
 // Sweep the camera boom against solid geometry. Only collect nearby triangles
 // on entering a new area, not every time the player turns.
 let demoTime=null,startDemo=null
+let wallArm77=null;
 let cameraZone=null,boom=0,boomTime=0,frontView=false
 function cameraHit(x,y,z,a,b,c,len){
  const range=len+4
@@ -1917,9 +1954,34 @@ function easeView(t){return .5-.5*cos(Math.PI*clamp(t,0,1))}
 function awaitingTrack(){return Track36.active(student)&&(!gpu||!trackDraw||!(Track36.ready||Track36.visible))}
 function followCamera(){
  if(!student.third||awaitingTrack())return null
- const heading=demoTime===null?(frontView?angle+Math.PI:angle):angle+1.71*easeView((7.5-demoTime)/1.75)+.57*easeView(1-demoTime/3)
- const tilt=clamp((frontView?.19:.22)+pitch*.71,-.16,1.13),a=sin(heading)*cos(tilt),b=sin(tilt),c=cos(heading)*cos(tilt)
- let Y=smoothY+(seated?1.61:Track36.active(student)?1.81:2.29)
+ let heading=demoTime===null?(frontView?angle+Math.PI:angle):angle+1.71*easeView((7.5-demoTime)/1.75)+.57*easeView(1-demoTime/3)
+ const tilt=clamp((frontView?.19:.22)+pitch*.71,-.16,1.13)
+  let nextArm77=null
+  if(demoTime===null&&Track36.active(student)&&Math.abs(cz-347)<64){
+   const outside=cx>=668, sign=outside?1:-1
+   const gap=outside?cx-668:665-cx
+   const reach=Math.max(5.1,(frontView?6.36:7.6)*focal(innerWidth,innerHeight)/innerHeight)*cos(tilt)
+   if(gap>=0&&gap<(reach+.48)*1.68+.76&&level>4){
+    const margin=clamp((gap-.76)/((reach+.48)*1.68),0,1)
+    const sideAngle=Math.PI*.5*margin*margin*(3-2*margin)
+    const prev=boom&&wallArm77?.sign===sign?wallArm77:null
+    const along=Math.atan2(sin(heading)*sign,cos(heading))
+    const shoulder=sin(along)<0&&Math.abs(cos(along))<.32?(prev?.shoulder??1):cos(along)<0?-1:1
+    let target=along< -sideAngle?(along<sideAngle-Math.PI?along+2*Math.PI:shoulder<0?Math.PI+sideAngle:-sideAngle):along
+    const now=performance.now()
+    if(prev&&now-prev.now<250&&margin<.99){
+     const rate=(now-prev.now)*.007
+     target=clamp(prev.target+clamp(target-prev.target,-rate,rate),-sideAngle,Math.PI+sideAngle)
+    }
+    nextArm77={sign,target,shoulder,now}
+    heading=sign*target
+   }
+  }
+  wallArm77=nextArm77
+  const a=sin(heading)*cos(tilt),b=sin(tilt),c=cos(heading)*cos(tilt)
+ const path77=eyeFloor(true)
+ const chase77=!air&&!seated&&Math.abs(path77-level)<.48&&path77!==level?path77:smoothY
+ let Y=chase77+(seated?1.61:Track36.active(student)?1.81:2.29)
  const distance=Track36.active(student)?Math.max(5.1,(frontView?6.36:7.6)*focal(innerWidth,innerHeight)/innerHeight):Math.max(6.2,9.9*focal(innerWidth,innerHeight)/innerHeight)
  let want=cameraHit(cx,Y,cz,a,b,c,distance+.62)-.62
  if(want<distance*.84){
@@ -1929,6 +1991,14 @@ function followCamera(){
  const t=performance.now(),elapsed=Math.max(0,t-boomTime);boomTime=t
  if(!boom||want<boom||elapsed>400)boom=want
  else boom+=(want-boom)*(1-Math.exp(-elapsed*.009))
+ if(boom<2.35&&seated){
+  // Bench backs can block the normal camera arm. Try unoccluded oblique views.
+  for(const offset of [1.1,-1.1,2.12,-2.12,Math.PI]){
+   const h=heading+offset,u=sin(h)*cos(tilt),v=cos(h)*cos(tilt)
+   const span=cameraHit(cx,Y,cz,u,b,v,distance+.62)-.62
+   if(span>=distance*.76)return [cx+u*span,cz+v*span,Y+b*span,tilt,h]
+  }
+ }
  if(boom<2.35)return null
  return [cx+a*boom,cz+c*boom,Y+b*boom,tilt,heading]
 }
@@ -1968,6 +2038,14 @@ function prepareTrackPose(s){
  const center=s.floorAt(0,0)
  const offset=!s.seat&&Math.abs(center-base)<.31?center-base:0
  s.base+=offset
+ // Move the pelvis along the continuous stair profile. Soles still sample actual treads.
+ if(!air&&!s.seat){
+  const ramp=eyeFloor(true)
+  if(Math.abs(ramp-level)<.48 && (ramp!==level||s.stairs)){
+   s.base=ramp
+   s.stairs=true
+  }
+ }
  s.bench=s.seat&&occupied?.kind==='lane'
  s.motion=Track36.motion(s)
  return offset
@@ -1994,7 +2072,7 @@ function withCamera(draw){
   cx+=dx*amount;cz+=dz*amount
   trackPose.compensate=lean-amount
   const enter=clamp((pitch-.12)/.20,0,1)
-  eye+=(trackPose.base-level-feet)*(air||seated||lift>.01?1:enter*enter*(3-2*enter))
+  eye+=(trackPose.stairs?0:trackPose.base-level-feet)*(air||seated||lift>.01?1:enter*enter*(3-2*enter))
   if(air)eye+=level+feet-smoothY
  }
  try{
@@ -2317,6 +2395,7 @@ vec2 st=vec2(wx+.613*y,wz-.826*y);
  float diffuse=textureField.g-.5;
  float amount=1.-smoothstep(30.,108.,dist);
  bool interior=d<15.03&&y>=.22&&y<42.09&&u>=-.005&&wx-.005<(m==870.0?691.0:m==986.0?763.0:m==1100.0?880.0:966.0);
+ float fade77=smoothstep(1.51,2.,viewMode.y);
  bool dining=wx>355.4&&wx<418.6&&wz>527.3&&wz<544.6&&y>1.3&&y<28.55;
 
 
@@ -2610,14 +2689,14 @@ a=a*grade;b=b*grade;c=c*grade;
    if(dining&&viewMode.y>1.5&&abs(y-renderInfo.w)<.032&&edge>.97){
     vec3 reflectedLight=softMirror(diffuse+.26*fleck);
     float fresnel=pow(1.-abs(dot(look,normal)),3.);
-    color=mix(color,reflectedLight,(dining?.18:.13)+.21*fresnel);
-    color+=.056*smoothstep(.67,1.,reflectedLight.g);
+    color=mix(color,reflectedLight,fade77*((dining?.18:.13)+.21*fresnel));
+    color+=fade77*.056*smoothstep(.67,1.,reflectedLight.g);
    }
    if(y>6.&&rgb.r>.947&&rgb.g>.94&&rgb.b>.9&&normal.y<-.8)color+=.13;
    color*=.963+.051*normal.y+.04*normal.z+.016*fleck;
  }
  if(viewMode.y>.5&&dining&&leafUV.z<.5&&dist<135.){
-   float oc=occlusion(normal,dist);
+   float oc=fade77*occlusion(normal,dist);
    color*=1.-oc*vec3(.98,.94,.85);
  }
  // Paint the aisle and edge together on the actual tread. A separate
@@ -2821,6 +2900,8 @@ gl.activeTexture(gl.TEXTURE0)
  const ranges=visible(chunks,w,h)
   const floorY=reflectionPlane(cx,cz,level)
   const doMirror=floorY>0
+  const boundary77=Math.min(cx-355,419-cx,cz-527,544.55-cz,Math.max(406.5-cx,cz-541))
+  const dining77=clamp(boundary77/1.55,0,1)
   // Screen-space depth sampling on flat outdoor ground can leave dark tiles
   // on mobile GPUs. Outside, use only the baked world maps and foot contact.
   const useAO=walking&&doMirror&&picture.quality!=='smooth'&&prepare(w,h,true)
@@ -2846,7 +2927,7 @@ gl.activeTexture(gl.TEXTURE0)
    sole(leftSlot,trackPose.motion.left);sole(rightSlot,trackPose.motion.right)
   }
   gl.uniform4f(contactSlot,shadowAt[0],shadowAt[1],shadowAt[2],walking?shadowAt[3]:0)
-  gl.uniform4f(viewMode,aa?1:0,useAO?(doMirror?2:1):0,tw,th)
+  gl.uniform4f(viewMode,aa?1:0,useAO?(doMirror?1.51+.49*dining77:1):0,tw,th)
 
 
   gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.vertexAttribPointer(a,4,gl.FLOAT,false,0,0)
@@ -3134,6 +3215,11 @@ function groundAt(x,z){
  return base>0?furnitureHeight(x,z,base):base
 }
 function terrain(x,z){
+ // A rasterized perimeter alone leaves reachable pockets in the entrance.
+ // Threshold and top landing continue the six treads to the door.
+ if(x>=865.4&&x<=944.6&&z>=901.35&&z<=970.7)return -1
+ if(Math.abs(x-904)<22&&z>970.7&&z<=972.2)return z<971.23?-1:1.7
+ if(x>=808.95&&x<=831.05&&z>=865.9&&z<=871.55)return -1
  if(x<50||x>1220||z<50||z>1370)return -1
  let id=Math.round(x*2)+2600*Math.round(z*2)
 
@@ -3163,6 +3249,9 @@ function terrain(x,z){
  }
  if(x>=355.4&&x<=418.6&&z>=527.3&&z<544.55){
   if(x<356.4||x>417.55||z<528.55)return -1
+  if(x>=406.4&&z>=539.9&&z<541.68){
+   if((level>17&&x<413.2)||(level<3&&x>412.0))return -1
+  }
   if(x>=406.4&&z<541){
    if(x<407.8||(Math.abs(x-412.6)<.84&&z>531.33))return -1
    const j=Math.min(12,Math.ceil((541-z)/.75))
@@ -3242,7 +3331,7 @@ function where(){
 }
 
 
-const places=[['东门',1157,766,P/4,-.165],['南门',473,1313,0,-.15],['笃学楼',587,1023,0,-.075],['走廊',595,996,-1.46,.055],['教室',630.8,984,1.57,.05],['楼梯',716,1223,0,-.28],['二层连廊',647,932,P/2,.05,9.2],['林荫道',473,1095,0,-.03],['钟楼',441,656,-.09,-.254],['科技馆',470,729,1.53,-.129],['排球场',576,553,-.265,-.08],['操场',820,454,0,0],['艺术楼',491,1222,-.81,-.217],['体育馆',598,441,0,-.095],['报告厅',916,1016,.21,-.19],['敬业楼',552,904,0,-.115],['砺志楼',645,1134,0,-.12],['修德楼',716,1245,0,-.13]]
+const places=[['东门',1157,766,P/4,-.165],['南门',473,1313,0,-.15],['笃学楼',587,1023,0,-.075],['走廊',595,996,-1.46,.055],['教室',630.8,984,1.57,.05],['楼梯',716,1223,0,-.28],['二层连廊',647,932,P/2,.05,9.2],['林荫道',473,1095,0,-.03],['钟楼',441,656,-.09,-.254],['科技馆',470,729,1.53,-.129],['排球场',576,553,-.265,-.08],['操场',820,454,0,0],['艺术楼',491,1222,-.81,-.217],['体育馆',598,441,0,-.095],['报告厅',904,1020,0,-.18],['敬业楼',552,904,0,-.115],['砺志楼',645,1134,0,-.12],['修德楼',716,1245,0,-.13]]
 places.push(['三楼钢琴',768,1226.45,0,.32,17.2],['食堂',387.8,542.4,.47,.012,1.37],['假山',400,651,.3,-.11],['白棚',634,489,1.57,.02],['乒乓球桌',411,1229,.56,.24],['名人铜像',482,1086,-1.2,.12],['花径',536,1091,Math.PI,.27])
 places.push(['食堂楼梯',409.8,542.7,0,-.1,1.37],['食堂二楼',387,542.6,.38,.03,10.57],['食堂三楼',387,542.6,.38,.03,19.77],['馆内球场',598,415,.47,.04,2.4],['馆内看台',634,347,-P/4,-.14,2.4],['室外看台',702,347,P/4,-.16],['报告厅台阶',904,987,0,.09])
 function nearSeat(){
@@ -3266,7 +3355,7 @@ function nearSeat(){
 function unseat(){
  if(!seated)return
  ;[cx,cz,angle,pitch,level]=stand
- seated=false;occupied=null;smoothY=level
+ seated=false;occupied=null;smoothY=level;boom=0
 }
 function sit(){
  if(!walking||air)return
@@ -3435,7 +3524,16 @@ function advance(dt){
   if(Math.abs(smoothY-wanted)<.0004)smoothY=wanted
   const runGoal=moving&&!air&&d>1e-6?(quick?1:clamp((pace-2)/1.25,0,1)):0
   runMix+=(runGoal-runMix)*(1-Math.exp(-h*12))
-  if(!air)stride+=Math.min(d*Math.PI/(stairs?14/12:1.35+.8*runMix),h*(9.3+4.7*runMix))
+  if(!air){
+   const gym=stairs&&gymTread77(), length=gym?.75+(14/12-.75)*runMix:stairs?14/12:1.35+.8*runMix
+   stride+=Math.min(d*Math.PI/length,h*(gym?15:9.3+4.7*runMix))
+   if(gym&&d>0&&runMix<.1&&pace===1){
+    const dir=-Math.sign(Math.sin(angle)), along=(cx-gym.edge)*dir
+    const target=Math.PI*(along+.55*gym.d-.051-.225)/gym.d
+    const error=(target-stride)/Math.PI
+    stride+=(error-Math.round(error))*Math.PI*(1-Math.exp(-d*4))*(1-runMix*10)
+   }
+  }
   lift+=((!air&&d>1e-6?Math.min(1,d/h/2.8):0)-lift)*(1-Math.exp(-h*18))
   if(!moving&&lift<.006)lift=0
  }
@@ -3491,7 +3589,7 @@ function stamp38(key){
  if(Track36.ready&&globalThis.trace56?.length)times38.trace=globalThis.trace56.join(' ')
  const el=$('#timing38')
  el.hidden=false
- el.textContent='v76 '+((student.girl?'g':'b')+student.kit[0])+(switchClock?' 换装':'')+' · '+Object.entries(times38).map(([k,v])=>k+' '+v).join(' · ')
+ el.textContent='v77 '+((student.girl?'g':'b')+student.kit[0])+(switchClock?' 换装':'')+' · '+Object.entries(times38).map(([k,v])=>k+' '+v).join(' · ')
 }
 let selectedKit=''
 function ensureTrack(retry=false){
@@ -3518,7 +3616,7 @@ function ensureTrack(retry=false){
   else {stamp38('解码');startDemo?.()}
   refreshStudent();schedule()
  },(percent,fast)=>{
-  status.textContent=(fast?'载入校服':Track36.visible?'可先走动 · 高清':'载入高清校服')+' '+percent+'%'
+  status.textContent=(fast?'载入预览':Track36.visible?'预览中 · 高清加载':'载入高清校服')+' '+percent+'%'
   status.style.setProperty('--progress',percent+'%')
   if(percent===0&&!fast&&Track36.visible){schedule();if(outfitDialog.open)fitting()}
   if(!Track36.visible&&outfitDialog.open&&percent===0)fitting()
@@ -3619,10 +3717,10 @@ window.onblur=()=>{stopLook();clearInput();held=false;speed=0;pts.clear()}
 
 
 
-function eyeFloor(){
+function eyeFloor(body=false){
  if(seated)return level
  if(air)return level+feet
- if(bob)return level
+ if(bob&&!body&&!student.third)return level
  // A modest shift of weight at walking pace. Blend to a continuous
  // trajectory at sprint speed to keep head movement independent of FPS.
  const gait=(u,n)=>{const t=clamp(u,0,n),p=t-Math.floor(t)

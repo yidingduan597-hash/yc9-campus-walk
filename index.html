@@ -71,7 +71,7 @@ nav.tucked{opacity:0;pointer-events:none}nav.tucked:focus-within{opacity:1;point
 </style><script>
 (()=>{try{
  if(typeof DecompressionStream!=='function'||typeof Blob.prototype.stream!=='function')return
- const q=new URLSearchParams(location.search),view=q.get('view'),names={"bp":"bp-a415c3b75ff4.bin","gt":"gt-8535f635f4ee.bin","gf":"gf-6eaad2b9436c.bin","gp":"gp-277a1108eb4d.bin","bf":"bf-464821ca3dfd.bin","bt":"bt-efb64d61f50e.bin"}
+ const q=new URLSearchParams(location.search),view=q.get('view'),names={"bp": "bp-1229a02ac35a.bin", "gt": "gt-f065765ed712.bin", "gf": "gf-592c82cd6611.bin", "gp": "gp-64e9f02c9ee3.bin", "bf": "bf-492ce0ad0727.bin", "bt": "bt-8e67f96afa08.bin"}
  let id=q.get('kit')
  if(!Object.hasOwnProperty.call(names,id)){
   let p={}
@@ -90,19 +90,40 @@ nav.tucked{opacity:0;pointer-events:none}nav.tucked:focus-within{opacity:1;point
 #closet button:focus-visible{outline:3px solid #d89146;outline-offset:2px}
 @media(max-width:680px){#trackStatus{top:auto;bottom:calc(11rem + env(safe-area-inset-bottom,0px));font-size:12px;padding:7px 11px;max-width:92vw}#closet .uniforms button{min-height:38px}#closet .chooseOutfit{max-height:86dvh;overflow:auto}}
 @media(max-height:480px){#trackStatus{bottom:58px;top:auto;font-size:11px;padding:6px 10px}}
+</style><style>
+#trackStatus{position:fixed!important;inset:auto auto 15% 50%!important;transform:translateX(-50%)!important;height:auto!important;min-height:0!important;max-width:94vw;white-space:normal}
+@media(max-width:680px){#trackStatus{bottom:calc(11rem + env(safe-area-inset-bottom,0px))!important}}
+@media(max-height:480px){#trackStatus{bottom:58px!important}}
+#drive #fold77{position:absolute;left:calc(100% + 5px);top:0;width:40px;height:40px;border-radius:14px;background:#fffefaf5;color:#155445;font-size:21px;box-shadow:0 2px 12px #162c3025;touch-action:manipulation}
+#drive.folded77{width:40px;height:40px;padding:0;background:none;box-shadow:none;backdrop-filter:none}
+#drive.folded77 #fold77{left:0}
+#drive.folded77>:not(#fold77){display:none!important}
 </style></head><body>
 <div id="scene"><canvas></canvas><div id="labels"></div></div>
 <header><small>YINCHUAN  /  NO. 9 HIGH SCHOOL</small><h1>银川九中<i>本部</i></h1><div id="sub"></div></header>
 <aside class="panel"><button id="walk">步行漫游</button><button id="tag">标注</button><button id="savePic">保存视图</button><button id="settings" aria-haspopup="dialog">画质与减晕</button><button id="info">说明</button></aside>
 <div id="zoom" class="panel"><button title="正北俯视" id="orient"><span id="north">N</span></button><button id="plus" title="放大">＋</button><button id="minus" title="缩小">−</button><button id="home" title="返回全景">⌂</button></div>
 <section id="drive" aria-label="步行控制">
-<div class="driveTitle"><label for="pace">移动速度</label><output id="paceRead" for="pace">2×</output></div>
+<button type="button" id="fold77" aria-expanded="true" aria-label="收起步行控制">−</button><div class="driveTitle"><label for="pace">移动速度</label><output id="paceRead" for="pace">2×</output></div>
 <input id="pace" type="range" min="0.5" max="6" step="0.25" value="2" aria-label="移动速度倍数">
 <div class="gear"><button data-speed="1">散步</button><button data-speed="2">快走</button><button data-speed="4">跑步</button><button data-speed="6">极速</button></div>
 <div class="playerActions"><button id="switchView" title="C">切到第三人称</button><button id="dress" title="U" aria-haspopup="dialog">换装</button></div>
 <button type="button" id="duck" title="X">蹲下</button><button id="feetView" type="button">低头看校服</button><button id="front" hidden title="R">看正面</button><button id="leap"  type="button"><span>↑　跳跃</span><kbd>空格</kbd></button><button id="sit" hidden>坐下　E</button></section><div id="pad"><button>▲</button><button>◀</button><button>▼</button><button>▶</button></div>
 
-<output id="revNotice" hidden style="position:fixed;top:14%;left:50%;transform:translateX(-50%);background:white;color:#184838;padding:6px;z-index:60;pointer-events:none"></output><div id="busy" role="status">正在打开校园…</div>
+<script>
+(()=>{
+ const b=document.getElementById('fold77'),d=b.parentNode,key='yc9.controls.folded'
+ function set(f){
+  d.classList.toggle('folded77',f)
+  b.textContent=f?'☰':'−'
+  b.setAttribute('aria-expanded',String(!f))
+  b.title=f?'展开步行控制':'收起步行控制'
+  b.setAttribute('aria-label',b.title)
+ }
+ try{set(localStorage.getItem(key)==='1')}catch{set(false)}
+ b.onclick=e=>{e.stopPropagation();const f=!d.classList.contains('folded77');set(f);try{localStorage.setItem(key,f?'1':'0')}catch{}b.blur()}
+})()
+</script><output id="revNotice" hidden style="position:fixed;top:14%;left:50%;transform:translateX(-50%);background:white;color:#184838;padding:6px;z-index:60;pointer-events:none"></output><div id="busy" role="status">正在打开校园…</div>
 <div class="hint">左键旋转　 ·　 右键平移　 ·　 滚轮缩放　 ·　 双击聚焦</div><nav class="panel"></nav>
 <dialog><h2>银川九中 · 校园漫游</h2><p>依据校园平面图、照片和回忆制作的非官方三维漫游。可以走进教室、登上看台，也可以鸟瞰全校。</p><p>从东门沿林荫道走到钟楼，或用底部地点栏直达教学楼、操场和体育馆。点「换装」可选男女生各三套校服，包括运动服、夏季短袖和西装制服，拖动预览能看正背面。六套校服各自使用完整模型。角色先显示同款预览，高清纹理加载时可以继续走动。离线后恢复网络可点重试。</p><p>部分空间根据照片推测建模。若感到不适，请先停止体验。</p><p>四栋教学楼均可走到五楼。进楼后，沿左侧楼梯走到半层平台，向右转身，走另一跑回到走廊。二楼可走连廊。</p><p>食堂有三层。从正门进去右转，沿窗走到底，从左侧梯段上楼，半层折返。体育馆南门可以进球场，东侧有室内外看台。按 V 低头看脚步，再按一次平视，走上台阶时按住 Shift 可加速，空格可跳上台阶。</p><p>WASD 移动，鼠标拖动或方向键转头，按住移动键和 Shift 助跑，再按空格能跳得更高。手机上可一指按住方向，另一指点跳跃，加快移动速度可助跑。用滑块或 [ ] 调速，B 切换步伐起伏。按 C 切换第一、第三人称，第三人称按 R 看正面，U 选择角色和校服。走近课椅、餐凳、琴凳或长椅，按 E 坐下或起身。贴近桌椅后按住前进并跳跃，可以跳上桌面或座面。手机可同时按方向和跳跃。</p><p>按 G 打开 Blender 取景集。右上角「画质与减晕」可调视野与转头灵敏度。平稳模式下可用左右方向键分段转身。默认关闭步伐起伏，转头时若有卡顿，可以选择流畅。</p><p>底栏可横向滚动切换地点。F 切换鸟瞰，Esc 返回全景。鸟瞰时左键旋转、右键平移、滚轮缩放。</p><button class="on" id="close">继续浏览</button></dialog>
 <div id="aim" hidden></div>
@@ -124,7 +145,7 @@ nav.tucked{opacity:0;pointer-events:none}nav.tucked:focus-within{opacity:1;point
 </dialog>
 <dialog id="closet" aria-labelledby="closetTitle">
 <div class="fitting"><canvas id="mirror" width="420" height="840" aria-label="校服预览，左右拖动可旋转"></canvas><div><button id="reverse">↻ 翻面</button><button id="detail">近看</button></div></div>
-<div class="chooseOutfit"><small>银川九中　/　校园漫游 · V56</small><h2 id="closetTitle">我的校服</h2>
+<div class="chooseOutfit"><small>银川九中　/　校园漫游 · V77</small><h2 id="closetTitle">我的校服</h2>
 <div class="pair"><button id="boy">男生</button><button id="girl">女生</button></div>
 <button id="wardrobeStatus" type="button" hidden></button><div class="uniforms"><button id="tracksuit">日常运动服</button><button id="polo" hidden>夏季短袖</button><button id="formal" hidden>西装制服</button></div>
 <button id="outfitDone">回到校园</button></div></dialog>
