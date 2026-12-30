@@ -1907,9 +1907,9 @@ function gymTread77(){
  return null
 }
 function poseState(full){
- return {...student,full,x:cx,z:cz,base:level+feet,yaw:seated?seatAngle:angle,
+ return {...student,full,x:cx,z:cz,base:level+feet,yaw:seated&&transfer78>=.82?seatAngle:angle,
  tread77:gymTread77()?(.75+(14/12-.75)*runMix):0,phase:stride,turnLag,breath:Math.sin(performance.now()*.00162),look:pitch,walk:lift,run:runMix*lift,landing:squash,stairs:isStep(level),side:gaitSide,forward:gaitForward,
- crouch,seat:seated?occupied.top-level:0,jumping:air?clamp(feet*1.4,0,1):0,ground:groundAt}
+ crouch,fold78:fold78(),seat:chair78?chair78.top-chair78.base:0,jumping:air?clamp(feet*1.4,0,1):0,ground:groundAt}
 }
 // Sweep the camera boom against solid geometry. Only collect nearby triangles
 // on entering a new area, not every time the player turns.
@@ -1981,7 +1981,7 @@ function followCamera(){
   const a=sin(heading)*cos(tilt),b=sin(tilt),c=cos(heading)*cos(tilt)
  const path77=eyeFloor(true)
  const chase77=!air&&!seated&&Math.abs(path77-level)<.48&&path77!==level?path77:smoothY
- let Y=chase77+(seated?1.61:Track36.active(student)?1.81:2.29)
+ let Y=chase77+(Track36.active(student)?1.81-.20*fold78():seated?1.61:2.29)
  const distance=Track36.active(student)?Math.max(5.1,(frontView?6.36:7.6)*focal(innerWidth,innerHeight)/innerHeight):Math.max(6.2,9.9*focal(innerWidth,innerHeight)/innerHeight)
  let want=cameraHit(cx,Y,cz,a,b,c,distance+.62)-.62
  if(want<distance*.84){
@@ -2036,7 +2036,16 @@ function prepareTrackPose(s){
   return high
  }
  const center=s.floorAt(0,0)
- const offset=!s.seat&&Math.abs(center-base)<.31?center-base:0
+ const offset=Math.abs(center-base)<.31?(center-base)*(1-(s.fold78||0)):0
+ // Two short steps during the turn. Both feet are settled before sitting.
+ if(chair78&&transfer78>0&&transfer78<.69){
+  const u=transfer78/.69
+  const dx=chair78.x-stand[0],dz=chair78.z-stand[1],dist=Math.hypot(dx,dz)
+  s.phase=2*Math.PI*u
+  s.walk=Math.sin(Math.PI*u)**.8*Math.min(.85,.25+dist*.21)
+  s.forward=-(dx*S+dz*C)/Math.max(.65,dist)
+  s.side=(dx*C-dz*S)/Math.max(.65,dist)
+ }
  s.base+=offset
  // Move the pelvis along the continuous stair profile. Soles still sample actual treads.
  if(!air&&!s.seat){
@@ -2046,13 +2055,26 @@ function prepareTrackPose(s){
    s.stairs=true
   }
  }
- s.bench=s.seat&&occupied?.kind==='lane'
+ s.bench=s.seat&&chair78?.kind==='lane'
  s.motion=Track36.motion(s)
  return offset
 }
 
 
 function withCamera(draw){
+ if(!chair78||transfer78===Number(seated))return drawView78(draw)
+ const saved=[cx,cz,angle,pitch]
+ try{
+  const pos=easeView(transfer78/.76),turn=easeView(transfer78/.82)
+  const yaw=seated?angle:seatAngle,origin=seated?stand[2]:angle
+  cx=chair78.x*pos+(seated?stand[0]:cx)*(1-pos)
+  cz=chair78.z*pos+(seated?stand[1]:cz)*(1-pos)
+  angle=origin+Math.atan2(sin(yaw-origin),cos(yaw-origin))*turn
+  pitch=seated?stand[3]*(1-turn)+pitch*turn:pitch*(1-turn)
+  return drawView78(draw)
+ }finally{[cx,cz,angle,pitch]=saved}
+}
+function drawView78(draw){
  if(!walking)return draw()
  const cam=followCamera(),old=[cx,cz,eye,pitch,angle]
  const useTrack=gpu&&trackDraw&&(Track36.ready||Track36.visible)&&Track36.active(student)
@@ -3352,21 +3374,25 @@ function nearSeat(){
  }
  return best
 }
-function unseat(){
+// Logical interaction remains immediate. Only the rendered transfer is eased.
+let transfer78=0,chair78=null
+function fold78(){return easeView((transfer78-.35)/.65)}
+function unseat(animate=false){
+ if(!animate||!transfer78){transfer78=0;chair78=null}
  if(!seated)return
  ;[cx,cz,angle,pitch,level]=stand
  seated=false;occupied=null;smoothY=level;boom=0
 }
 function sit(){
  if(!walking||air)return
- if(seated)unseat()
+ if(seated)unseat(true)
  else{
   const p=nearSeat();if(!p)return
-  stand=[cx,cz,angle,pitch,level];occupied=p
+  stand=[cx,cz,angle,pitch,level];occupied=chair78=p
   angle=seatAngle=p.face==='both'?(cx>p.x?-P/4:P/4):p.face
   cx=p.x;cz=p.z;level=smoothY=p.base;pitch=0;seated=true
  }
- duckPose(false);crouch=0;stopLook();clearInput();speed=runMix=lift=squash=0;refreshEye();where();schedule()
+ duckPose(false);crouch=0;stopLook();clearInput();speed=runMix=lift=squash=0;refreshEye();where();kick();schedule()
 }
 $('#sit').onclick=sit
 // Keyboard, movement touches and the action button have separate lifetimes.
@@ -3378,6 +3404,8 @@ function clearInput(){
 function bindPad(el,k){
  el.onpointerdown=e=>{
   e.preventDefault()
+  // A quick tap may end before the next animation frame.
+  if(seated){unseat(true);refreshEye();where()}
   padTouches.set(e.pointerId,k)
   try{el.setPointerCapture(e.pointerId)}catch{}
   kick()
@@ -3435,7 +3463,7 @@ function jump(){
 }
 function refreshEye(){
  let magnitude=air?0:lift
- eye=smoothY+(seated?occupied.top-level+1.87:3.68-.59*crouch)+(bob?magnitude*((isStep(level)?.036:.022)*sin(stride*2)+.006*sin(stride))-squash*.36:0)
+ eye=smoothY+(3.68-.59*crouch+(chair78?fold78()*(chair78.top-level-1.81):0))+(bob?magnitude*((isStep(level)?.036:.022)*sin(stride*2)+.006*sin(stride))-squash*.36:0)
 }
 
 
@@ -3460,6 +3488,11 @@ function walk(i=0){
  schedule()
 }
 function advance(dt){
+ if(transfer78!==Number(seated)){
+  transfer78=clamp(transfer78+(seated?dt:-dt)/.72,0,1)
+  if(!transfer78)chair78=null
+  refreshEye()
+ }
  if(demoTime!==null){
   const previous=demoTime
   demoTime+=dt
@@ -3472,8 +3505,17 @@ function advance(dt){
  updateLook(dt,key)
  turnLag+=(clamp((angle-prevAngle)/dt,-1,1)-turnLag)*(1-Math.exp(-dt*12))
  if(Math.abs(turnLag)<.007)turnLag=0
- const forward=key('KeyW')-key('KeyS'),side=key('KeyD')-key('KeyA'),quick=key('ShiftLeft','ShiftRight');if(seated){if(forward||side){unseat();refreshEye()}else return}
- if(forward||side){gaitForward=forward/Math.hypot(forward,side);gaitSide=side/Math.hypot(forward,side)}
+ const forward=key('KeyW')-key('KeyS'),side=key('KeyD')-key('KeyA'),quick=key('ShiftLeft','ShiftRight');if(seated){if(forward||side){unseat(true);refreshEye();where()}else return}
+ if(!seated&&chair78){
+  if(air||Math.abs(level-chair78.base)>.35)transfer78=0
+  else if(forward||side)transfer78=Math.max(0,transfer78-dt*3.4)
+  if(!transfer78)chair78=null
+ }
+ if(forward||side){
+  const w=lift<.02?1:1-Math.exp(-dt*14),len=Math.hypot(forward,side)
+  gaitForward+=(forward/len-gaitForward)*w
+  gaitSide+=(side/len-gaitSide)*w
+ }
  const moving=!!(forward||side),nrm=Math.max(1,Math.hypot(forward,side))
  const ux=(side*cos(angle)-forward*sin(angle))/nrm,uz=(-forward*cos(angle)-side*sin(angle))/nrm
  const parts=Math.max(1,Math.ceil(dt*120)),h=dt/parts
@@ -3523,7 +3565,7 @@ function advance(dt){
   smoothY+=(wanted-smoothY)*(1-Math.exp(-response*h))
   if(Math.abs(smoothY-wanted)<.0004)smoothY=wanted
   const runGoal=moving&&!air&&d>1e-6?(quick?1:clamp((pace-2)/1.25,0,1)):0
-  runMix+=(runGoal-runMix)*(1-Math.exp(-h*12))
+  runMix+=(runGoal-runMix)*(1-Math.exp(-h*(moving?12:7)))
   if(!air){
    const gym=stairs&&gymTread77(), length=gym?.75+(14/12-.75)*runMix:stairs?14/12:1.35+.8*runMix
    stride+=Math.min(d*Math.PI/length,h*(gym?15:9.3+4.7*runMix))
@@ -3534,7 +3576,7 @@ function advance(dt){
     stride+=(error-Math.round(error))*Math.PI*(1-Math.exp(-d*4))*(1-runMix*10)
    }
   }
-  lift+=((!air&&d>1e-6?Math.min(1,d/h/2.8):0)-lift)*(1-Math.exp(-h*18))
+  lift+=((!air&&d>1e-6?Math.min(1,d/h/2.8):0)-lift)*(1-Math.exp(-h*(moving?18:13)))
   if(!moving&&lift<.006)lift=0
  }
  refreshEye();where()
@@ -3545,7 +3587,7 @@ function tick(t){
  last=t
  advance(elapsed)
  paint()
- if(demoTime===null&&!turnLag&&!turning()&&!keys.size&&!padTouches.size&&!lift&&!air&&!squash&&crouch===Number(duck)&&smoothY===eyeFloor()){speed=0;looping=false;return}
+ if(transfer78===Number(seated)&&demoTime===null&&!turnLag&&!turning()&&!keys.size&&!padTouches.size&&!lift&&!air&&!squash&&crouch===Number(duck)&&smoothY===eyeFloor()){speed=0;looping=false;return}
  requestAnimationFrame(tick)
 }
 
@@ -3589,7 +3631,7 @@ function stamp38(key){
  if(Track36.ready&&globalThis.trace56?.length)times38.trace=globalThis.trace56.join(' ')
  const el=$('#timing38')
  el.hidden=false
- el.textContent='v77 '+((student.girl?'g':'b')+student.kit[0])+(switchClock?' 换装':'')+' · '+Object.entries(times38).map(([k,v])=>k+' '+v).join(' · ')
+ el.textContent='v78 '+((student.girl?'g':'b')+student.kit[0])+(switchClock?' 换装':'')+' · '+Object.entries(times38).map(([k,v])=>k+' '+v).join(' · ')
 }
 let selectedKit=''
 function ensureTrack(retry=false){

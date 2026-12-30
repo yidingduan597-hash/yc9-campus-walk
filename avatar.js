@@ -690,14 +690,14 @@ const Track36=(()=>{
  const sat=t=>Math.max(0,Math.min(1,t))
  const ease=t=>sat(t)**2*(3-2*sat(t))
  function motion(s){
-  const walk=s.walk,run=s.run,jump=s.jumping,sit=s.seat
+  const walk=s.walk,run=s.run,jump=s.jumping,sit=s.seat,fold=s.fold78??(sit?1:0)
   const pace=sat(run/Math.max(.001,walk))
   const beat=(s.phase/Math.PI+16)%1
   const stance=.55-.20*pace
   const flight=.034*run*Math.sin(Math.PI*sat((beat-.70)/.30))**2
   const contact=.5+.5*Math.cos(2*s.phase-.80)
-  const drop=sit?sit+.163-1.98:
-    walk*(-.030-.047*contact)+run*(-.028-.022*contact)+flight-.085*jump-(s.landing||0)-.59*(s.crouch||0)
+  const drop=fold*(sit+.163-1.98)+(1-fold)*(
+    walk*(-.030-.047*contact)+run*(-.028-.022*contact)+flight-.085*jump-(s.landing||0)-.59*(s.crouch||0))
   // Rest-space outsole extent relative to each ankle. The margin covers toe roll.
   const [heel,front,width]=({bt:[.207,.47,.15],bp:[.205,.46,.145],bf:[.19,.444,.144],
     gt:[.162,.468,.141],gp:[.158,.511,.138],gf:[.167,.418,.128]})[selected]
@@ -712,9 +712,9 @@ const Track36=(()=>{
    const drift=-s.side*drive*.152
    // Widen the leading foot for a side-step without crossing ankles.
    const x=side*((selected[0]==="g"?.196:selected==="bt"?.248:.233)-(selected[0]==="g"?.028:.043)*walk-.008*run+.137*Math.abs(s.side)*walk)+drift
-   const z=sit?(s.bench?1.127:.903):-.051+dz
+   const z=fold*(s.bench?1.127:.903)+(1-fold)*(-.051+dz)
    const toe=(walk*.19+run*.34)*k*(1-u)-.092*walk*Math.sin(Math.PI*u**3)
-   const lift=walk*k*(.139+(s.stairs?.228:0))+(s.stairs?.115:.235)*run*k*(1.31-u)+flight+jump*(.28+.13*side)
+   const lift=walk*k*(.139+(s.stairs?.228:0))+(s.stairs?.115:.185)*run*k*(1.31-u)+flight+jump*(.28+.13*side)
    let ground=0
    if(s.floorAt){
     // Sample both edges and the central line. Rotating about the ankle lowers
@@ -734,9 +734,9 @@ const Track36=(()=>{
    }
    const y=.22+.010+lift+(jump?Math.max(0,ground):ground)
    const shoulder=Math.cos(2*Math.PI*(t+.023+.053*pace))*s.forward
-   const arm=.042-.249*walk*shoulder-run*(.245+.134*shoulder)+jump*(.14-.20*side)
-   const elbow=.14*walk+run*(.90-.106*shoulder)+.45*jump
-   return {x,z,y,toe,arm:sit?-.10:arm+.38*(s.crouch||0),elbow:sit?.90:elbow+.64*(s.crouch||0),lift,ground}
+   const arm=.042-.249*walk*shoulder-run*(.224+.092*shoulder)+jump*(.14-.20*side)
+   const elbow=.14*walk+run*(.84-.096*shoulder)+.45*jump
+   return {x,z,y,toe,arm:-.10*fold+(1-fold)*(arm+.38*(s.crouch||0)),elbow:.90*fold+(1-fold)*(elbow+.64*(s.crouch||0)),lift,ground}
   }
   const left=foot(1),right=foot(-1)
   return {left,right,drop}
@@ -792,7 +792,7 @@ const Track36=(()=>{
     // During a crouch carry the hem through the thigh rotation.
      // Blend toward the waist above the pleats, not across the leg opening.
      float bend=stepH.x*(1.-smoothstep(.43,.50,ax));
-     leg=mix(leg*(1.-skirt*(sit>0.?0.:.75)),(1.-arm)*(1.-smoothstep(1.74,2.03,h)),sit>0.?0.:bend);
+     leg=mix(leg*(1.-skirt*(.75*(1.-sit))),(1.-arm)*(1.-smoothstep(1.74,2.03,h)),(1.-sit)*bend);
    }
    if(leg>0.){
     // Rotate each shoe in its own ankle space, keeping the original trouser seam.
@@ -803,7 +803,7 @@ const Track36=(()=>{
     vec2 ankle=foot.yz,hip=vec2(1.98+shift,0.);
     vec2 d=hip-ankle;
     vec2 knee=(hip+ankle)*.5+normalize(vec2(-d.y,d.x))*sqrt(max(.0001,.88*.88-dot(d,d)*.25));
-    if(sit>0.)knee=vec2(max(hip.x,ankle.x+.806),.887);
+    knee=mix(knee,vec2(max(hip.x,ankle.x+.806),.887),sit);
     float upper=clamp((h-.915)/.37,0.,1.),shoe=1.-smoothstep(.235,.40,h);
     vec2 low=mix(ankle,knee,(h-.22)/.88);
     vec2 high=mix(knee,hip,(h-1.10)/.88);
@@ -817,7 +817,7 @@ const Track36=(()=>{
      float top=1.-smoothstep(1.725,2.23,h);
      float drape=smoothstep(1.61,1.715,h);
      vec2 cloth=vec2(1.98+shift+pos.z*.62+.016, .54*top+.26*pos.z);
-     v.yz=mix(v.yz,cloth,top*drape);
+     v.yz=mix(v.yz,cloth,top*drape*sit);
     }
     if(stepH.y==5.&&sit==0.&&ax<.50)v.z+=smoothstep(1.64,1.74,h)*(1.-smoothstep(1.74,2.,h))*(.14*jump+.05*run+stepH.x*.018);
     if(stepH.y==5.&&sit==0.&&ax<.50){
@@ -849,7 +849,7 @@ const Track36=(()=>{
     v.yz=elbow+rot(-f)*(v.yz-elbow);
     v.yz=shoulder+rot(-flex.x*arm)*(v.yz-shoulder);
     n.yz=rot(-flex.x*arm-f)*n.yz;
-    v.x+=arm*side*(.017*wrist-float(sit>0.)*(stepH.y>.5?.142*(1.-smoothstep(1.96,2.64,h)):.155*wrist)+.019*walk+.048*jump+.025*run-.047*run*wrist);
+    v.x+=arm*side*(.017*wrist-sit*(stepH.y>.5?.142*(1.-smoothstep(1.96,2.64,h)):.155*wrist)+.019*walk+.048*jump+.025*run-.047*run*wrist);
    }
    float above=smoothstep(1.83,3.04,h);
    float twist=(.06*walk+.033*run)*cos(phase+.19)*action.y*(1.-smoothstep(3.06,3.48,h));
@@ -1039,7 +1039,7 @@ const Track36=(()=>{
    }else gl.uniform1i(print,0)
    U('camera',...cam);U('proj',...projection);U('dir',...angles)
    U('model',s.x,s.base,s.z,s.yaw)
-   U('gait',s.walk,s.run,s.jumping,s.seat)
+   U('gait',s.walk,s.run,s.jumping,s.fold78??(s.seat?1:0))
    const {left:L,right:R,drop}=s.motion||motion(s)
    U('action',s.phase,s.forward,s.side,drop)
    U('leftFoot',L.x,L.y,L.z,L.toe)
@@ -1168,9 +1168,13 @@ function unpack76(bytes,p,out,start,n,nv){
  // Keep at most two active HTTP transfers across both halves and all selections.
  const resident41=new Map(), drafts=new Map(), jobs=new Map(), waiters=[]
  let busy=0
- function pump(){
+ function slots78(){
   const net=globalThis.navigator?.connection
-  const limit=net?.saveData||/2g/.test(net?.effectiveType||'')?1:2
+  if(net?.saveData||/2g/.test(net?.effectiveType||''))return 1
+  return limited43?3:4
+ }
+ function pump(){
+  const limit=slots78()
   while(busy<limit&&waiters.length){
    const j=waiters.shift()
    if(j.signal.aborted){j.reject(Error('已切换'));continue}
@@ -1288,7 +1292,7 @@ function unpack76(bytes,p,out,start,n,nv){
   const advance=(i,n)=>{loaded[i]=n;progress(loaded.reduce((s,x)=>s+x,0)/total)}
   async function geometry(){
    const buffers=[]
-   // Keep the second slot productive after the texture finishes. The shared
+   // Keep available slots busy when a texture completes. The shared
    // scheduler caps all parts and garments together, including retries.
    const order=parts.map((_,i)=>i).sort((i,j)=>parts[j][1]-parts[i][1])
    let next=0
@@ -1298,7 +1302,7 @@ function unpack76(bytes,p,out,start,n,nv){
      buffers[i]=await read41(k,parts[i],signal,n=>advance(i,n))
     }
    }
-   await Promise.all([lane(),lane()])
+   await Promise.all(Array.from({length:Math.min(parts.length,slots78())},lane))
    const d56=performance.now()
    const out=await timeout41(unpack(buffers,m),30000)
    record56("mesh",d56);return out
