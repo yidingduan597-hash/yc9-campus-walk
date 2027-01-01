@@ -3807,6 +3807,12 @@ function sceneSignature(){
  for(let i=0;i<settings.length;i++)h=Math.imul(h^settings.charCodeAt(i),16777619);
  return cachedSceneSignature=(h>>>0).toString(16).padStart(8,'0');
 }
+function buildFloor88(map,i){
+ for(const h of [1.41,2.64,3.57])obstacles(map,floors[i]+h)
+ for(const [F,x,z,w,d] of furnish)if(F===i)for(let j=Math.round(2*z-d)-1;j<=Math.round(2*z+d)+1;j++)
+  map.fill(1,j*2600+Math.round(2*x-w)-1,j*2600+Math.round(2*x+w)+2)
+ return map
+}
 function buildCollision(maps){
  for(let [i,y] of floors.entries())for(let h of [1.41,2.64,3.57])obstacles(maps[i],y+h);
  for(let [F,x,z,w,d] of furnish)for(let j=Math.round(2*z-d)-1;j<=Math.round(2*z+d)+1;j++)
@@ -3847,9 +3853,18 @@ function restoreCollision(maps,data){
   return true;
  }catch(e){for(const map of maps)map.fill(0);console.warn('Collision cache unavailable; rebuilding.',e);return false}
 }
-const maps=floors.map((y,i)=>i?new Uint8Array(grid.length):grid)
-const collisionCacheUsed=restoreCollision(maps,globalThis.yc9CollisionCache);
-if(!collisionCacheUsed)buildCollision(maps);
+// The embedded ground plane is available immediately. Derive upper floors
+// synchronously before first use, including direct upstairs spawn points.
+const ground88=globalThis.yc9CollisionCache?.ground88
+const maps=ground88?[grid]:floors.map((y,i)=>i?new Uint8Array(grid.length):grid)
+const collisionCacheUsed=restoreCollision(maps,globalThis.yc9CollisionCache)
+if(!collisionCacheUsed){
+ if(ground88)buildFloor88(grid,0)
+ else buildCollision(maps)
+}
+function floorMap88(i){
+ return maps[i]||(maps[i]=buildFloor88(new Uint8Array(grid.length),i))
+}
 window.yc9Diagnostics={collisionCached:collisionCacheUsed,triangles:V.length/12,lightingCached:false};
 let duck=false,crouch=0
 function duckPose(on){
@@ -3949,7 +3964,7 @@ function terrain(x,z){
  let floor=nearest(level,floors),F=floors.indexOf(floor)
  if(Math.abs(floor-level)>.43&&level>floor+2.15)return -1
  if(F&&!classrooms.some(([a,b,m],i)=>(x>a&&x<b&&Math.abs(z-m)<=15.03)||(F===1&&i<3&&Math.abs(x-bridges[i])<5.5&&z>=m+14.9&&z<=classrooms[i+1][2]-14.9)))return -1
- if(maps[F][id])return -1
+ if(floorMap88(F)[id])return -1
  for(const [a,b,m] of classrooms)if(x>=a+45.2&&x<=a+49.6&&Math.abs(z-m+5)<=6.8)return floor+.36
  return floor
 
@@ -4279,6 +4294,8 @@ function timing82(){
   const gap=a.decode-(detailed?row.responseEnd:a.end)
   lines.push((gap>100?'待读 '+fmt(gap)+'  ':'')+'解码 '+fmt(a.ready-a.decode)+'  GPU提交 '+fmt(a.gpu)+'  第'+a.attempt+'次')
  }
+ const d=globalThis.hd88
+ if(d&&d.k===a?.k)lines.push('高清 · '+(d.loaded/1e6).toFixed(1)+'/'+(d.total/1e6).toFixed(1)+' MB · 缓存 '+(d.cached/1e6).toFixed(1)+' MB · 并发 '+d.slots+' · 重试 '+d.retries+(d.decode!=null?' · 网格 '+Math.round(d.decode)+'ms':''))
  return lines.length?'\n'+lines.join('\n'):''
 }
 const times38={}
@@ -4292,7 +4309,7 @@ function stamp38(key){
  if(times38[key]||(!diagnostics81&&!new URLSearchParams(globalThis.location?.search).has('timing')))return
  times38[key]=((performance.now()-switchClock)/1000).toFixed(2)+'s'
  if(diagnostics81&&typeof performance.getEntriesByType==='function'){
-   const entries=performance.getEntriesByType('resource').filter(e=>e.startTime>=switchClock&&/\.(bin|webp|jpg)(\?|$)/i.test(e.name))
+   const entries=performance.getEntriesByType('resource').filter(e=>e.startTime>=switchClock&&/\.(bin|webp|jpg|dat)(\?|$)/i.test(e.name))
    const bytes=entries.reduce((sum,e)=>sum+(e.transferSize||0),0)
    times38['人物传输估计']=bytes?(bytes/1e6).toFixed(2)+' MB':'缓存或未知'
    times38['请求']=entries.length
@@ -4300,7 +4317,7 @@ function stamp38(key){
  if(Track36.ready&&globalThis.trace56?.length)times38.trace=globalThis.trace56.join(' ')
  const el=$('#timing38')
  el.hidden=false
- el.textContent='v87 '+((student.girl?'g':'b')+student.kit[0])+(switchClock?' 换装':'')+' · '+Object.entries(times38).map(([k,v])=>k+' '+v).join(' · ')+(diagnostics81?timing82():'')
+ el.textContent='v88 '+((student.girl?'g':'b')+student.kit[0])+(switchClock?' 换装':'')+' · '+Object.entries(times38).map(([k,v])=>k+' '+v).join(' · ')+(diagnostics81?timing82():'')
 }
 let selectedKit=''
 function status80(message,percent=0){
@@ -4346,7 +4363,11 @@ function ensureTrack(retry=false){
   refreshStudent();schedule()
  },(percent,fast)=>{
   if(!gpu||!trackDraw||!loadingTrack)return
-  status80(percent===99&&!fast?'高清资源处理中':(fast?'载入预览':Track36.visible?'预览中 · 高清加载':'载入高清校服')+' '+percent+'%',percent)
+  const net88=globalThis.hd88
+  if(!fast&&net88&&net88.loaded<net88.total){
+   const mb=n=>(n/1e6).toFixed(1)
+   status80('高清 '+mb(net88.loaded)+' / '+mb(net88.total)+' MB · '+percent+'%',percent)
+  }else status80(percent===99&&!fast?'高清资源处理中':(fast?'载入预览':Track36.visible?'预览中 · 高清加载':'载入高清校服')+' '+percent+'%',percent)
   if(percent===0&&!fast&&Track36.visible){schedule();if(outfitDialog.open)fitting()}
   if(!Track36.visible&&outfitDialog.open&&percent===0)fitting()
  })
