@@ -1205,11 +1205,12 @@ function unpack76(bytes,p,out,start,n,nv,base=0){
   const net=globalThis.navigator?.connection
   if(net?.saveData||/2g/.test(net?.effectiveType||''))return 1
   if(Date.now()<congestedUntil79)return 2
-  return limited43?3:4
+  // High RTT on Pages makes sequential waves expensive. Bound memory on mobile.
+  return /3g/.test(net?.effectiveType||'')?3:limited43?5:6
  }
  function pump(){
-  if(stocking82)return
-  const limit=slots78()
+  if(stocking82&&busy>=1)return
+  const limit=stocking82?1:slots78()
   while(busy<limit&&waiters.length){
    const j=waiters.shift()
    if(j.signal.aborted){j.reject(Error('已切换'));continue}
@@ -1233,6 +1234,7 @@ function unpack76(bytes,p,out,start,n,nv,base=0){
    if(pending.url!==url)pending.ctl.abort()
   }
   const ahead=pending?.url===url?pending:null
+  if(ahead?.split){ahead.progress=progress;progress(ahead.received)}
   if(ahead)signal.addEventListener('abort',()=>ahead.ctl.abort(),{once:true})
   if(raw&&!cold41&&stock82.has(k)){
    if(stat)stat.cache=true
@@ -1264,13 +1266,50 @@ function unpack76(bytes,p,out,start,n,nv,base=0){
     if(bytes.byteLength!==oldSize)throw Error('cache size')
     return verified(bytes,oldHash)
    })(),1000)
-   ahead?.ctl.abort();if(stat)stat.cache=true;progress(size);return buf
+   ahead?.ctl.abort();if(stat)stat.cache=true
+   if(!raw&&globalThis.hd88?.k===k&&!signal.aborted)globalThis.hd88.cached+=size
+   progress(size);return buf
   }catch{}
+  const link=globalThis.navigator?.connection
+  const prev=globalThis.preview82
+  const slow=prev?.end-prev?.start>2300||link?.downlink<3
+  if(!raw&&!signal.aborted&&slow&&/\.webp$/.test(name)&&size>5000000&&slots78()>1&&globalThis.crypto?.subtle){
+   const stop=new AbortController(),cancel=()=>stop.abort()
+   signal.addEventListener('abort',cancel,{once:true})
+   if(signal.aborted)cancel()
+   try{
+    const out=new Uint8Array(size)
+    let got=0
+    await Promise.all([0,1,2].map(i=>scheduleIO(stop.signal,async()=>{
+     const lo=Math.floor(i*size/3),hi=Math.floor((i+1)*size/3)
+     const r=await timeout41(fetch(url,{signal:stop.signal,headers:{Range:'bytes='+lo+'-'+(hi-1)},credentials:'omit',referrerPolicy:'no-referrer'}),22000)
+     if(r.status!==206||r.headers.get('Content-Range')!=='bytes '+lo+'-'+(hi-1)+'/'+size||r.headers.get('Content-Encoding'))throw Error('range')
+     const reader=r.body.getReader()
+     let at=lo
+     for(;;){
+      const {value,done}=await timeout41(reader.read(),22000)
+      if(done)break
+      if(at+value.length>hi)throw Error('range size')
+      out.set(value,at);at+=value.length;got+=value.length;progress(got)
+     }
+     if(at!==hi)throw Error('range short')
+    })))
+    const buf=await verified(out.buffer,hash)
+    if(signal.aborted)throw Error('已切换')
+    if(cache)try{cache.put(url,new Response(buf)).catch(()=>{})}catch{}
+    return buf
+   }catch(e){
+    cancel()
+    if(signal.aborted)throw e
+    progress(0)
+    if(globalThis.hd88?.k===k)globalThis.hd88.retries++
+   }finally{signal.removeEventListener('abort',cancel)}
+  }
   return scheduleIO(signal,async()=>{
    const routes=[url,url,url],began=performance.now()
    const part=kits[k].parts.findIndex(p=>p[0]===name)+1||(legacy81[k]||legacy81.bt).findIndex(p=>p[0]===name)+1
    const item=raw?'预览':part?'分片'+part:'贴图'
-   let pos=0
+   let pos=0,encoded=false
    const bytes=new Uint8Array(size)
    for(let i=0;i<routes.length;i++){
     if(signal.aborted)throw Error('已切换')
@@ -1280,7 +1319,7 @@ function unpack76(bytes,p,out,start,n,nv,base=0){
     try{
      const t56=i===0&&ahead?.start||performance.now()
      if(stat)Object.assign(stat,{start:t56,attempt:i+1,url,headers:0})
-     let r=await timeout41(i===0&&ahead?ahead.response:fetch(routes[i],{headers:pos?{Range:'bytes='+pos+'-'}:{},priority:raw?'high':'low',cache:i||cold41?'reload':'force-cache',credentials:'omit',referrerPolicy:'no-referrer',signal:ctl.signal}),Math.min(60000,15000+size/200+(raw?0:i*9000)))
+     let r=await timeout41(i===0&&ahead?ahead.response:fetch(routes[i],{headers:pos?{Range:'bytes='+pos+'-'}:{},priority:raw?'high':'auto',cache:i||cold41?'reload':'force-cache',credentials:'omit',referrerPolicy:'no-referrer',signal:ctl.signal}),Math.min(60000,15000+size/200+(raw?0:i*9000)))
      const headers56=i===0&&ahead?.headers||performance.now()
      if(stat)stat.headers=headers56
      code=r?.status||0
@@ -1288,14 +1327,15 @@ function unpack76(bytes,p,out,start,n,nv,base=0){
      stage='传输'
      let result44
      if(r.body?.getReader){
+      encoded=!!r.headers?.get?.('Content-Encoding')
       if(r.status===206){
        if(r.headers.get('Content-Range')!=='bytes '+pos+'-'+(size-1)+'/'+size){pos=0;throw Error('分片范围错误')}
       }else pos=0
       const reader=r.body.getReader(),buf=bytes
       while(true){
-       const {value,done}=await timeout41(reader.read(),14000*(raw?1:i+1))
+       const {value,done}=await timeout41(reader.read(),(raw&&ahead?.split?45000:14000)*(raw?1:i+1))
        if(done)break
-       buf.set(value,pos);pos+=value.length;progress(pos)
+       buf.set(value,pos);pos+=value.length;if(i||!ahead?.split)progress(pos)
       }
       if(pos!==size)throw Error('资源不完整')
       if(stat)stat.end=performance.now()
@@ -1307,13 +1347,17 @@ function unpack76(bytes,p,out,start,n,nv,base=0){
      const buf=result44
      progress(size)
      if(signal.aborted)throw Error('已切换')
-     if(cache)try{cache.put(url,new Response(buf)).catch(()=>{})}catch{}
+     if(cache)try{cache.put(url,new Response(buf)).then(()=>{
+      if(raw&&k==='bt')try{localStorage.setItem('yc9.preview88',name)}catch{}
+     }).catch(()=>{})}catch{}
      return buf
     }catch(e){
      abort()
      if(!signal.aborted&&e.message==='下载超时')congestedUntil79=Date.now()+30000
      if(detail56&&!signal.aborted)record56('retry-'+name.slice(0,7)+'.'+i+'-'+pos,performance.now())
-     if(pos>=size)pos=0
+     // HTTP byte ranges refer to the encoded representation, not decoded stream offsets.
+     if(encoded||pos>=size||ahead?.split)pos=0
+     if(!raw&&globalThis.hd88?.k===k&&!signal.aborted)globalThis.hd88.retries++
      if(signal.aborted)throw e
      if(i===routes.length-1){
       // Only fixed labels, status codes and elapsed time are shown locally.
@@ -1446,7 +1490,9 @@ function unpack76(bytes,p,out,start,n,nv,base=0){
   }
   const {parts,nv,ni,jpgBytes,jpg,mesh}=m
   const total=parts.reduce((s,p)=>s+p[1],jpgBytes)+(m.face?.[1]||0),loaded=[]
-  const advance=(i,n)=>{loaded[i]=n;progress(loaded.reduce((s,x)=>s+x,0)/total)}
+  const metrics={k,total,loaded:0,cached:0,retries:0,slots:slots78()}
+  if(!signal.aborted)globalThis.hd88=metrics
+  const advance=(i,n)=>{metrics.loaded+=n-(loaded[i]||0);loaded[i]=n;progress(metrics.loaded/total)}
   async function geometry(){
    const buffers=[]
    // Keep available slots busy when a texture completes. The shared
@@ -1462,7 +1508,7 @@ function unpack76(bytes,p,out,start,n,nv,base=0){
    await Promise.all(Array.from({length:Math.min(parts.length,slots78())},lane))
    const d56=performance.now()
    const out=await timeout41(unpack(buffers,m,null,predict),30000)
-   record56("mesh",d56);return out
+   metrics.decode=performance.now()-d56;record56("mesh",d56);return out
   }
   const [img,bin,face]=await Promise.all([read41(k,[m.image,jpgBytes,jpg],signal,n=>advance(parts.length,n)).then(image41),geometry(),
    m.face?read41(k,m.face,signal,n=>advance(parts.length+1,n)).then(image41):null])
@@ -1494,12 +1540,16 @@ function unpack76(bytes,p,out,start,n,nv,base=0){
   globalThis.preview82={k:selected,cache:true,memory:true}
   const ticket=++generation,keys=required41(selected),started=performance.now()
   diagnostic80=''
+  globalThis.hd88=null
   // Only publish a verified, complete mesh. A partial outfit never enters the renderer.
   async function pair(fast){
-   let last=-1
+   let last=-1,lastBytes=0,lastTime=0
    const body=await request41(selected,fast,n=>{
     const p=Math.min(99,Math.floor(100*n))
-    if(ticket===generation&&p!==last){last=p;progress(p,fast)}
+    const now=performance.now(),bytes=globalThis.hd88?.loaded||0
+    if(ticket===generation&&(p!==last||(!fast&&bytes!==lastBytes&&now-lastTime>250))){
+     last=p;lastTime=now;lastBytes=bytes;progress(p,fast)
+    }
    })
    if(ticket===generation){
     data=body
@@ -1510,12 +1560,6 @@ function unpack76(bytes,p,out,start,n,nv,base=0){
    try{await pair(true)}catch(e){if(ticket===generation)console.warn(e)}
   }
   if(ticket!==generation)return
-  // When inspecting outfits on a slow link, give a second selection time to cancel.
-  const stat=globalThis.preview82
-  if(stat?.ready&&stat.ready-stat.entered>3200&&globalThis.document?.querySelector?.('#closet')?.open){
-   await new Promise(ok=>setTimeout(ok,1300))
-   if(ticket!==generation)return
-  }
   try{await pair(false)}catch(e){if(ticket===generation){failed=true;resume80=true
    diagnostic80=e.summary80||selected+' 资源处理失败 · '+((performance.now()-started)/1000).toFixed(1)+'秒'
    console.warn(diagnostic80)}}
