@@ -98,7 +98,8 @@ group('02  西侧水渠与绿岸')
 line(-18,244,136,1335,145,'#a2b782',-1.6)
 line(-18,244,136,1335,113,'#d4d4bc',-1.4);line(-18,244,136,1335,92,'#68acb2',-1.3)
 for(let i=0;i<700;i++){let z=258+rnd()*1065;flat(-18+(z-244)*.141+(rnd()-.5)*78,z,1+rnd()*11,.34,rnd()<.5?'#8cc8c4':'#5da4ae',-1.2)}
-function way(x,z,X,Z,w=18){line(x,z,X,Z,w+7,stone,.052);line(x,z,X,Z,w,road,.067)}
+const roadFaces86=[]
+function way(x,z,X,Z,w=18){roadFaces86.push(used);line(x,z,X,Z,w+7,stone,.052);line(x,z,X,Z,w,road,.067)}
 way(473,1321,473,517,26);way(451,769,1141,769,26)
 way(1000,768,1000,1244);way(990,1242,295,1242);way(774,775,774,1025,14);way(1110,1022,474,1022,13)
 way(609,1020,609,1248,13);way(606,1142,990,1142,13);way(470,923,771,923,13);way(474,920,227,920,13);way(175,590,258,1204,11);way(480,521,480,181,16);way(113,332,481,332,13);way(200,459,194,333,10);way(480,226,684,226,13);way(480,452,680,452,12)
@@ -1195,6 +1196,8 @@ function gatherLeaves(){
  for(let i=0;i<3;i++){
  let a=i*P/6+random()*.55,size=r*(1.06+random()*.28),u=size*cos(a),v=size*sin(a),w=size*.87
  let A=[x-u,y-w,z-v,-1],B=[x+u,y-w,z+v,-2],C=[x+u,y+w,z+v,-4],D=[x-u,y+w,z-v,-3]
+ // Encode the whole crown, including the low tips, into the card tag.
+ if(y>4)for(const p of [A,B,C,D])p[3]-=4
  all.push(...A,...B,...C,...A,...C,...D)
  }}
  return new Float32Array(all)
@@ -2540,7 +2543,7 @@ function gpuStart(gl){
   f-=16777216.;
   if(proj.w>0.){gl_Position=vec4(2.,2.,2.,1.);return;}
  }
-float lid=-f-1.; photo=f< -8.?vec3((vec2(mod(-f-16.,2048.),floor((-f-16.)/2048.))+.5)/2048.,1.):vec3(0.);leafUV=f<0.&&f> -8.?vec3(mod(lid,2.),floor(lid*.5),1.):vec3(0.);
+float lid=mod(-f-1.,4.); photo=f< -8.?vec3((vec2(mod(-f-16.,2048.),floor((-f-16.)/2048.))+.5)/2048.,1.):vec3(0.);leafUV=f<0.&&f>= -8.?vec3(mod(lid,2.),floor(lid*.5),f< -4.?2.:1.):vec3(0.);
  rgb=mod(floor(f/vec3(1.,256.,65536.)),256.)/255.;
  vec2 xz=point.xz-vec2(620.,680.);
  float r=dot(xz,vec2(${LB},${LA}));
@@ -2711,7 +2714,7 @@ void main(){
 
  vec4 sampleLeaf=texture2D(leaves,leafUV.xy); float coverage=1.;
  if(leafUV.z>.5){
-  bool twig=climate.x==3.&&world.y>4.&&viewMode.y==0.;
+  bool twig=climate.x==3.&&leafUV.z>1.5&&viewMode.y==0.;
   if(twig)sampleLeaf=texture2D(reflected,leafUV.xy);
   // Gradually filter sparse subpixel leaves instead of hard mip transitions.
   float leafWidth=.0;
@@ -2905,7 +2908,7 @@ if(y<1.6){
  }
  if(y<.5&&abs(b-a)<25.0&&a<158.0){
  grade+=.064*mottling+.029*diffuse+.019*(detail.a-.5)*fade;
- if(abs(y-.067)<.002){
+ if(distance(rgb,vec3(120.,129.,134.)/255.)<.002){
   grade*=.91;
   float across=abs(wx-473.);
   if(across<13.&&wz>815.&&wz<1231.){
@@ -3097,8 +3100,14 @@ a=a*grade;b=b*grade;c=c*grade;
     vec3 tint=mix(vec3(.51,.52,.14),vec3(.97,.61,.093),smoothstep(.28,.71,phase));
     color=mix(tint,vec3(.81,.224,.062),smoothstep(.81,1.14,phase))*value;
    }else{
-    vec3 bark=vec3(.25,.275,.264)*value;
-    color=y>4.&&leafUV.z>.5&&viewMode.y==0.?sourceColor:mix(bark,vec3(.82,.88,.92)*(.61+.48*value),smoothstep(.22,.77,detail.g+.28*mottling));
+    // Snow rests on the upper leaves. Keep the shaded underside evergreen.
+    if(leafUV.z>1.5&&viewMode.y==0.)color=sourceColor;
+    else {
+     float top=leafUV.z>.5?leafUV.y:smoothstep(.55,2.3,y);
+     float frost=smoothstep(.45,.81,top+.13*mottling+.14*(value-.65));
+     vec3 needles=vec3(.187,.272,.202)*(.59+.57*value);
+     color=mix(needles,vec3(.812,.871,.921)*(.87+.16*value),frost);
+    }
    }
   }else if(climate.x==3.&&viewMode.y==0.&&world.y>-.12&&abs(normal.y)>.84){
    float roof=texture2D(depthPass,(floor(clamp(world.xz,vec2(0.),vec2(1535.)))+.5)/2048.).r*85.;
@@ -3151,7 +3160,49 @@ a=a*grade;b=b*grade;c=c*grade;
  function filter41(){
   if(aniso41)gl.texParameterf(gl.TEXTURE_2D,aniso41.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(4,gl.getParameter(aniso41.MAX_TEXTURE_MAX_ANISOTROPY_EXT)))
  }
- let geo=V.slice()
+ // Cut each junction once in plan view. First road owns overlapping asphalt.
+ // Keep V and face numbers intact for collision, baked lighting and the software renderer.
+ const pavement86=[],hidden86=[]
+ for(const offset of [24,0]){
+  const occupied=[]
+  for(const start of roadFaces86){
+   const i=start+offset
+   const rect=[0,4,8,20].map(k=>[V[i+k],V[i+k+2]])
+   let pieces=[rect]
+   for(const clip of occupied){
+    const outside=[]
+    for(let poly of pieces){
+     for(let j=0;j<4&&poly.length>=3;j++){
+      const [x,z]=clip[j],[u,v]=clip[(j+1)%4]
+      const side=([a,b])=>(u-x)*(b-z)-(v-z)*(a-x)
+      const keep=[],rest=[]
+      let a=poly[poly.length-1],d=side(a)
+      for(const b of poly){
+       const e=side(b)
+       if(d*e<0){
+        const t=d/(d-e),cut=[a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1])]
+        keep.push(cut);rest.push(cut)
+       }
+       if(e<=0)keep.push(b)
+       if(e>=0)rest.push(b)
+       a=b;d=e
+      }
+      if(rest.length>=3)outside.push(rest)
+      poly=keep
+     }
+    }
+    pieces=outside
+   }
+   occupied.push(rect)
+   hidden86.push(i)
+   for(const poly of pieces)for(let j=2;j<poly.length;j++)
+    for(const [x,z] of [poly[0],poly[j-1],poly[j]])pavement86.push(x,V[i+1],z,V[i+3])
+  }
+ }
+ let geo=new Float32Array(V.length+pavement86.length)
+ geo.set(V);geo.set(pavement86,V.length)
+ for(const i of hidden86)geo.fill(0,i,i+24)
+ const renderChunks86=chunks.concat(chunkify(new Float32Array(pavement86)).map(([a,b,...bounds])=>[a+V.length,b+V.length,...bounds]))
  for(let start=0;start<geo.length;start+=12){
   const x=geo[start],z=geo[start+2],y=geo[start+1]
   if(z<270||z>424||x<637.99||x>695.01||(x>665.01&&x<667.99))continue
@@ -3374,8 +3425,11 @@ gl.activeTexture(gl.TEXTURE0)
      vec3 d=(x+y)*.5-c;
      float impulse=abs(dot(d,vec3(.28,.59,.13)));
      // Narrow bright ridges and dark gaps at a distance need more coverage.
-     float peak=clamp(dot((x-c),(y-c))*6.,0.,1.);
-     gl_FragColor=vec4(c+d*((.52+.13*peak)*smoothstep(.022,.136,impulse)),1.);
+     float peak=clamp(dot((x-c),(y-c))*9.,0.,1.);
+     vec3 axis=abs(x-c)+abs(y-c);
+     vec3 bias=abs(x-y);
+     float ridge=smoothstep(.075,.34,dot(axis+.35*bias,vec3(.28,.59,.13)));
+     gl_FragColor=vec4(c+d*((.55+.13*peak+.20*ridge)*smoothstep(.012,.096,impulse)),1.);
     }`]]){
     const sh=gl.createShader(type)
     if(!sh)return
@@ -3414,7 +3468,7 @@ gl.activeTexture(gl.TEXTURE0)
   gl.uniform4f(dir,cos(angle),sin(angle),sin(pitch),cos(pitch))
   gl.uniform4f(cam,cx,walking?eye:0,cz,walking?0:arm)
   gl.uniform4f(proj,2*f/w,2*f/h,walking?.33:arm?12:0,walking?.00064:0)
- const ranges=visible(chunks,w,h)
+ const ranges=visible(renderChunks86,w,h)
   const floorY=reflectionPlane(cx,cz,level)
   const doMirror=floorY>0
   const boundary77=Math.min(cx-355,419-cx,cz-527,544.55-cz,Math.max(406.5-cx,cz-541))
@@ -4194,7 +4248,7 @@ function stamp38(key){
  if(Track36.ready&&globalThis.trace56?.length)times38.trace=globalThis.trace56.join(' ')
  const el=$('#timing38')
  el.hidden=false
- el.textContent='v85 '+((student.girl?'g':'b')+student.kit[0])+(switchClock?' 换装':'')+' · '+Object.entries(times38).map(([k,v])=>k+' '+v).join(' · ')+(diagnostics81?timing82():'')
+ el.textContent='v86 '+((student.girl?'g':'b')+student.kit[0])+(switchClock?' 换装':'')+' · '+Object.entries(times38).map(([k,v])=>k+' '+v).join(' · ')+(diagnostics81?timing82():'')
 }
 let selectedKit=''
 function status80(message,percent=0){
