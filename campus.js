@@ -1964,8 +1964,7 @@ a=a*grade;b=b*grade;c=c*grade;
 if(season85!==1){
  const x=X+620,z=Z+680
  if(season85===3&&y>-.1&&y<.4&&shelter85(x,z)<1){
-  let u=(x-tileX85)*512/24,v=(z-tileZ85)*512/24
-  let t=u>=0&&v>=0&&u<512&&v<512?sole85[(v|0)*512+(u|0)]*.53:0
+  let t=sample87(x,z)*.61
   a=191+a*.17-t;b=197+b*.17-t;c=205+c*.17-t;shadow*=.65
  }else if(b>a*1.12&&b>c*1.14&&y>1){
   if(season85===2){a=b*1.52;b*=.91;c*=.5}
@@ -2045,30 +2044,47 @@ function tread85(x,z,d){
  const px=cx+dz*s,pz=cz-dx*s
  if(shelter85(px,pz)>1)return
  marks85.push({x:px,z:pz,dx,dz,t:performance.now()*.001,s})
- if(marks85.length>96)marks85.shift()
+ while(marks85.length && marks85[0].t<=marks85[marks85.length-1].t-18)marks85.shift()
  revision85++
 }
-// Draw sole, arch and separate heel on a local 24-unit tile. Never attach prints to the camera.
-const sole85=new Uint8Array(512*512)
-let tileX85=0,tileZ85=0,lastMark85=-1,nextFade85=0
+// Sparse 3-unit world cells. Two lookup planes live below the shelter map.
+ // The right strip holds 1024 padded 32x32 cells. Neither depends on yaw.
+const sole85=new Uint8Array(512*2048),cells87=new Uint8Array(512*1024)
+let lastMark85=-1,nextFade85=0,rows87=0
+function sample87(x,z){
+ const i=Math.floor(x/3),j=Math.floor(z/3),k=i+j*512
+ if(i<0||j<0||i>=512||j>=512||!cells87[k])return 0
+ return sole85[(cells87[k]-1)*32+1+Math.floor((x-3*i)*10)+512*(cells87[k+262144]*32+1+Math.floor((z-3*j)*10))]
+}
 function print85(now){
  if(lastMark85===revision85&&(!marks85.length||now<nextFade85))return false
- lastMark85=revision85;nextFade85=now+.16
+ lastMark85=revision85;nextFade85=now+.10
  marks85=marks85.filter(m=>now-m.t<18)
- sole85.fill(0)
- if(marks85.length){
-  const last=marks85[marks85.length-1]
-  tileX85=Math.floor(last.x-last.dx*6)-12;tileZ85=Math.floor(last.z-last.dz*6)-12
-  for(const m of marks85){
-   const X=(m.x-tileX85)*512/24,Z=(m.z-tileZ85)*512/24,fade=Math.min(1,(18-now+m.t)/13)
-   for(let b=Math.max(0,Math.floor(Z)-10);b<Math.min(512,Z+11);b++)for(let a=Math.max(0,Math.floor(X)-10);a<Math.min(512,X+11);a++){
-    const u=(a+.5-X)*m.dz-(b+.5-Z)*m.dx,v=(a+.5-X)*m.dx+(b+.5-Z)*m.dz
-    const r=Math.min(((u-.82*m.s)/3.06)**2+((v-2.9)/5.22)**2,((u+.8*m.s)/2.54)**2+((v+5.1)/2.94)**2,((u-5*m.s)/1.47)**2+((v+1.85)/2.73)**2)
-    const k=b*512+a
-    sole85[k]=Math.max(sole85[k],Math.round(248*fade*clamp((1.19-r)*2.6,0,1)*(Math.abs(v%2)<.48?.77:1)))
+ cells87.fill(0);sole85.fill(0,0,rows87*512)
+ let slots=0
+ for(let i=marks85.length-1;i>=0;i--){
+  const m=marks85[i],fade=Math.min(1,(18-now+m.t)/13)
+  const X=m.x*10,Z=m.z*10
+  for(let j=Math.floor((Z-6)/30);j<=Math.floor((Z+6)/30);j++)
+   for(let h=Math.floor((X-6)/30);h<=Math.floor((X+6)/30);h++){
+    if(h<0||j<0||h>=512||j>=512)continue
+    const key=h+j*512
+    if(!cells87[key]){
+     if(slots>=1024)continue
+     cells87[key]=1+(slots%16);cells87[key+262144]=slots>>4;slots++
+    }
+    const off=(cells87[key]-1)*32+cells87[key+262144]*16384
+    const x=X-h*30+1,z=Z-j*30+1
+    for(let b=Math.max(0,Math.floor(z)-5);b<Math.min(32,z+6);b++)
+     for(let a=Math.max(0,Math.floor(x)-5);a<Math.min(32,x+6);a++){
+      const u=(a+.5-x)*m.dz-(b+.5-z)*m.dx,v=(a+.5-x)*m.dx+(b+.5-z)*m.dz
+      const r=Math.min(((u-.4*m.s)/1.63)**2+((v-1.4)/2.59)**2,((u+.4*m.s)/1.36)**2+((v+2.6)/1.54)**2,((u-2.5*m.s)/.81)**2+((v+.9)/1.42)**2)
+      const k=off+b*512+a
+      sole85[k]=Math.max(sole85[k],Math.round(252*fade*clamp((1.37-r)*1.56,0,1)))
+     }
    }
-  }
  }
+ rows87=32*Math.ceil(slots/16)
  return true
 }
 const drift85=new Float32Array(2100*4)
@@ -2301,10 +2317,21 @@ function followCamera(){
  const chase77=!air&&!seated&&Math.abs(path77-level)<.48&&path77!==level?path77:smoothY
  let Y=chase77+(Track36.active(student)?1.81-.20*fold78():seated?1.61:2.29)
  const distance=Track36.active(student)?Math.max(5.1,(frontView?6.36:7.6)*focal(innerWidth,innerHeight)/innerHeight):Math.max(6.2,9.9*focal(innerWidth,innerHeight)/innerHeight)
- let want=cameraHit(cx,Y,cz,a,b,c,distance+.62)-.62
+ const sweep87=(len)=>{
+  let span=cameraHit(cx,Y,cz,a,b,c,len)
+  if((indoors(cx,cz)&&level>16&&Math.abs(cz-1226)<14&&Math.abs(cx-768)<16)||reflectionPlane(cx,cz,level)>0){
+   for(const sign of [-1,1]){
+    const r=sign*.36
+    span=Math.min(span,cameraHit(cx+r*cos(heading),Y,cz-r*sin(heading),a,b,c,span),
+      cameraHit(cx,Y+r,cz,a,b,c,span))
+   }
+  }
+  return span-.62
+ }
+ let want=sweep87(distance+.62)
  if(want<distance*.84){
   Y+=clamp(1-want/(distance*.84),0,1)*(seated?.51:1.49)
-  want=Math.min(want,cameraHit(cx,Y,cz,a,b,c,want+.62)-.62)
+  want=Math.min(want,sweep87(want+.62))
  }
  const t=performance.now(),elapsed=Math.max(0,t-boomTime);boomTime=t
  if(!boom||want<boom||elapsed>400)boom=want
@@ -3086,6 +3113,11 @@ a=a*grade;b=b*grade;c=c*grade;
    color=mix(color,vec3(.796,.843,.827),(1.-smoothstep(.031-span,.04+span,abs(across-.063)))*min(1.,.042/span));
   }
  }
+ // Reflect diffuse daylight on entrance glass and avoid deep black mullion changes.
+ if(abs(wx-598.)<24.25&&wz>425.46&&wz<426.03&&y>.45&&y<26.75&&photo.z>.5)
+  color=mix(color,vec3(.39,.506,.579)+.055*diffuse,.24);
+ if(wz>=427.&&wz<433.&&abs(wx-598.)<11.&&y>.25&&y<2.43&&abs(normal.y)>.9&&rgb.r<.52)
+  color=mix(color,vec3(.56,.526,.47),.48);
  // Season-specific materials, evaluated in campus coordinates.
  if(climate.x!=1.&&!interior&&!dining){
   bool leaf=leafUV.z>.5||(proj.w==0.&&green&&y>2.&&photo.z<.5);
@@ -3118,10 +3150,16 @@ a=a*grade;b=b*grade;c=c*grade;
       patch-=.18*(1.-smoothstep(.52,1.74,abs(abs(abs(wx-473.)-6.)-1.8)+.45*mottling));
     vec3 snow=vec3(.904,.941,.987)+.067*diffuse+.046*mottling+.035*fleck*amount;
     color=mix(color,snow,clamp(patch,0.,1.));
-    vec2 uv=(world.xz-climate.yz)/24.;
-    if(world.y<.48&&min(uv.x,uv.y)>.002&&max(uv.x,uv.y)<.998){
-     float printDepth=texture2D(depthPass,.75+uv*.25).r;
-     color=mix(color,vec3(.35,.439,.517),printDepth*.76);
+    if(world.y<.48&&min(wx,wz)>=0.&&max(wx,wz)<1536.){
+     vec2 cell=world.xz/3.;
+     vec2 lookup=(floor(cell)+vec2(.5,1536.5))/2048.;
+     float col=floor(texture2D(depthPass,lookup).r*255.+.5);
+     if(col>.5){
+      float row=floor(texture2D(depthPass,lookup+vec2(.25,0.)).r*255.+.5);
+      vec2 at=(vec2(1536.,0.)+32.*vec2(col-1.,row)+1.+30.*fract(cell))/2048.;
+      float printDepth=texture2D(depthPass,at).r;
+      color=mix(color,vec3(.265,.36,.46),printDepth*.86);
+     }
     }
    }
   }else if(y<.3&&green&&climate.x!=3.){
@@ -3388,11 +3426,15 @@ gl.activeTexture(gl.TEXTURE0)
     gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,2048,2048,0,gl.LUMINANCE,gl.UNSIGNED_BYTE,roof85())
     lastMark85=-1
    }else gl.bindTexture(gl.TEXTURE_2D,maskTex)
-   if(print85(performance.now()*.001))
-    gl.texSubImage2D(gl.TEXTURE_2D,0,1536,1536,512,512,gl.LUMINANCE,gl.UNSIGNED_BYTE,sole85)
+   if(print85(performance.now()*.001)){
+    const put=(x,z,w,h,data)=>gl.texSubImage2D(gl.TEXTURE_2D,0,x,z,w,h,gl.LUMINANCE,gl.UNSIGNED_BYTE,data)
+    put(0,1536,512,512,cells87.subarray(0,262144))
+    put(512,1536,512,512,cells87.subarray(262144))
+    if(rows87)put(1536,0,512,rows87,sole85.subarray(0,512*rows87))
+   }
    winterTree85();gl.activeTexture(gl.TEXTURE0);gl.uniform1i(depthSlot,5);gl.uniform1i(mirrorSlot,6)
   }
-  gl.uniform4f(weatherSlot,season85,tileX85,tileZ85,(performance.now()*.001)%4096)
+  gl.uniform4f(weatherSlot,season85,0,0,(performance.now()*.001)%4096)
  }
  function drawFlakes85(){
   const n=flakes85(performance.now()*.001)
@@ -3416,7 +3458,7 @@ gl.activeTexture(gl.TEXTURE0)
   for(const [type,source] of [[gl.VERTEX_SHADER,'attribute vec4 point;void main(){gl_Position=vec4(point.xy,0.,1.);}'],
    [gl.FRAGMENT_SHADER,`precision highp float;
     uniform sampler2D scene84;
-    uniform vec2 pixel;
+    uniform vec2 pixel; uniform float room87;
     void main(){
      vec2 uv=gl_FragCoord.xy*pixel;
      vec3 c=texture2D(scene84,uv).rgb;
@@ -3429,7 +3471,13 @@ gl.activeTexture(gl.TEXTURE0)
      vec3 axis=abs(x-c)+abs(y-c);
      vec3 bias=abs(x-y);
      float ridge=smoothstep(.075,.34,dot(axis+.35*bias,vec3(.28,.59,.13)));
-     gl_FragColor=vec4(c+d*((.55+.13*peak+.20*ridge)*smoothstep(.012,.096,impulse)),1.);
+     vec3 resolved=c+d*(mix(.55+.13*peak+.20*ridge,.48+.11*peak+.13*ridge,room87)*smoothstep(.012,.096,impulse));
+     // Detect alternating bright/dark lines in either axis, without moving broad contours.
+     vec3 skew=vec3(pixel.x,pixel.y,0.);
+     vec3 diag=.25*(texture2D(scene84,uv+skew.xy).rgb+texture2D(scene84,uv-skew.xy).rgb+
+                      texture2D(scene84,uv+vec2(pixel.x,-pixel.y)).rgb+texture2D(scene84,uv-vec2(pixel.x,-pixel.y)).rgb);
+     float repeatEdge=smoothstep(.004,.065,max(dot(x-c,diag-y),dot(y-c,diag-x)));
+     gl_FragColor=vec4(mix(resolved,(c+x+y+diag)*.25,mix(.62,.195,room87)*repeatEdge),1.);
     }`]]){
     const sh=gl.createShader(type)
     if(!sh)return
@@ -3437,7 +3485,7 @@ gl.activeTexture(gl.TEXTURE0)
   }
   gl.bindAttribLocation(pass,a,'point');gl.linkProgram(pass)
   if(!gl.getProgramParameter(pass,gl.LINK_STATUS)){gl.deleteProgram(pass);return}
-  const px=gl.getUniformLocation(pass,'pixel'),tex=gl.createTexture(),limit=gl.getParameter(gl.MAX_TEXTURE_SIZE)
+  const room87=gl.getUniformLocation(pass,'room87'),px=gl.getUniformLocation(pass,'pixel'),tex=gl.createTexture(),limit=gl.getParameter(gl.MAX_TEXTURE_SIZE)
   if(!tex)return
   let width=0,height=0
   return (w,h)=>{
@@ -3452,6 +3500,10 @@ gl.activeTexture(gl.TEXTURE0)
     width=w;height=h
    }else gl.copyTexSubImage2D(gl.TEXTURE_2D,0,0,0,0,0,w,h)
    gl.useProgram(pass);gl.uniform2f(px,1/w,1/h)
+   // Retain sharp close detail indoors, ramp smoothly through doorways.
+   let room=0
+   if(walking)for(const [l,r,z] of classrooms)room=Math.max(room,clamp(Math.min(cx-l+2,r-cx+2,17-Math.abs(cz-z))/4,0,1))
+   gl.uniform1f(room87,room)
    gl.disable(gl.DEPTH_TEST);gl.drawArrays(gl.TRIANGLES,0,3);gl.enable(gl.DEPTH_TEST)
    gl.useProgram(program);gl.bindTexture(gl.TEXTURE_2D,shadowTex)
   }
@@ -4248,7 +4300,7 @@ function stamp38(key){
  if(Track36.ready&&globalThis.trace56?.length)times38.trace=globalThis.trace56.join(' ')
  const el=$('#timing38')
  el.hidden=false
- el.textContent='v86 '+((student.girl?'g':'b')+student.kit[0])+(switchClock?' 换装':'')+' · '+Object.entries(times38).map(([k,v])=>k+' '+v).join(' · ')+(diagnostics81?timing82():'')
+ el.textContent='v87 '+((student.girl?'g':'b')+student.kit[0])+(switchClock?' 换装':'')+' · '+Object.entries(times38).map(([k,v])=>k+' '+v).join(' · ')+(diagnostics81?timing82():'')
 }
 let selectedKit=''
 function status80(message,percent=0){
