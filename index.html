@@ -100,10 +100,17 @@ body #trackStatus{width:max-content}#closet #wardrobeStatus,body #trackStatus{wh
 #drive.folded77{width:40px;height:40px;padding:0;background:none;box-shadow:none;backdrop-filter:none}
 #drive.folded77 #fold77{left:0}
 #drive.folded77>:not(#fold77){display:none!important}
+
+#seasons85{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#seasons85 button{background:#eff3ed;border:2px solid transparent;padding:8px 2px;border-radius:12px;font-weight:600}
+#seasons85 button:before{content:'';display:block;height:5px;margin:1px 9px 7px;border-radius:5px;background:var(--tone)}
+#season0{--tone:#df98ab}#season1{--tone:#4a9771}#season2{--tone:#d68b33}#season3{--tone:#78abcd}
+#seasons85 button.on{border-color:#20695c;background:white;color:#14463e}
+#weather85{font-size:12px;line-height:1.55;color:#47655e;margin:8px 0 16px}
 </style></head><body>
 <div id="scene"><canvas></canvas><div id="labels"></div></div>
 <header><small>YINCHUAN  /  NO. 9 HIGH SCHOOL</small><h1>银川九中<i>本部</i></h1><div id="sub"></div></header>
-<aside class="panel"><button id="walk">步行漫游</button><button id="tag">标注</button><button id="savePic">保存视图</button><button id="settings" aria-haspopup="dialog">画质与减晕</button><button id="info">说明</button></aside>
+<aside class="panel"><button id="walk">步行漫游</button><button id="tag">标注</button><button id="savePic">保存视图</button><button id="settings" aria-haspopup="dialog">四季与画质</button><button id="info">说明</button></aside>
 <div id="zoom" class="panel"><button title="正北俯视" id="orient"><span id="north">N</span></button><button id="plus" title="放大">＋</button><button id="minus" title="缩小">−</button><button id="home" title="返回全景">⌂</button></div>
 <section id="drive" aria-label="步行控制">
 <button type="button" id="fold77" aria-expanded="true" aria-label="收起步行控制">−</button><div class="driveTitle"><label for="pace">移动速度</label><output id="paceRead" for="pace">2×</output></div>
@@ -127,10 +134,12 @@ body #trackStatus{width:max-content}#closet #wardrobeStatus,body #trackStatus{wh
 })()
 </script><output id="revNotice" hidden style="position:fixed;top:14%;left:50%;transform:translateX(-50%);background:white;color:#184838;padding:6px;z-index:60;pointer-events:none"></output><div id="busy" role="status">正在打开校园…</div>
 <div class="hint">左键旋转　 ·　 右键平移　 ·　 滚轮缩放　 ·　 双击聚焦</div><nav class="panel"></nav>
-<dialog><h2>银川九中 · 校园漫游</h2><p>依据校园平面图、照片和回忆制作的非官方三维漫游。可以走进教室、登上看台，也可以鸟瞰全校。</p><p>从东门沿林荫道走到钟楼，或用底部地点栏直达教学楼、操场和体育馆。点「换装」可选男女生各三套校服，包括运动服、夏季短袖和西装制服，拖动预览能看正背面。六套校服各自使用完整模型。角色先显示同款预览，高清纹理加载时可以继续走动。离线后恢复网络可点重试。</p><p>部分空间根据照片推测建模。若感到不适，请先停止体验。</p><p>四栋教学楼均可走到五楼。进楼后，沿左侧楼梯走到半层平台，向右转身，走另一跑回到走廊。二楼可走连廊。</p><p>食堂有三层。从正门进去右转，沿窗走到底，从左侧梯段上楼，半层折返。体育馆南门可以进球场，东侧有室内外看台。按 V 低头看脚步，再按一次平视，走上台阶时按住 Shift 可加速，空格可跳上台阶。</p><p>WASD 移动，鼠标拖动或方向键转头，按住移动键和 Shift 助跑，再按空格能跳得更高。手机上可一指按住方向，另一指点跳跃，加快移动速度可助跑。用滑块或 [ ] 调速，B 切换步伐起伏。按 C 切换第一、第三人称，第三人称按 R 看正面，U 选择角色和校服。走近课椅、餐凳、琴凳或长椅，按 E 坐下或起身。贴近桌椅后按住前进并跳跃，可以跳上桌面或座面。手机可同时按方向和跳跃。</p><p>按 G 打开 Blender 取景集。右上角「画质与减晕」可调视野与转头灵敏度。平稳模式下可用左右方向键分段转身。默认关闭步伐起伏，转头时若有卡顿，可以选择流畅。</p><p>底栏可横向滚动切换地点。F 切换鸟瞰，Esc 返回全景。鸟瞰时左键旋转、右键平移、滚轮缩放。</p><button class="on" id="close">继续浏览</button></dialog>
+<dialog><h2>银川九中 · 校园漫游</h2><p>依据校园平面图、照片和回忆制作的非官方三维漫游。可以走进教室、登上看台，也可以鸟瞰全校。</p><p>从东门沿林荫道走到钟楼，或用底部地点栏直达教学楼、操场和体育馆。点「换装」可选男女生各三套校服，包括运动服、夏季短袖和西装制服，拖动预览能看正背面。六套校服各自使用完整模型。角色先显示同款预览，高清纹理加载时可以继续走动。离线后恢复网络可点重试。</p><p>部分空间根据照片推测建模。若感到不适，请先停止体验。</p><p>四栋教学楼均可走到五楼。进楼后，沿左侧楼梯走到半层平台，向右转身，走另一跑回到走廊。二楼可走连廊。</p><p>食堂有三层。从正门进去右转，沿窗走到底，从左侧梯段上楼，半层折返。体育馆南门可以进球场，东侧有室内外看台。按 V 低头看脚步，再按一次平视，走上台阶时按住 Shift 可加速，空格可跳上台阶。</p><p>WASD 移动，鼠标拖动或方向键转头，按住移动键和 Shift 助跑，再按空格能跳得更高。手机上可一指按住方向，另一指点跳跃，加快移动速度可助跑。用滑块或 [ ] 调速，B 切换步伐起伏。按 C 切换第一、第三人称，第三人称按 R 看正面，U 选择角色和校服。走近课椅、餐凳、琴凳或长椅，按 E 坐下或起身。贴近桌椅后按住前进并跳跃，可以跳上桌面或座面。手机可同时按方向和跳跃。</p><p>按 G 打开 Blender 取景集。右上角「四季与画质」可调视野与转头灵敏度。平稳模式下可用左右方向键分段转身。默认关闭步伐起伏，转头时若有卡顿，可以选择流畅。</p><p>底栏可横向滚动切换地点。F 切换鸟瞰，Esc 返回全景。鸟瞰时左键旋转、右键平移、滚轮缩放。</p><button class="on" id="close">继续浏览</button></dialog>
 <div id="aim" hidden></div>
 <dialog id="options" aria-labelledby="displayTitle">
-<h2 id="displayTitle">画质与减晕</h2>
+<h2 id="displayTitle">四季与画质</h2>
+<div id="seasons85" role="group" aria-label="季节"><button type="button" id="season0">春天</button><button type="button" id="season1">夏天</button><button type="button" id="season2">秋天</button><button type="button" id="season3">冬天</button></div>
+<p id="weather85" aria-live="polite"></p>
 <div class="quality"><button id="smooth">流畅</button><button id="hd">高清</button><button id="fine">超清</button></div>
 <div id="resolution"></div>
 <label for="fov">漫游视野<output id="angleRead"></output></label>
@@ -147,7 +156,7 @@ body #trackStatus{width:max-content}#closet #wardrobeStatus,body #trackStatus{wh
 </dialog>
 <dialog id="closet" aria-labelledby="closetTitle">
 <div class="fitting"><canvas id="mirror" width="420" height="840" aria-label="校服预览，左右拖动可旋转"></canvas><div><button id="reverse">↻ 翻面</button><button id="detail">近看</button></div></div>
-<div class="chooseOutfit"><small>银川九中　/　校园漫游 · V84</small><h2 id="closetTitle">我的校服</h2>
+<div class="chooseOutfit"><small>银川九中　/　校园漫游 · V85</small><h2 id="closetTitle">我的校服</h2>
 <div class="pair"><button id="boy">男生</button><button id="girl">女生</button></div>
 <button aria-live="polite" id="wardrobeStatus" type="button" hidden></button><div class="uniforms"><button id="tracksuit">日常运动服</button><button id="polo" hidden>夏季短袖</button><button id="formal" hidden>西装制服</button></div>
 <button type="button" id="stock82">预存其他预览 · 最多约1.6 MB</button><button id="outfitDone">回到校园</button></div></dialog>

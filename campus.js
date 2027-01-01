@@ -1832,6 +1832,7 @@ const ids=new Uint32Array(L*L);light=raster(L,L,ids);cx=1097;cz=769;span=178;nea
 const floor=Math.floor,clamp=(x,l,h)=>Math.max(l,Math.min(x,h));function step(a,b){return +(b>=a)}
 function fract(t){return t-Math.floor(t)}
 function render(w,h,pixels){if(typeof window.yc9FirstFrame!=='function')initLight()
+if(season85===3)print85(performance.now()*.001)
 let d=walking?footRaster(w,h,pixels):raster(w,h,pixels),A=cos(angle),B=sin(angle),C=sin(pitch),D=cos(pitch)
 for(let j=0;j<h;j++)for(let i=0;i<w;i++){
 let k=j*w+i;if(d[k]<-1e5){if(walking){let sky=Math.min(1,Math.max(0,(.5*h-j)/S*D-C));pixels[k]=0xff000000|(215-144*sky)|(231-99*sky)<<8|(246-32*sky)<<16}continue}let rt=walking||arm?1/d[k]:1,depth=walking?-rt:arm?arm*(1-rt):d[k],u=(i-w*.5)*rt/S,t=(j-h*.5)*rt/S,v=t*C+depth*D,y=depth*C-t*D+(walking?eye:0),X=u*A+v*B+cx-620,Z=v*A-u*B+cz-680
@@ -1957,12 +1958,131 @@ a=a*grade;b=b*grade;c=c*grade;
 
 
 }
+if(season85!==1){
+ const x=X+620,z=Z+680
+ if(season85===3&&y>-.1&&y<.4&&shelter85(x,z)<1){
+  let u=(x-tileX85)*512/24,v=(z-tileZ85)*512/24
+  let t=u>=0&&v>=0&&u<512&&v<512?sole85[(v|0)*512+(u|0)]*.53:0
+  a=191+a*.17-t;b=197+b*.17-t;c=205+c*.17-t;shadow*=.65
+ }else if(b>a*1.12&&b>c*1.14&&y>1){
+  if(season85===2){a=b*1.52;b*=.91;c*=.5}
+  else if(season85===0){a*=1.35;b*=1.13}
+  else{a=78+b*.66;c=95+b*.65;b=87+b*.66}
+ }
+}
 let n=0
 pixels[k]=0xff000000|Math.max(0,Math.min(255,a*(1-.43*shadow)+n))|Math.max(0,Math.min(255,b*(1-.36*shadow)+n))<<8|Math.max(0,Math.min(255,c*(1-.27*shadow)+n))<<16
-}}
+}
+if(season85!==1&&walking){
+ const n=flakes85(performance.now()*.001)
+ for(let i=0;i<n;i+=4){
+  const x=drift85[i],y=drift85[i+1],z=drift85[i+2],v=(x-cx)*B+(z-cz)*A,depth=-v*D-(y-eye)*C
+  const [u,b]=footProject(x,y,z),k=(b|0)*w+(u|0)
+  if(u>0&&u<w&&b>0&&b<h&&1/depth>d[k])pixels[k]=season85===3?0xfffcffff:season85===2?0xff299bef:0xffe4ceff
+ }
+}
+}
 
 
 
+
+
+// World-space weather. All clocks use monotonic seconds, independent of simulation ticks.
+const year85=['春','夏','秋','冬'],hints85=['新叶初展，花瓣随风飘落','浓荫晴空，保留原来的盛夏光照','金黄与枫红交错，落叶随风翻转','雪地会留下脚印，约 18 秒后被新雪覆盖']
+let season85=1,cover85=null,marks85=[],step85=0,left85=false,revision85=0
+try{const v=Number(localStorage.getItem('yc9.season85')??1);if(Number.isInteger(v)&&v>=0&&v<=3)season85=v}catch{}
+function setSeason85(n){
+ if(n!==season85){
+  step85=0;marks85=[];revision85++;season85=n
+  try{localStorage.setItem('yc9.season85',String(n))}catch{}
+  schedule()
+ }
+ for(let j=0;j<4;j++){
+  const el=$('#season'+j)
+  el.classList.toggle('on',n===j);el.setAttribute?.('aria-pressed',String(n===j))
+ }
+ $('#weather85').textContent=hints85[n]
+}
+function roof85(){
+ // Rasterize the actual shelter geometry once. Keep foliage permeable to snowfall.
+ if(cover85)return cover85
+ const data=cover85=new Uint8Array(2048*2048)
+ for(let g=0;g<groups.length;g++){
+  if(/林带|绿化|林荫|垂柳|海棠|绿篱|教学区庭院|名人|胸像/.test(groups[g].name))continue
+  for(let i=4*groups[g].start,end=g+1<groups.length?4*groups[g+1].start:V.length;i<end;i+=12){
+   const y=V[i+1],Y=V[i+5],H=V[i+9]
+   if(Math.max(y,Y,H)<3)continue
+   const x=V[i],X=V[i+4],A=V[i+8],z=V[i+2],Z=V[i+6],B=V[i+10]
+   const dx=X-x,dz=Z-z,ex=A-x,ez=B-z,det=dx*ez-dz*ex
+   if(Math.abs(det)<.0001)continue
+   const x0=Math.max(0,Math.floor(Math.min(x,X,A))),x1=Math.min(1535,Math.ceil(Math.max(x,X,A)))
+   const z0=Math.max(0,Math.floor(Math.min(z,Z,B))),z1=Math.min(1535,Math.ceil(Math.max(z,Z,B)))
+   for(let b=z0;b<z1;b++)for(let a=x0;a<x1;a++){
+    const u=((a+.5-x)*ez-(b+.5-z)*ex)/det,v=(dx*(b+.5-z)-dz*(a+.5-x))/det
+    if(u<-.0001||v<-.0001||u+v>1.0001)continue
+    const k=b*2048+a
+    data[k]=Math.max(data[k],Math.min(255,Math.round(3*(y+u*(Y-y)+v*(H-y)))))
+   }
+  }
+ }
+ return data
+}
+function shelter85(x,z){
+ return x<0||x>=1536||z<0||z>=1536?0:roof85()[Math.floor(z)*2048+Math.floor(x)]/3
+}
+function tread85(x,z,d){
+ if(season85!==3||air||seated||transfer78||d===0||level>.42||indoors(cx,cz)||shelter85(cx,cz)>1){
+  step85=0;return
+ }
+ step85+=d
+ const stride=1.24+.84*runMix
+ if(step85<stride)return
+ step85-=stride
+ const dx=(cx-x)/d,dz=(cz-z)/d,s=(left85=!left85)?.223:-.223
+ const px=cx+dz*s,pz=cz-dx*s
+ if(shelter85(px,pz)>1)return
+ marks85.push({x:px,z:pz,dx,dz,t:performance.now()*.001,s})
+ if(marks85.length>96)marks85.shift()
+ revision85++
+}
+// Draw sole, arch and separate heel on a local 24-unit tile. Never attach prints to the camera.
+const sole85=new Uint8Array(512*512)
+let tileX85=0,tileZ85=0,lastMark85=-1,nextFade85=0
+function print85(now){
+ if(lastMark85===revision85&&(!marks85.length||now<nextFade85))return false
+ lastMark85=revision85;nextFade85=now+.16
+ marks85=marks85.filter(m=>now-m.t<18)
+ sole85.fill(0)
+ if(marks85.length){
+  const last=marks85[marks85.length-1]
+  tileX85=Math.floor(last.x-last.dx*6)-12;tileZ85=Math.floor(last.z-last.dz*6)-12
+  for(const m of marks85){
+   const X=(m.x-tileX85)*512/24,Z=(m.z-tileZ85)*512/24,fade=Math.min(1,(18-now+m.t)/13)
+   for(let b=Math.max(0,Math.floor(Z)-10);b<Math.min(512,Z+11);b++)for(let a=Math.max(0,Math.floor(X)-10);a<Math.min(512,X+11);a++){
+    const u=(a+.5-X)*m.dz-(b+.5-Z)*m.dx,v=(a+.5-X)*m.dx+(b+.5-Z)*m.dz
+    const r=Math.min(((u-.82*m.s)/3.06)**2+((v-2.9)/5.22)**2,((u+.8*m.s)/2.54)**2+((v+5.1)/2.94)**2,((u-5*m.s)/1.47)**2+((v+1.85)/2.73)**2)
+    const k=b*512+a
+    sole85[k]=Math.max(sole85[k],Math.round(248*fade*clamp((1.19-r)*2.6,0,1)*(Math.abs(v%2)<.48?.77:1)))
+   }
+  }
+ }
+ return true
+}
+const drift85=new Float32Array(2100*4)
+function flakes85(now){
+ if(!walking||season85===1||shelter85(cx,cz)>eye+.65)return 0
+ const snow=season85===3,count=(snow?2100:260)*(picture.quality==='smooth'?.5:1)
+ let k=0
+ for(let i=1;i<=count;i++){
+  const seed=i*.618033989,t=now*(.74+.5*(seed%1)),a=i*7.924
+  const x=cx+((i*13.279+t*1.1+Math.sin(t+a)*.53-cx)%42+63)%42-21
+  const z=cz+((i*23.786+t*.37+Math.cos(t*.85+a)*.62-cz)%42+63)%42-21
+  const y=eye+((i*5.193-t*(snow?2.87:1.96)-eye)%21+42)%21-5
+  if(y<.25||y<shelter85(x,z)||(!snow&&y>15))continue
+  drift85[k++]=x;drift85[k++]=y;drift85[k++]=z;drift85[k++]=.55+(seed%1)*.77
+ }
+ return k
+}
 
 let walking=false,eye=3.86,zoom=1
 const defaults={quality:'hd',fov:82,turn:55,bob:false,reticle:true,lag:45,snap:false}
@@ -2389,7 +2509,7 @@ function gpuStart(gl){
  gl.attachShader(program,sh)}
  add(gl.VERTEX_SHADER,`
  precision highp float;
- attribute vec4 point;
+ attribute vec4 point;uniform bool drifting;uniform vec4 climate;
  uniform vec4 dir,cam,proj;uniform vec4 viewMode,renderInfo;
  varying vec3 rgb;
  varying vec3 shade; varying vec3 world; varying vec3 leafUV; varying vec3 photo;
@@ -2411,6 +2531,10 @@ function gpuStart(gl){
  eyeDepth=depth;
  if(proj.z>0.0)gl_Position=vec4(screen*proj.xy,depth-2.0*proj.z,depth);
  else gl_Position=vec4(screen*proj.xy,depth/3200.,1.);
+ if(drifting){
+  gl_PointSize=clamp(renderInfo.z*point.w*(climate.x==3.?.068:.141)/max(.9,depth),1.35,climate.x==3.?7.:15.);
+  rgb=vec3(0.);shade=vec3(0.);photo=vec3(point.w,0.,2.);leafUV=vec3(0.);haze=0.;return;
+ }
  float f=point.w;
  if(f>=16777216.){
   f-=16777216.;
@@ -2429,7 +2553,7 @@ float lid=-f-1.; photo=f< -8.?vec3((vec2(mod(-f-16.,2048.),floor((-f-16.)/2048.)
 
  precision highp float;
  precision highp sampler2D;
- uniform vec4 contactPoint,footShade,leftSole,rightSole;uniform bool drawingStudent;uniform sampler2D lightMap;uniform sampler2D leaves;uniform sampler2D atlas;uniform sampler2D ambientMap;uniform sampler2D material; uniform vec4 viewMode;uniform sampler2D depthPass,reflected; uniform vec4 dir,cam,proj,renderInfo;uniform vec4 tileOrigin;uniform sampler2D menuTex;
+ uniform vec4 contactPoint,footShade,leftSole,rightSole;uniform bool drawingStudent;uniform sampler2D lightMap;uniform sampler2D leaves;uniform sampler2D atlas;uniform sampler2D ambientMap;uniform sampler2D material; uniform vec4 viewMode;uniform sampler2D depthPass,reflected; uniform vec4 dir,cam,proj,renderInfo;uniform vec4 tileOrigin;uniform sampler2D menuTex;uniform vec4 climate;
  const vec3 east=vec3(${(477*LA-89*LB)/1820+.5},${(477*LB+89*LA)*LC/1820+.5},${(477*LB+89*LA)*LD});
  varying vec3 rgb;
  varying vec3 shade; varying vec3 world; varying vec3 leafUV; varying vec3 photo;
@@ -2484,6 +2608,9 @@ vec3 skylight(vec3 ray){
  vec3 sky=mix(vec3(.908,.936,.982),vec3(.195,.441,.736),pow(h,.48));
  vec3 mist=mix(vec3(.998,.98,.977),vec3(.761,.81,.871),smoothstep(.80,1.10,field));
  sky=mix(sky,mist,cloud*.92);
+ if(climate.x==3.)return mix(vec3(.885,.912,.948),vec3(.51,.62,.738),smoothstep(.0,.94,h))+.09*(field-.7);
+ if(climate.x==2.)sky=mix(sky,vec3(1.,.794,.534),.37*(1.-smoothstep(.0,.43,h)));
+ if(climate.x==0.)sky=mix(sky,vec3(.764,.901,.987),.16);
  return sky+vec3(1.,.87,.69)*(.29*pow(sun,10.)+.73*pow(sun,260.));
 }
 float hashCell(vec2 p){
@@ -2540,6 +2667,18 @@ void main(){
  gl_FragDepthEXT=photo.z<-.5?.9999999:
    proj.z>0.?min(.999998,log2(1.+viewDepth)/log2(8193.)):gl_FragCoord.z;
  #endif
+ if(photo.z>1.5){
+  vec2 q=gl_PointCoord*2.-1.;
+  bool snow=climate.x==3.;
+  if(!snow){
+   float a=climate.w*2.7+photo.x*134.;
+   q=mat2(cos(a),sin(a),-sin(a),cos(a))*q;
+   q.x*=1.55+.98*abs(cos(a*.62));
+  }
+  float r=dot(q,q),opacity=(1.-smoothstep(.1,1.,r))*smoothstep(.52,2.4,eyeDepth)*(1.-smoothstep(14.,21.,eyeDepth));
+  vec3 tone=snow?vec3(.984,.991,1.):climate.x==0.?vec3(1.,.82,.86):mix(vec3(.76,.267,.047),vec3(.99,.689,.164),photo.x-.45);
+  gl_FragColor=vec4(tone,opacity*(snow?.84:.96));return;
+ }
  if(photo.z<-.5){gl_FragColor=vec4(skylight(normalize(world)),1.);return;}
  if(viewMode.y< -1.5&&world.y<renderInfo.w+.028)discard;
  if(viewMode.y< -.5&&viewMode.y> -1.5){
@@ -2572,13 +2711,15 @@ void main(){
 
  vec4 sampleLeaf=texture2D(leaves,leafUV.xy); float coverage=1.;
  if(leafUV.z>.5){
+  bool twig=climate.x==3.&&world.y>4.&&viewMode.y==0.;
+  if(twig)sampleLeaf=texture2D(reflected,leafUV.xy);
   // Gradually filter sparse subpixel leaves instead of hard mip transitions.
   float leafWidth=.0;
   #ifdef HD_FOOTPRINT
    leafWidth=min(.14,.4*fwidth(sampleLeaf.a));
   #endif
-  coverage=smoothstep(.17-leafWidth,.74+leafWidth,sampleLeaf.a);
-  if(coverage<(viewMode.x>.5?.018:.45))discard;
+  coverage=twig?smoothstep(.016,.48,sampleLeaf.a):smoothstep(.17-leafWidth,.74+leafWidth,sampleLeaf.a);
+  if(coverage<(viewMode.x>.5?.018:(twig?.24:.45)))discard;
  } float s=visibility();if(drawingStudent){gl_FragColor=vec4(rgb*(1.-.32*s)+.018*s,1.);return;}vec3 sourceColor=leafUV.z>.5?sampleLeaf.rgb/max(sampleLeaf.a,.01):rgb; vec3 texel=texture2D(atlas,photo.xy).rgb;float shadow=s*mix(1.,.76,smoothstep(70.,220.,eyeDepth));if(photo.z>.5){sourceColor=texel;shadow*=.32;}float X=world.x-620.;float Z=world.z-680.;float y=world.y;float dist=proj.z>0.?max(.01,eyeDepth):250.;float a=sourceColor.r*255.;float b=sourceColor.g*255.;float c=sourceColor.b*255.;
  #ifdef HD_FOOTPRINT
   vec3 footprint=fwidth(world);
@@ -2942,6 +3083,47 @@ a=a*grade;b=b*grade;c=c*grade;
    color=mix(color,vec3(.796,.843,.827),(1.-smoothstep(.031-span,.04+span,abs(across-.063)))*min(1.,.042/span));
   }
  }
+ // Season-specific materials, evaluated in campus coordinates.
+ if(climate.x!=1.&&!interior&&!dining){
+  bool leaf=leafUV.z>.5||(proj.w==0.&&green&&y>2.&&photo.z<.5);
+  float phase=textureField.r+.36*textureField.b+.16*detail.g;
+  if(leaf){
+   float value=clamp(dot(color,vec3(.28,.6,.12))*1.95,.22,1.35);
+   if(climate.x==0.){
+    color=mix(color,vec3(.56,.79,.245)*value,.62);
+    float blossom=smoothstep(.84,1.03,phase)*smoothstep(.47,.73,detail.b)*smoothstep(2.,5.,y);
+    color=mix(color,vec3(1.,.807,.825)*(.64+.54*value),blossom);
+   }else if(climate.x==2.){
+    vec3 tint=mix(vec3(.51,.52,.14),vec3(.97,.61,.093),smoothstep(.28,.71,phase));
+    color=mix(tint,vec3(.81,.224,.062),smoothstep(.81,1.14,phase))*value;
+   }else{
+    vec3 bark=vec3(.25,.275,.264)*value;
+    color=y>4.&&leafUV.z>.5&&viewMode.y==0.?sourceColor:mix(bark,vec3(.82,.88,.92)*(.61+.48*value),smoothstep(.22,.77,detail.g+.28*mottling));
+   }
+  }else if(climate.x==3.&&viewMode.y==0.&&world.y>-.12&&abs(normal.y)>.84){
+   float roof=texture2D(depthPass,(floor(clamp(world.xz,vec2(0.),vec2(1535.)))+.5)/2048.).r*85.;
+   if(roof<world.y+.74){
+    float patch=.914+.132*mottling+.08*diffuse;
+    if(world.y<.5&&!green)patch-=.105+.07*detail.r;
+    if(world.y<.5&&abs(wx-473.)<13.&&wz>520.&&wz<1320.)
+      patch-=.18*(1.-smoothstep(.52,1.74,abs(abs(abs(wx-473.)-6.)-1.8)+.45*mottling));
+    vec3 snow=vec3(.904,.941,.987)+.067*diffuse+.046*mottling+.035*fleck*amount;
+    color=mix(color,snow,clamp(patch,0.,1.));
+    vec2 uv=(world.xz-climate.yz)/24.;
+    if(world.y<.48&&min(uv.x,uv.y)>.002&&max(uv.x,uv.y)<.998){
+     float printDepth=texture2D(depthPass,.75+uv*.25).r;
+     color=mix(color,vec3(.35,.439,.517),printDepth*.76);
+    }
+   }
+  }else if(y<.3&&green&&climate.x!=3.){
+   color*=climate.x==0.?vec3(1.04,1.14,.93):vec3(1.33,.91,.62);
+  }
+  if(climate.x==3.){
+   shadow*=.56;
+   color=mix(color,vec3(.79,.852,.918),smoothstep(22.,350.,eyeDepth)*.56*step(.0001,proj.w));
+  }else if(climate.x==2.) color*=vec3(1.063,1.012,.926);
+ }
+
  color*=1.-shadow*vec3(.485,.414,.312);
  color+=vec3(.014,.022,.041)*shadow;
  color=max((color-.405)*1.053+.404,vec3(.025,.029,.034));
@@ -3109,6 +3291,71 @@ gl.activeTexture(gl.TEXTURE0)
   return true
  }
 
+ // Branches are rooted at the center of each crown, where its limb ends.
+ let twigs85
+ function winterTree85(){
+  gl.activeTexture(gl.TEXTURE6)
+  if(twigs85){gl.bindTexture(gl.TEXTURE_2D,twigs85);return}
+  const sheet=document.createElement('canvas');sheet.width=sheet.height=512
+  const ctx=sheet.getContext('2d')
+  let seed=37435
+  const rnd=()=>((seed=seed*16807%2147483647)/2147483647)
+  ctx.lineCap='round'
+  function fork(x,y,a,len,r,n){
+   const u=x+Math.cos(a)*len,v=y+Math.sin(a)*len
+   const stroke=(dy,width,k)=>{ctx.beginPath();ctx.moveTo(x,y+dy);ctx.lineTo(u,v+dy);ctx.strokeStyle=k;ctx.lineWidth=width;ctx.stroke()}
+   stroke(0,r,'#4c413d')
+   if(n>=1||rnd()>.41)stroke(-.46*r,.68*r+.45,'#dae4eb')
+   if(n<=0)return
+   const b=a+(rnd()-.5)*.55
+   fork(u,v,b,len*(.62+rnd()*.21),r*.72,n-1)
+   for(const side of [-1,1]){
+    if(n<3&&rnd()<.32)continue
+    const h=.42+.52*rnd()
+    fork(x+(u-x)*h,y+(v-y)*h,b+side*(.38+.62*rnd()),len*(.52+.26*rnd()),r*.61,n-1)
+   }
+  }
+  for(let i=0;i<9;i++)fork(256,270,-3.44+i*.455+(rnd()-.5)*.24,47+23*rnd(),4.7+1.65*rnd(),5)
+  twigs85=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,twigs85)
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true)
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,sheet)
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false)
+  gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)
+  filter41()
+ }
+ const weatherSlot=loc('climate'),dustSlot=loc('drifting'),dustBuf=gl.createBuffer()
+ let maskTex=null
+ // Reuse the depth texture unit only on passes without the dining reflection.
+ function weather85(ao){
+  if(season85===3&&!ao){
+   gl.activeTexture(gl.TEXTURE5)
+   if(!maskTex){
+    maskTex=gl.createTexture()
+    gl.bindTexture(gl.TEXTURE_2D,maskTex)
+    for(const p of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,p,gl.CLAMP_TO_EDGE)
+    for(const p of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,p,gl.LINEAR)
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,2048,2048,0,gl.LUMINANCE,gl.UNSIGNED_BYTE,roof85())
+    lastMark85=-1
+   }else gl.bindTexture(gl.TEXTURE_2D,maskTex)
+   if(print85(performance.now()*.001))
+    gl.texSubImage2D(gl.TEXTURE_2D,0,1536,1536,512,512,gl.LUMINANCE,gl.UNSIGNED_BYTE,sole85)
+   winterTree85();gl.activeTexture(gl.TEXTURE0);gl.uniform1i(depthSlot,5);gl.uniform1i(mirrorSlot,6)
+  }
+  gl.uniform4f(weatherSlot,season85,tileX85,tileZ85,(performance.now()*.001)%4096)
+ }
+ function drawFlakes85(){
+  const n=flakes85(performance.now()*.001)
+  if(!n)return
+  gl.bindBuffer(gl.ARRAY_BUFFER,dustBuf)
+  gl.bufferData(gl.ARRAY_BUFFER,drift85.subarray(0,n),gl.DYNAMIC_DRAW)
+  gl.vertexAttribPointer(a,4,gl.FLOAT,false,0,0)
+  gl.uniform1i(dustSlot,1);gl.depthMask(false)
+  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA)
+  gl.drawArrays(gl.POINTS,0,n/4)
+  gl.disable(gl.BLEND);gl.depthMask(true);gl.uniform1i(dustSlot,0)
+ }
+
+
  const tileSlot=loc('tileOrigin'),viewportLimit=gl.getParameter(gl.MAX_VIEWPORT_DIMS);
 
  // Spatial resolve on thin high-contrast details. Never mix previous frames.
@@ -3126,7 +3373,9 @@ gl.activeTexture(gl.TEXTURE0)
      vec3 y=.5*(texture2D(scene84,uv+vec2(0.,pixel.y)).rgb+texture2D(scene84,uv-vec2(0.,pixel.y)).rgb);
      vec3 d=(x+y)*.5-c;
      float impulse=abs(dot(d,vec3(.28,.59,.13)));
-     gl_FragColor=vec4(c+d*(.52*smoothstep(.022,.136,impulse)),1.);
+     // Narrow bright ridges and dark gaps at a distance need more coverage.
+     float peak=clamp(dot((x-c),(y-c))*6.,0.,1.);
+     gl_FragColor=vec4(c+d*((.52+.13*peak)*smoothstep(.022,.136,impulse)),1.);
     }`]]){
     const sh=gl.createShader(type)
     if(!sh)return
@@ -3173,6 +3422,9 @@ gl.activeTexture(gl.TEXTURE0)
   // Screen-space depth sampling on flat outdoor ground can leave dark tiles
   // on mobile GPUs. Outside, use only the baked world maps and foot contact.
   const useAO=walking&&doMirror&&picture.quality!=='smooth'&&prepare(w,h,true)
+  if(useAO){
+   gl.activeTexture(gl.TEXTURE5);gl.bindTexture(gl.TEXTURE_2D,targets[0].tex);gl.activeTexture(gl.TEXTURE6);gl.bindTexture(gl.TEXTURE_2D,targets[1].tex);gl.activeTexture(gl.TEXTURE0)
+  }
   gl.uniform4f(frame,w,h,f,floorY)
   if(useAO&&tileX+tileY===0){
    gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.vertexAttribPointer(a,4,gl.FLOAT,false,0,0)
@@ -3188,6 +3440,7 @@ gl.activeTexture(gl.TEXTURE0)
    gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(-tileX,-tileY,w,h)
    gl.uniform1i(depthSlot,5);gl.uniform1i(mirrorSlot,doMirror?6:0)
   }else if(!useAO){gl.uniform1i(depthSlot,0);gl.uniform1i(mirrorSlot,0)}
+  weather85(useAO)
   const footYaw=trackPose?.yaw??angle
   gl.uniform4f(shoeSlot,cos(footYaw),sin(footYaw),0,trackPose?1:0)
   if(trackPose){
@@ -3218,6 +3471,10 @@ gl.activeTexture(gl.TEXTURE0)
  if(walking){
  gl.bindBuffer(gl.ARRAY_BUFFER,skyBuffer);gl.vertexAttribPointer(a,4,gl.FLOAT,false,0,0)
  gl.drawArrays(gl.TRIANGLES,0,3)
+ if(season85!==1){
+  drawFlakes85()
+  gl.bindBuffer(gl.ARRAY_BUFFER,skyBuffer);gl.vertexAttribPointer(a,4,gl.FLOAT,false,0,0)
+ }
  if(!tileX&&!tileY&&resolve84)resolve84(w,h)
  }
 
@@ -3750,7 +4007,7 @@ function refreshEye(){
 function menu(){
  $('#drive').hidden=!walking; resetGait();$('#aim').hidden=!walking||!picture.reticle
  clearInput()
- nav.replaceChildren();nav.onwheel=e=>{if(nav.scrollWidth>nav.clientWidth){e.preventDefault();nav.scrollLeft+=e.deltaY}}
+ nav.replaceChildren();nav.onwheel=e=>{if(nav.scrollWidth>nav.clientWidth){e.preventDefault();nav.scrollLeft+=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY}}
  ;(walking?[18,5,17,19,25,26,27,13,28,29,30,31,20,21,22,23,24,1,33,32,0,7,8,9,11,10,2,3,4,6,12,14,15,16]:presets.map((v,i)=>i)).forEach(i=>{let name=(walking?places:presets)[i][0]
   let b=document.createElement('button');b.textContent=name;b.onclick=()=>walking?walk(i):choose(i);b.classList.toggle('on',walking&&i===spot);nav.append(b)
  })
@@ -3760,7 +4017,7 @@ function menu(){
  $('#orient').title=walking?'面向正北':'正北俯视'
 }
 function walk(i=0){
- walking=true;boom=0;spot=i;arm=0;zoom=1;menu()
+ step85=0;walking=true;boom=0;spot=i;jumpQueue=0;arm=0;zoom=1;menu()
  let [name,x,z,a,p]=places[i]
  cx=x;cz=z;angle=a;pitch=p;level=places[i][5]||.24;eye=level+3.68;stride=speed=runMix=lift=0;smoothY=level
  for(let b of nav.children)if(b.textContent===name)b.scrollIntoView?.({block:'nearest',inline:'center'})
@@ -3840,6 +4097,7 @@ function advance(dt){
   if(air&&footY<=level&&rise<=0){air=false;rise=0;squash=.098}
   feet=air?Math.max(0,footY-level):0
   let d=Math.hypot(cx-x0,cz-z0),stairs=Math.abs(level-oldHeight)>.001||isStep(level)
+  if(season85===3)tread85(x0,z0,d)
   // Measure actual travel. Holding run against a wall gives no boost.
   approach=!air&&moving?approach+(d/h-approach)*(1-Math.exp(-h*22)):0
   const wanted=eyeFloor(),response=air?48:Math.max(15,speed*2.1)
@@ -3936,7 +4194,7 @@ function stamp38(key){
  if(Track36.ready&&globalThis.trace56?.length)times38.trace=globalThis.trace56.join(' ')
  const el=$('#timing38')
  el.hidden=false
- el.textContent='v84 '+((student.girl?'g':'b')+student.kit[0])+(switchClock?' 换装':'')+' · '+Object.entries(times38).map(([k,v])=>k+' '+v).join(' · ')+(diagnostics81?timing82():'')
+ el.textContent='v85 '+((student.girl?'g':'b')+student.kit[0])+(switchClock?' 换装':'')+' · '+Object.entries(times38).map(([k,v])=>k+' '+v).join(' · ')+(diagnostics81?timing82():'')
 }
 let selectedKit=''
 function status80(message,percent=0){
@@ -4151,9 +4409,21 @@ function applyPicture(){
  if(walking){refreshEye();if(smoothY!==eyeFloor())kick()}
  schedule()
 }
-$('#settings').onclick=()=>{stopLook();clearInput();pts.clear();speed=0;held=false;syncView();options.showModal()}
+$('#settings').onclick=()=>{stopLook();clearInput();pts.clear();speed=0;held=false;syncView();options.showModal();options.scrollTop=0}
 $('#calm').onclick=()=>{picture={...defaults,turn:40,snap:true,lag:0,quality:picture.quality};setPace(1,true);zoom=1;stopLook();applyPicture()}
-$('#done').onclick=()=>options.close()
+for(let n=0;n<4;n++)$('#season'+n).onclick=()=>setSeason85(n)
+setSeason85(season85)
+if(typeof document.hasFocus==='function'){
+ 
+ function idle85(){
+  if(season85!==1&&walking&&!looping&&!document.hidden&&!options.open&&!outfitDialog.open&&!$('dialog').open&&!$('#studio').open){
+   if(shelter85(cx,cz)<eye+.65||marks85.length)schedule()
+  }
+  setTimeout(idle85,season85===1||!walking?520:gpu?(picture.quality==='smooth'?70:44):160)
+ }
+ idle85()
+}
+$('#done').onclick=()=>{options.close();schedule()}
 $('#resetView').onclick=()=>{picture={...defaults};zoom=1;applyPicture()}
 for(const q of ['smooth','hd','fine'])$('#'+q).onclick=()=>{picture.quality=q;applyPicture()}
 for(const k of ['turn','fov','lag'])$('#'+k).oninput=e=>{picture[k]=+e.target.value;if(k==='fov')zoom=1;applyPicture()}
